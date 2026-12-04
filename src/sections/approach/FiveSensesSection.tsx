@@ -2,19 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { HashLink } from '../../components/navigation/HashLink';
 import { referenceId, References } from '../../components/senses/References';
 import { SenseBar } from '../../components/senses/SenseBar';
-import { SensePhotos } from '../../components/senses/SensePhotos';
-import { SightStage } from '../../components/senses/SightStage';
-import { SmellStage } from '../../components/senses/SmellStage';
-import { SoundStage } from '../../components/senses/SoundStage';
-import { TasteStage } from '../../components/senses/TasteStage';
-import { TouchStage } from '../../components/senses/TouchStage';
+import { SenseVideo } from '../../components/senses/SenseVideo';
 import { REFERENCES } from '../../data/references';
 import { scrollToElement } from '../../lib/scroll';
 import { sectionId } from '../../routing/views';
 
 const HIGHLIGHT_MS = 1800;
 
-/** The Five Senses: how the environment communicates with the body, one interactive stage each. */
+/** The Five Senses: how the environment communicates with the body, with a film for each sense. */
 export function FiveSensesSection() {
   const [highlighted, setHighlighted] = useState<ReadonlySet<number>>(new Set());
   const timers = useRef(new Set<number>());
@@ -79,8 +74,7 @@ export function FiveSensesSection() {
                 work, learn or rest, then address glare and task visibility.
               </p>
             </div>
-            <SightStage />
-            <SensePhotos sense="sight" />
+            <SenseVideo sense="sight" />
           </div>
         </section>
         <section className="ssec" id="s-sound">
@@ -107,8 +101,7 @@ export function FiveSensesSection() {
                 separation of activities that make competing acoustic demands.
               </p>
             </div>
-            <SoundStage />
-            <SensePhotos sense="sound" />
+            <SenseVideo sense="sound" />
           </div>
         </section>
         <section className="ssec" id="s-smell">
@@ -137,8 +130,7 @@ export function FiveSensesSection() {
                 people exposed. A pleasant scent alone does not establish a health benefit.
               </p>
             </div>
-            <SmellStage />
-            <SensePhotos sense="smell" />
+            <SenseVideo sense="smell" />
           </div>
         </section>
         <section className="ssec" id="s-taste">
@@ -165,8 +157,7 @@ export function FiveSensesSection() {
                 feasibility, considering the needs of the population being served.
               </p>
             </div>
-            <TasteStage />
-            <SensePhotos sense="taste" />
+            <SenseVideo sense="taste" />
           </div>
         </section>
         <section className="ssec" id="s-touch">
@@ -195,8 +186,7 @@ export function FiveSensesSection() {
                 context are essential.
               </p>
             </div>
-            <TouchStage />
-            <SensePhotos sense="touch" />
+            <SenseVideo sense="touch" />
           </div>
         </section>
       </div>

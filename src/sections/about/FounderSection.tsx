@@ -4,7 +4,6 @@ import { Media } from '../../components/shared/Media';
 import type { MediaId } from '../../data/media';
 import { scrollBehavior } from '../../lib/motion';
 import { sectionId } from '../../routing/views';
-import { FounderHero } from './FounderHero';
 
 /** Founder credentials, grouped as the deck asks: business, science, design, education. */
 const CREDENTIALS = [
@@ -30,14 +29,7 @@ const CREDENTIALS = [
   },
 ];
 
-const GALLERY: MediaId[] = [
-  'founder-gallery-1',
-  'founder-gallery-2',
-  'founder-gallery-3',
-  'founder-gallery-4',
-  'founder-gallery-5',
-  'founder-gallery-6',
-];
+const GALLERY: MediaId[] = ['founder-gallery-1', 'founder-gallery-2', 'founder-gallery-3'];
 
 export function FounderSection() {
   const stripRef = useRef<HTMLDivElement>(null);
@@ -49,7 +41,6 @@ export function FounderSection() {
 
   return (
     <section id={sectionId('about', 'founder')} className="anchor">
-      <FounderHero />
       <div className="wrap two fintro" style={{ alignItems: 'center' }}>
         <figure className="fphoto" style={{ gridColumn: '1 / span 5' }}>
           <Media id="founder-portrait" sized={false} />
@@ -101,11 +92,11 @@ export function FounderSection() {
         </div>
         <dl className="facets" style={{ margin: 'clamp(40px,5vw,64px) 0 0' }}>
           <div>
-            <dt>Dr Gutsy</dt>
+            <dt>DrGutsy</dt>
             <dd>
-              {"Founder of Dr Gutsy, Sagework's women's health education platform. "}
+              {"Founder of DrGutsy, Sagework's women's health education platform. "}
               <HashLink to="dr-gutsy" className="ul">
-                Explore Dr Gutsy <span className="arr">→</span>
+                Explore DrGutsy <span className="arr">→</span>
               </HashLink>
             </dd>
           </div>

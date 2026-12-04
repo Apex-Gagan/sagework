@@ -14,7 +14,7 @@ const REELS: MediaId[] = [
 ];
 
 /**
- * The Sagework Edit: a curated reel of short videos from the Sagework and Dr Gutsy Instagram
+ * The Sagework Edit: a curated reel of short videos from the Sagework and DrGutsy Instagram
  * accounts (and TikTok, when available). Reels play muted, on demand.
  */
 export function SageworkEdit() {
@@ -31,7 +31,7 @@ export function SageworkEdit() {
         <div className="wrap fgal-head">
           <div>
             <p className="label">The Sagework Edit</p>
-            <h2 className="d2">Short films from Sagework and Dr Gutsy.</h2>
+            <h2 className="d2">Short films from Sagework and DrGutsy.</h2>
           </div>
           <div className="row">
             <button className="fgal-btn" aria-label="Previous reels" onClick={() => scroll(-1)}>
@@ -58,7 +58,7 @@ export function SageworkEdit() {
             title="Reel selection, account links and covers"
             owner="Founder / Advisor and content creator"
           >
-            Instagram handles for Sagework and Dr Gutsy, the reels to feature, and cover images.
+            Instagram handles for Sagework and DrGutsy, the reels to feature, and cover images.
           </ContentToCome>
         </div>
       </div>

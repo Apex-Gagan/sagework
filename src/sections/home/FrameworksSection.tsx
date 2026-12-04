@@ -1,15 +1,14 @@
-import { TriadStage } from '../../components/home/TriadStage';
 import { HashLink } from '../../components/navigation/HashLink';
 import { SageOs } from '../../components/shared/SageOs';
-import { TriadColumns } from '../../components/shared/TriadColumns';
+import { TriadDrops } from '../../components/shared/TriadDrops';
 
 /** SAGE Triad and SAGE OS at a glance; Our Approach has the full explanation. */
 export function FrameworksSection() {
   return (
     <>
       <div className="sec paper">
-        <div className="wrap hero-grid">
-          <div>
+        <div className="wrap">
+          <div className="triad-intro">
             <p className="label">The SAGE Triad</p>
             <h2 className="d2">Three domains. One human system.</h2>
             <p className="grey">
@@ -21,10 +20,7 @@ export function FrameworksSection() {
               The SAGE Triad <span className="arr">→</span>
             </HashLink>
           </div>
-          <TriadStage />
-        </div>
-        <div className="wrap" style={{ marginTop: 'clamp(48px,6vw,80px)' }}>
-          <TriadColumns variant="short" />
+          <TriadDrops variant="short" />
         </div>
       </div>
       <div className="sec dark">

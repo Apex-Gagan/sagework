@@ -38,12 +38,12 @@ export function ContactPage() {
             </div>
             <div>
               <p className="grey">
-                For public health education, explore Dr Gutsy. For publications and supporting
+                For public health education, explore DrGutsy. For publications and supporting
                 sources, visit Knowledge.
               </p>
               <div className="row">
                 <HashLink to="dr-gutsy" className="ul">
-                  Explore Dr Gutsy <span className="arr">→</span>
+                  Explore DrGutsy <span className="arr">→</span>
                 </HashLink>
                 <HashLink to="knowledge" className="ul">
                   Knowledge <span className="arr">→</span>

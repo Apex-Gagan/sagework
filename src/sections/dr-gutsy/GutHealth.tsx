@@ -16,12 +16,12 @@ export function GutHealth() {
           </p>
           <p className="grey">
             Explore emerging research, with established findings clearly separated from hypotheses.
-            Dr Gutsy draws on Dr Shruti's research in clinical nutrition and the maternal and infant
+            DrGutsy draws on Dr Shruti's research in clinical nutrition and the maternal and infant
             gut microbiome.
           </p>
           <div className="row mt">
             <HashLink to="knowledge" section="explainers" className="btn btn-line">
-              The microbiome, explained <span className="arr">→</span>
+              A journey through the gut <span className="arr">→</span>
             </HashLink>
             <HashLink to="knowledge" section="research" className="ul">
               Academic research <span className="arr">→</span>

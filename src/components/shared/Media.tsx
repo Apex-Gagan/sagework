@@ -8,10 +8,12 @@ interface MediaProps {
   /** Keep the slot's aspect ratio (off when the layout sets the size). */
   sized?: boolean;
   priority?: boolean;
+  /** For videos with a soundtrack: offer a sound switch. They always start silent. */
+  sound?: boolean;
 }
 
 /** A photo or video from the media register, or its placeholder until the file is supplied. */
-export function Media({ id, className, sized = true, priority = false }: MediaProps) {
+export function Media({ id, className, sized = true, priority = false, sound = false }: MediaProps) {
   const slot: MediaSlot = MEDIA[id];
   const style = sized && slot.ratio ? { aspectRatio: slot.ratio } : undefined;
 
@@ -22,9 +24,11 @@ export function Media({ id, className, sized = true, priority = false }: MediaPr
     return (
       <LoopVideo
         className={className}
+        style={style}
         src={slot.src}
-        poster={slot.poster ?? ''}
+        poster={slot.poster}
         priority={priority}
+        sound={sound}
       />
     );
   }

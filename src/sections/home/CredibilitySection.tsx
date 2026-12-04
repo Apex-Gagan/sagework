@@ -2,7 +2,7 @@ import { LatestPublications } from '../../components/home/LatestPublications';
 import { HashLink } from '../../components/navigation/HashLink';
 import { Media } from '../../components/shared/Media';
 
-/** Founder, research and Dr Gutsy: the people and evidence behind Sagework. */
+/** Founder, research and DrGutsy: the people and evidence behind Sagework. */
 export function CredibilitySection() {
   return (
     <>
@@ -53,19 +53,19 @@ export function CredibilitySection() {
             </div>
             <LatestPublications />
           </div>
-          <div style={{ gridColumn: '9 / span 4' }}>
-            <HashLink to="dr-gutsy" className="feature paper" style={{ minHeight: '100%' }}>
+          <div className="gutsy-card-col" style={{ gridColumn: '9 / span 4' }}>
+            <HashLink to="dr-gutsy" className="feature paper">
               <div>
-                <p className="label">Our initiative · Dr Gutsy</p>
+                <p className="label">Our initiative · DrGutsy</p>
                 <h3 className="d3">Curiosity backed by evidence.</h3>
                 <p className="grey">
-                  Dr Gutsy is Sagework's women's health education platform: hormonal health,
+                  DrGutsy is Sagework's women's health education platform: hormonal health,
                   periods, fertility, perimenopause and menopause, explained without trends, fear or
                   false certainty.
                 </p>
               </div>
               <span className="ul" style={{ alignSelf: 'flex-start' }}>
-                Explore Dr Gutsy <span className="arr">→</span>
+                Explore DrGutsy <span className="arr">→</span>
               </span>
             </HashLink>
           </div>

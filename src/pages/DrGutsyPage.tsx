@@ -10,7 +10,7 @@ import { MaternalHealth } from '../sections/dr-gutsy/MaternalHealth';
 import { MidlifeHealth } from '../sections/dr-gutsy/MidlifeHealth';
 import { QuestionsSection } from '../sections/dr-gutsy/QuestionsSection';
 
-/** Dr Gutsy: Sagework's women's health education initiative. */
+/** DrGutsy: Sagework's women's health education initiative. */
 export function DrGutsyPage() {
   return (
     <View name="dr-gutsy">

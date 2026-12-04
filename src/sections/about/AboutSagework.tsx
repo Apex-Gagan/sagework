@@ -21,9 +21,9 @@ export function AboutSagework() {
         </div>
       </PageHero>
       <div className="sec paper">
-        <div className="wrap two">
+        <div className="wrap two who">
+          <p className="label">Who we are</p>
           <div className="c-l">
-            <p className="label">Who we are</p>
             <h2 className="d2">Health is shaped by systems.</h2>
           </div>
           <div className="c-r">
