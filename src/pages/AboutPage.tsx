@@ -3,6 +3,7 @@ import { HashLink } from '../components/navigation/HashLink';
 import { CtaPanel } from '../components/shared/CtaPanel';
 import { AboutSagework } from '../sections/about/AboutSagework';
 import { ExpertiseSection } from '../sections/about/ExpertiseSection';
+import { FounderBanner } from '../sections/about/FounderBanner';
 import { FounderSection } from '../sections/about/FounderSection';
 import { VisionSection } from '../sections/about/VisionSection';
 
@@ -10,6 +11,7 @@ import { VisionSection } from '../sections/about/VisionSection';
 export function AboutPage() {
   return (
     <View name="about">
+      <FounderBanner />
       <AboutSagework />
       <VisionSection />
       <FounderSection />

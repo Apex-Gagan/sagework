@@ -63,12 +63,9 @@
 .ph-dark .ph-label{color:rgba(255,255,255,.82)}
 /* full-width heroes: the tag sits in a corner, clear of the headline */
 .vhero > .ph{position:absolute;inset:0;border-radius:0;place-content:start end;justify-items:end;text-align:right;padding:24px max(24px,env(safe-area-inset-right,0px))}
-.fphoto > .ph,.sphotos figure > .ph{width:100%;height:100%;border:0;border-radius:0}
+.fphoto > .ph{width:100%;height:100%;border:0;border-radius:0}
 .fgal-strip .fgal-item{flex:none;height:clamp(320px,40vw,580px);scroll-snap-align:start}
 .edit-strip .edit-reel{flex:none;height:clamp(360px,42vw,560px);scroll-snap-align:start}
-.gutsy-art .ph{width:100%;max-width:380px;margin-left:auto}
-@media (max-width:900px){.gutsy-art .ph{max-width:220px;margin:28px 0 0}}
-.podcast-cover .ph{width:100%;max-width:440px}
 
 /* ---------- content still to be written or approved ---------- */
 .ctc{margin:0 0 20px;padding:20px 22px;border-radius:18px;border:1.5px dashed #CDB77A;background:#FBF8EF}
@@ -85,7 +82,67 @@
 .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
 .legal a:hover{color:var(--forest)}
 
+/* ---------- SAGE Triad: water droplets (home and our approach) ---------- */
+/* home: label and headline on the left, introduction and link on the right */
+.triad-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:end}
+.triad-intro > .label{grid-column:1;grid-row:1}
+.triad-intro > .d2{grid-column:1;grid-row:2;margin-bottom:0}
+.triad-intro > .grey{grid-column:2;grid-row:1 / span 2;align-self:end;margin:0}
+.triad-intro > .ul{grid-column:2;grid-row:3;justify-self:start;margin-top:18px}
+@media (max-width:860px){.triad-intro{display:block}.triad-intro > .grey{margin-top:16px}}
+.triad-intro + .drops{margin-top:clamp(48px,6vw,80px)}
+.head + .drops{margin-top:clamp(8px,2vw,24px)}
+
+.drops{display:block;min-width:0}
+.drops [hidden]{display:none!important}
+.drops-stage{position:relative;width:100%;height:clamp(460px,46vw,660px);max-width:100%;border-radius:28px;overflow:hidden;background:#EEEEEA;touch-action:pan-y}
+.drops-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.drop-hit{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;pointer-events:none;color:var(--ink)}
+.drops.ready .drop-hit{pointer-events:auto}
+.drop-hit:focus{outline:none}
+.drop-hit:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--lime)}
+.drop-hit .dl{position:absolute;top:calc(100% + var(--ly,12px));left:50%;white-space:nowrap;display:inline-flex;align-items:center;gap:9px;
+  padding:9px 16px 9px 13px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(12,13,11,.08);font-size:.95rem;font-weight:500;letter-spacing:-.005em;color:var(--ink);
+  opacity:0;transform:translate(-50%,24px) scale(.96);transition:opacity .8s var(--ease),transform 1s var(--ease),background .35s,color .35s}
+.drop-hit .dl b{width:9px;height:9px;border-radius:50%;flex:none}
+.drop-hit[data-i="0"] .dl b{background:var(--lime)}
+.drop-hit[data-i="1"] .dl b{background:var(--aqua)}
+.drop-hit[data-i="2"] .dl b{background:var(--amber)}
+.drops.ready .drop-hit .dl{opacity:1;transform:translate(-50%,0)}
+.drops.ready .drop-hit[data-i="1"] .dl{transition-delay:.15s}
+.drops.ready .drop-hit[data-i="2"] .dl{transition-delay:.3s}
+.drops.has-sel .drop-hit:not(.info) .dl{opacity:.72;transition-delay:0s}
+.drop-hit.info .dl,.drops.has-sel .drop-hit[aria-pressed="true"] .dl{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* a name shows only once its droplet is there: Biology's rises out of the water with it, the other two follow the split */
+.drops.ready .drop-hit.info .dl,.drops.rising .drop-hit[data-i="0"] .dl,.drops.has-sel .drop-hit[aria-pressed="true"] .dl{opacity:1;transform:translate(-50%,0) scale(1.08)}
+.drop-hit:not(.info):hover .dl{background:#fff}
+.drops.small.has-sel .drop-hit[aria-pressed="false"] .dl{opacity:0}
+.drops-info{padding-top:clamp(22px,3vw,36px)}
+.drops-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:start}
+.drops-detail.in{animation:ddIn .6s var(--ease) both}
+@keyframes ddIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.drops-detail .dd-n{font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
+.drops-detail .dd-h{margin:4px 0 6px}
+.drops-detail .dd-q{margin:0;font-family:var(--f-display);font-size:1.12rem;letter-spacing:-.02em;color:var(--ink);transition:color .3s}
+.drops-detail[data-domain="biology"] .dd-q{color:var(--forest)}
+.drops-detail[data-domain="environment"] .dd-q{color:var(--aqua-ink)}
+.drops-detail[data-domain="behaviour"] .dd-q{color:var(--amber-ink)}
+.drops-detail .dd-p{grid-column:1 / -1;margin:0;color:var(--ink-2)}
+.dd-close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;line-height:1;cursor:pointer;transition:background .3s}
+.dd-close:hover{background:var(--lime);border-color:var(--lime)}
+@media (min-width:900px){.drops-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:20px clamp(24px,4vw,56px);max-width:1100px;margin:0 auto}.drops-detail .dd-p{grid-column:auto}}
+@media (max-width:700px){.drops-stage{border-radius:22px;height:auto;aspect-ratio:1/1.1}.drop-hit .dl{font-size:.85rem;padding:7px 13px 7px 11px}}
+
+/* ---------- home ---------- */
+/* the DrGutsy card keeps its own height beside the research list, and stays in view along it */
+.gutsy-card-col{align-self:start;position:sticky;top:110px}
+.gutsy-card-col .feature{min-height:0;justify-content:flex-start;gap:22px}
+
 /* ---------- about ---------- */
+/* who we are: the label spans both columns, so the text starts level with the heading */
+.who > .label{grid-column:1 / -1;margin:0}
+.who .d2{margin:0}
 .creds-grid .k{display:block;margin-bottom:14px;font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--forest)}
 
 /* ---------- what we do ---------- */
@@ -111,11 +168,22 @@
 .ev-tags span{padding:4px 10px;border-radius:999px;background:var(--paper);font-size:.75rem;color:var(--ink-2)}
 
 /* ---------- dr gutsy ---------- */
+.gutsy-art img{display:block;width:100%;height:auto;border-radius:28px;background:var(--paper)}
+@media (max-width:900px){.gutsy-art img{margin-top:28px}}
 .wise-cards{margin-top:8px}
 
 /* ---------- news ---------- */
-.podcast .btn:disabled{opacity:.45;cursor:not-allowed}
-.podcast .btn:disabled:hover{background:var(--lime);color:var(--ink)}
+.podcast{align-items:center}
+.podcast-cover{grid-column:1 / span 6;position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:16 / 9;background:var(--ink);box-shadow:0 24px 60px -28px rgba(12,13,11,.45)}
+.podcast-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.podcast-cover:hover img{transform:scale(1.03)}
+.podcast-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s var(--ease),background .3s}
+.podcast-play svg{margin-left:4px}
+.podcast-cover:hover .podcast-play{transform:scale(1.08);background:var(--lime)}
+.podcast .c-r{grid-column:8 / span 5}
+.podcast .d2{font-size:clamp(2rem,3.6vw,3.2rem)}
+.podcast-show{font-size:.92rem;color:var(--ink-2);margin:0 0 16px}
+.podcast-show b{font-weight:600;color:var(--ink)}
 
 /* ---------- contact ---------- */
 .consent .check{display:flex;align-items:flex-start;gap:12px;font-size:.9rem;font-weight:400;line-height:1.5;color:var(--ink-2);cursor:pointer}

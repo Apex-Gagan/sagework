@@ -1,7 +1,7 @@
 import { HashLink } from '../../components/navigation/HashLink';
 import { WISE_SERIES } from '../../data/whitePapers';
 
-/** The WISE papers behind a Dr Gutsy theme, linking through to the series. */
+/** The WISE papers behind a DrGutsy theme, linking through to the series. */
 export function WisePapers({ numbers }: { numbers: string[] }) {
   const papers = WISE_SERIES.filter(({ number }) => numbers.includes(number));
   return (

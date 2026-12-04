@@ -14,7 +14,7 @@ import { WhatWeDoPage } from './pages/WhatWeDoPage';
 import { NavigationProvider } from './routing/NavigationProvider';
 
 // Every page stays mounted and `View` hides the inactive ones. That keeps form
-// input, accordions, the film position and the WebGL scenes alive between pages.
+// input, accordions and the WebGL scenes alive between pages.
 export function App() {
   return (
     <NavigationProvider>

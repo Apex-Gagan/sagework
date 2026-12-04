@@ -17,7 +17,7 @@ const STEPS = [
   },
 ];
 
-/** How Dr Gutsy approaches a question, and what readers can expect. */
+/** How DrGutsy approaches a question, and what readers can expect. */
 export function GutsyMethod() {
   return (
     <>
@@ -25,7 +25,7 @@ export function GutsyMethod() {
         <div className="wrap">
           <div className="head">
             <div>
-              <p className="label">How Dr Gutsy approaches a question</p>
+              <p className="label">How DrGutsy approaches a question</p>
               <h2 className="d2">Listen. Investigate. Explain. Connect.</h2>
             </div>
           </div>
@@ -56,7 +56,7 @@ export function GutsyMethod() {
             <div className="tile" style={{ padding: 'clamp(28px,3.4vw,44px)' }}>
               <span className="k">Clear science. Honest boundaries.</span>
               <p style={{ color: 'var(--ink)', fontSize: '1.05rem' }}>
-                Dr Gutsy is grounded in evidence-led science. We explain what research supports,
+                DrGutsy is grounded in evidence-led science. We explain what research supports,
                 where uncertainty remains and why findings may not apply equally to everyone.
               </p>
               <p>

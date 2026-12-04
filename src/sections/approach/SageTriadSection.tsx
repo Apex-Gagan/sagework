@@ -1,4 +1,4 @@
-import { TriadColumns } from '../../components/shared/TriadColumns';
+import { TriadDrops } from '../../components/shared/TriadDrops';
 import { sectionId } from '../../routing/views';
 
 /** The SAGE Triad in full: biology, environment, behaviour. */
@@ -17,7 +17,7 @@ export function SageTriadSection() {
             designs interventions that can be applied in the real world.
           </p>
         </div>
-        <TriadColumns variant="long" media />
+        <TriadDrops variant="long" media />
         <p className="quote" style={{ marginTop: '64px', maxWidth: '26ch' }}>
           Biology responds to its environment. Behaviour shapes what we repeat. Health emerges from
           their interaction.

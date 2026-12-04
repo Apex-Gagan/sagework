@@ -11,14 +11,14 @@ const TAGS = [
   'The gut–hormone connection',
 ];
 
-/** Dr Gutsy opening, with the character artwork beside the headline. */
+/** DrGutsy opening, with the artwork beside the headline. */
 export function GutsyHero() {
   return (
     <>
       <div className="hero">
         <div className="wrap two" style={{ alignItems: 'center' }}>
-          <div style={{ gridColumn: '1 / span 8' }}>
-            <p className="label">Our initiatives · Dr Gutsy</p>
+          <div style={{ gridColumn: '1 / span 7' }}>
+            <p className="label">Our initiatives · DrGutsy</p>
             <h1 className="d1">Women's health, explained with evidence.</h1>
             <p className="lede">
               Hormonal health, periods, fertility, perimenopause and menopause. Clear answers to the
@@ -33,7 +33,7 @@ export function GutsyHero() {
               </HashLink>
             </div>
           </div>
-          <div className="gutsy-art" style={{ gridColumn: '9 / span 4' }}>
+          <div className="gutsy-art" style={{ gridColumn: '8 / span 5' }}>
             <Media id="gutsy-character" />
           </div>
         </div>

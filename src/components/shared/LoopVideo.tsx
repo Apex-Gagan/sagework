@@ -1,17 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { prefersReducedMotion } from '../../lib/motion';
 
 interface LoopVideoProps {
   src: string;
   /** Lighter file for small screens. */
   mobileSrc?: string;
-  poster: string;
+  /** Still shown until the video plays. Without one, the video's first frame stands in. */
+  poster?: string;
   className?: string;
-  /** CSS object-position, to keep the subject in frame when cropped. */
-  position?: string;
+  style?: CSSProperties;
   /** Load the poster straight away; for heroes. */
   priority?: boolean;
-  onTime?: (seconds: number) => void;
   /** The file has a soundtrack: offer a button for it. It always starts silent. */
   sound?: boolean;
 }
@@ -32,9 +31,8 @@ export function LoopVideo({
   mobileSrc,
   poster,
   className,
-  position,
+  style,
   priority = false,
-  onTime,
   sound = false,
 }: LoopVideoProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -78,9 +76,11 @@ export function LoopVideo({
   }, [silence]);
 
   const playing = inView && !paused;
+  // With no poster, load the file once on screen even while paused, so its first frame shows.
+  const wanted = playing || (inView && !poster);
   useEffect(() => {
-    if (playing) setLoaded(true);
-  }, [playing]);
+    if (wanted) setLoaded(true);
+  }, [wanted]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -90,18 +90,17 @@ export function LoopVideo({
     else video.pause();
   }, [playing, loaded]);
 
-  const style = position ? { objectPosition: position } : undefined;
-
   return (
-    <div className={className ? `lvid ${className}` : 'lvid'} ref={rootRef}>
-      <img
-        src={poster}
-        alt=""
-        decoding="async"
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : undefined}
-        style={style}
-      />
+    <div className={className ? `lvid ${className}` : 'lvid'} ref={rootRef} style={style}>
+      {poster && (
+        <img
+          src={poster}
+          alt=""
+          decoding="async"
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+        />
+      )}
       {loaded && (
         <video
           ref={videoRef}
@@ -109,11 +108,13 @@ export function LoopVideo({
           muted={!audible}
           loop
           playsInline
+          preload={poster ? 'auto' : 'metadata'}
           aria-hidden="true"
           tabIndex={-1}
-          style={style}
           onPlaying={() => setShowing(true)}
-          onTimeUpdate={(event) => onTime?.(event.currentTarget.currentTime)}
+          onLoadedData={() => {
+            if (!poster) setShowing(true);
+          }}
         >
           {mobileSrc && <source src={mobileSrc} type="video/mp4" media="(max-width: 800px)" />}
           <source src={src} type="video/mp4" />

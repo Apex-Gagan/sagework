@@ -63,11 +63,11 @@ const NAVIGATION: NavGroup[] = [
     ],
   },
   {
-    // Opens Dr Gutsy directly; further initiatives join the menu when ready.
+    // Opens DrGutsy directly; further initiatives join the menu when ready.
     label: 'Our Initiatives',
     to: 'dr-gutsy',
     views: ['dr-gutsy'],
-    items: [{ label: 'Dr Gutsy', to: 'dr-gutsy' }],
+    items: [{ label: 'DrGutsy', to: 'dr-gutsy' }],
   },
   {
     label: 'News & Media',

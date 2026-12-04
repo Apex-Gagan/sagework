@@ -1,0 +1,35 @@
+/* ==========================================================================
+   Sagework brand colours (Brand guidelines, pp. 12–13). Loaded after the other sheets.
+   The site keeps its light green look: Sage Green is the main colour everywhere.
+   Aqua Balance and Golden Amber appear only as small accents, mostly on buttons.
+   No section backgrounds change.
+   ========================================================================== */
+:root{
+  --lime:#9ACA28;                 /* Sage Green: main colour */
+  --aqua:#40B49D;                 /* Aqua Balance: accent */
+  --aqua-ink:#1E7A67;
+  --amber:#EDAA1F;                /* Golden Amber: accent */
+  --amber-ink:#B07A06;
+  --cream:#FFEEB3;
+}
+
+/* Buttons: outline buttons fill with Aqua on hover */
+.btn-line:hover{background:var(--aqua);border-color:var(--aqua);color:var(--ink)}
+
+/* DrGutsy page: its main buttons in Golden Amber for warmth */
+[data-view="dr-gutsy"] .btn-dark{background:var(--amber);color:var(--ink)}
+[data-view="dr-gutsy"] .btn-dark:hover{background:var(--ink);color:#fff}
+
+/* Sound switches in Golden Amber */
+.lvid-sound.on{background:var(--amber);color:var(--ink)}
+
+/* Small touches */
+.acc-item.open .pm{background:var(--aqua);border-color:var(--aqua)}
+.pill.pre{background:var(--cream);color:#6B4E00}
+.tcols .tcol:nth-child(2) .tq{color:var(--aqua-ink)}
+.tcols .tcol:nth-child(3) .tq{color:var(--amber-ink)}
+
+/* CTA panels: the brand leaf mark */
+.cta .cta-leaf{position:absolute;right:clamp(24px,5vw,90px);top:50%;transform:translateY(-50%);width:min(30vw,340px);height:104%;pointer-events:none;z-index:0}
+.cta-leaf path{fill:none;stroke:rgba(89,117,11,.38);stroke-width:30;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){.cta .cta-leaf{width:34vw;height:46%;top:auto;bottom:-6%;right:-2%;transform:none;opacity:.75}}

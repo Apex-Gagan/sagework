@@ -32,7 +32,7 @@ const QUICK_LINKS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: 'Research', to: 'knowledge', section: 'research' },
       { label: 'White Papers', to: 'knowledge', section: 'white-papers' },
-      { label: 'Dr Gutsy', to: 'dr-gutsy' },
+      { label: 'DrGutsy', to: 'dr-gutsy' },
     ],
   },
 ];

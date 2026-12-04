@@ -13,7 +13,7 @@ export function MidlifeHealth() {
             <h2 className="d2">Perimenopause, menopause and the years beyond.</h2>
           </div>
           <div className="c-r">
-            <ContentToCome title="Dr Gutsy on midlife health" owner="content creator">
+            <ContentToCome title="DrGutsy on midlife health" owner="content creator">
               Questions, explainers and episodes for this theme.
             </ContentToCome>
             <WisePapers numbers={['01', '06']} />
