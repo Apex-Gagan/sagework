@@ -1,6 +1,7 @@
 import { SHOW_PENDING_CONTENT } from '../../config/launch';
 import type { ViewName } from '../../routing/views';
 import { HashLink } from '../navigation/HashLink';
+import { SocialLinks } from '../shared/SocialLinks';
 
 interface FooterLink {
   label: string;
@@ -55,6 +56,7 @@ export function Footer() {
             <p className="d3" style={{ maxWidth: '18ch' }}>
               Built on Biology. Integrated Through Systems. Scaled for Human Potential.
             </p>
+            <SocialLinks />
           </div>
           {QUICK_LINKS.map(({ title, links }) => (
             <div key={title}>
