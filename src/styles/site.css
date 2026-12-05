@@ -254,7 +254,19 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 
 /* ---------- news ---------- */
 .podcast{align-items:center}
-.podcast-cover{grid-column:1 / span 6;position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:16 / 9;background:var(--ink);box-shadow:0 24px 60px -28px rgba(12,13,11,.45)}
+.podcast-player{grid-column:1 / span 6;margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -28px rgba(12,13,11,.45)}
+.podcast-stage{position:relative;aspect-ratio:16 / 9;background:var(--ink)}
+.podcast-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.podcast-cover{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;overflow:hidden}
+.podcast-cover:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+/* channel bar: always shown, below the player rather than over it */
+.podcast-bar{display:flex;align-items:center;padding:14px 18px;background:#fff;border-top:1px solid var(--line)}
+.podcast-channel{display:flex;align-items:center;gap:12px;min-width:0;color:var(--ink);text-decoration:none}
+.podcast-yt{flex:none;display:block}
+.podcast-channel-text{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.podcast-channel-text b{font-weight:600;font-size:.95rem}
+.podcast-channel-text span{font-size:.8rem;color:var(--muted)}
+.podcast-channel:hover b{text-decoration:underline;text-underline-offset:3px}
 .podcast-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
 .podcast-cover:hover img{transform:scale(1.03)}
 .podcast-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s var(--ease),background .3s}

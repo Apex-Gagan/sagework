@@ -56,6 +56,7 @@ export const MEDIA = {
   }),
 
   // Our Approach. The triad pictures sit inside the SAGE Triad droplets.
+  'approach-gap': image('Our Approach · Human Adaptation Gap', '4 / 3'),
   'triad-biology': image('SAGE Triad · Biology', '1 / 1', {
     file: 'triad-biology.webp',
     alt: 'A scientist examining a plant sample in a laboratory',
