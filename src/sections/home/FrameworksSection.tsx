@@ -1,6 +1,7 @@
 import { HashLink } from '../../components/navigation/HashLink';
+import { Media } from '../../components/shared/Media';
 import { SageOs } from '../../components/shared/SageOs';
-import { TriadDrops } from '../../components/shared/TriadDrops';
+import { TriadColumns } from '../../components/shared/TriadColumns';
 
 /** SAGE Triad and SAGE OS at a glance; Our Approach has the full explanation. */
 export function FrameworksSection() {
@@ -20,7 +21,8 @@ export function FrameworksSection() {
               The SAGE Triad <span className="arr">→</span>
             </HashLink>
           </div>
-          <TriadDrops variant="short" />
+          <Media id="triad-film" className="triad-film" />
+          <TriadColumns variant="short" />
         </div>
       </div>
       <div className="sec dark">
