@@ -8,12 +8,21 @@ interface MediaProps {
   /** Keep the slot's aspect ratio (off when the layout sets the size). */
   sized?: boolean;
   priority?: boolean;
-  /** For videos with a soundtrack: offer a sound switch. They always start silent. */
+  /** For videos with a soundtrack: offer a sound switch. They start silent unless `soundOn`. */
   sound?: boolean;
+  /** With `sound`: play with sound by default (see LoopVideo). */
+  soundOn?: boolean;
 }
 
 /** A photo or video from the media register, or its placeholder until the file is supplied. */
-export function Media({ id, className, sized = true, priority = false, sound = false }: MediaProps) {
+export function Media({
+  id,
+  className,
+  sized = true,
+  priority = false,
+  sound = false,
+  soundOn = false,
+}: MediaProps) {
   const slot: MediaSlot = MEDIA[id];
   const style = sized && slot.ratio ? { aspectRatio: slot.ratio } : undefined;
 
@@ -29,6 +38,7 @@ export function Media({ id, className, sized = true, priority = false, sound = f
         poster={slot.poster}
         priority={priority}
         sound={sound}
+        soundOn={soundOn}
       />
     );
   }

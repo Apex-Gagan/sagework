@@ -25,7 +25,11 @@ export function GutsyMethod() {
         <div className="wrap">
           <div className="head">
             <div>
-              <p className="label">How DrGutsy approaches a question</p>
+              <p className="label">
+                <span>
+                  How <span className="keep-case">DrGutsy</span> approaches a question
+                </span>
+              </p>
               <h2 className="d2">Listen. Investigate. Explain. Connect.</h2>
             </div>
           </div>

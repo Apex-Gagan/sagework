@@ -6,7 +6,11 @@ export function AboutGutsy() {
     <section id={sectionId('dr-gutsy', 'about')} className="anchor sec s paper">
       <div className="wrap two">
         <div className="c-l">
-          <p className="label">About DrGutsy</p>
+          <p className="label">
+            <span>
+              About <span className="keep-case">DrGutsy</span>
+            </span>
+          </p>
           <h2 className="d2">Every stage of a woman's life deserves clear science.</h2>
         </div>
         <div className="c-r">

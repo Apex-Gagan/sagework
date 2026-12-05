@@ -11,8 +11,14 @@ interface LoopVideoProps {
   style?: CSSProperties;
   /** Load the poster straight away; for heroes. */
   priority?: boolean;
-  /** The file has a soundtrack: offer a button for it. It always starts silent. */
+  /** The file has a soundtrack: offer a button for it. It starts silent unless `soundOn`. */
   sound?: boolean;
+  /**
+   * With `sound`: play with sound whenever it is on screen, until the visitor turns it off. Browsers
+   * only allow that once the visitor has interacted with the page; until then it plays silent and
+   * the sound comes in at their first click or key press.
+   */
+  soundOn?: boolean;
 }
 
 /** Share of the video that must be on screen for its sound to carry on. */
@@ -20,6 +26,9 @@ const AUDIBLE_RATIO = 0.35;
 
 /** Silences whichever video is currently audible, so only one ever is. */
 let silenceCurrent: (() => void) | null = null;
+
+/** Whether the browser will let a video play with sound: the visitor has interacted with the page. */
+const soundAllowed = () => navigator.userActivation?.hasBeenActive ?? true;
 
 /**
  * Decorative looping video, silent unless the visitor turns its sound on. Nothing is downloaded
@@ -34,6 +43,7 @@ export function LoopVideo({
   style,
   priority = false,
   sound = false,
+  soundOn = false,
 }: LoopVideoProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -42,20 +52,32 @@ export function LoopVideo({
   const [loaded, setLoaded] = useState(false);
   const [showing, setShowing] = useState(false);
   const [audible, setAudible] = useState(false);
+  /** Sound-on video waiting for the visitor's first interaction before its sound can play. */
+  const [awaitingGesture, setAwaitingGesture] = useState(false);
+  /** Enough of the video is on screen for its sound to carry on. */
+  const visibleRef = useRef(false);
+  /** The visitor turned the sound off; a sound-on video then stays silent. */
+  const mutedByVisitorRef = useRef(false);
 
   const silence = useCallback(() => {
     setAudible(false);
     if (silenceCurrent === silence) silenceCurrent = null;
   }, []);
 
+  const claimSound = useCallback(() => {
+    if (silenceCurrent !== silence) silenceCurrent?.();
+    silenceCurrent = silence;
+    setAudible(true);
+  }, [silence]);
+
   const toggleSound = () => {
+    setAwaitingGesture(false);
+    mutedByVisitorRef.current = audible;
     if (audible) {
       silence();
       return;
     }
-    silenceCurrent?.();
-    silenceCurrent = silence;
-    setAudible(true);
+    claimSound();
     setPaused(false);
   };
 
@@ -63,8 +85,14 @@ export function LoopVideo({
     const observer = new IntersectionObserver(
       ([entry]) => {
         setInView(entry.isIntersecting);
-        // Scrolling or navigating away turns the sound off, and it stays off on return.
-        if (entry.intersectionRatio < AUDIBLE_RATIO) silence();
+        visibleRef.current = entry.intersectionRatio >= AUDIBLE_RATIO;
+        // Scrolling or navigating away turns the sound off. It stays off on return, except on a
+        // sound-on video the visitor has not silenced.
+        if (!visibleRef.current) silence();
+        else if (soundOn && !mutedByVisitorRef.current) {
+          if (soundAllowed()) claimSound();
+          else setAwaitingGesture(true);
+        }
       },
       { threshold: [0, AUDIBLE_RATIO] },
     );
@@ -73,7 +101,21 @@ export function LoopVideo({
       observer.disconnect();
       silence();
     };
-  }, [silence]);
+  }, [silence, claimSound, soundOn]);
+
+  useEffect(() => {
+    if (!awaitingGesture) return;
+    const onGesture = (event: Event) => {
+      // Presses on this video's own buttons are theirs to handle.
+      if (rootRef.current?.contains(event.target as Node)) return;
+      if (!soundAllowed()) return;
+      setAwaitingGesture(false);
+      if (visibleRef.current && !mutedByVisitorRef.current) claimSound();
+    };
+    const events = ['click', 'keydown'] as const;
+    events.forEach((type) => window.addEventListener(type, onGesture, true));
+    return () => events.forEach((type) => window.removeEventListener(type, onGesture, true));
+  }, [awaitingGesture, claimSound]);
 
   const playing = inView && !paused;
   // With no poster, load the file once on screen even while paused, so its first frame shows.
@@ -85,10 +127,21 @@ export function LoopVideo({
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    // Autoplay can be refused (e.g. battery saver); the poster stays up in that case.
-    if (playing) video.play().catch(() => {});
-    else video.pause();
-  }, [playing, loaded]);
+    if (!playing) {
+      video.pause();
+      return;
+    }
+    video.play().catch((error: unknown) => {
+      // Starting with sound was refused: play silent and bring the sound in at the next gesture.
+      if (error instanceof DOMException && error.name === 'NotAllowedError' && !video.muted) {
+        video.muted = true;
+        silence();
+        setAwaitingGesture(true);
+        video.play().catch(() => {});
+      }
+      // Otherwise autoplay was refused outright (e.g. battery saver) and the poster stays up.
+    });
+  }, [playing, loaded, silence]);
 
   return (
     <div className={className ? `lvid ${className}` : 'lvid'} ref={rootRef} style={style}>
