@@ -126,6 +126,42 @@
 .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
 .legal a:hover{color:var(--forest)}
 
+/* social icons: quiet at rest; on hover or focus each fills with its network's colour from the
+   bottom up, lifts, and its mark moves in its own way */
+ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padding:0}
+.soc li{transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.soc.waiting li{opacity:0;transform:translateY(16px) scale(.8)}
+.soc-link{--brand:var(--ink);--glow:rgba(12,13,11,.35);position:relative;isolation:isolate;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--ink);transition:transform .45s var(--ease),box-shadow .45s var(--ease),color .3s}
+.soc-link::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--brand);clip-path:inset(100% 0 0 0);transition:clip-path .45s var(--ease)}
+.soc-link svg{display:block;overflow:visible;transition:transform .45s var(--ease),filter .3s}
+.soc-play{fill:var(--paper);transition:fill .3s;transform-box:fill-box;transform-origin:center}
+/* the network's name, in its colour, above the icon */
+.soc-link::after{content:attr(data-name);position:absolute;left:50%;bottom:calc(100% + 10px);padding:5px 10px;border-radius:999px;background:var(--brand);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.02em;line-height:1.2;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,6px);transition:opacity .25s,transform .35s var(--ease)}
+.soc-link:is(:hover,:focus-visible){color:#fff;transform:translateY(-4px);box-shadow:0 16px 28px -14px var(--glow)}
+.soc-link:is(:hover,:focus-visible)::before{clip-path:inset(0 0 0 0)}
+.soc-link:is(:hover,:focus-visible)::after{opacity:1;transform:translate(-50%,0)}
+.soc-link:focus-visible{outline-offset:4px;border-radius:50%}
+.fgrid .soc-link:hover{color:#fff}
+
+.soc-instagram{--brand:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);--glow:rgba(214,36,159,.55)}
+.soc-facebook{--brand:#1877F2;--glow:rgba(24,119,242,.55)}
+.soc-tiktok{--brand:#010101;--glow:rgba(254,44,85,.45)}
+.soc-youtube{--brand:#FF0033;--glow:rgba(255,0,51,.5)}
+.soc-linkedin{--brand:#0A66C2;--glow:rgba(10,102,194,.55)}
+
+.soc-instagram:is(:hover,:focus-visible) svg{animation:soc-tilt .6s var(--ease) both}
+.soc-facebook:is(:hover,:focus-visible) svg{animation:soc-hop .6s var(--ease) both}
+.soc-tiktok:is(:hover,:focus-visible) svg{filter:drop-shadow(-1.5px -1px 0 #25F4EE) drop-shadow(1.5px 1px 0 #FE2C55);animation:soc-glitch .45s steps(1) both}
+.soc-youtube:is(:hover,:focus-visible) svg{animation:soc-pop .55s var(--ease) both}
+.soc-youtube:is(:hover,:focus-visible) .soc-play{fill:#FF0033;animation:soc-nudge .9s ease-in-out .3s infinite}
+.soc-linkedin:is(:hover,:focus-visible) svg{animation:soc-pop .55s var(--ease) both}
+
+@keyframes soc-tilt{40%{transform:rotate(-14deg) scale(1.14)}70%{transform:rotate(6deg) scale(1.04)}100%{transform:scale(1.06)}}
+@keyframes soc-hop{30%{transform:translateY(-5px)}55%{transform:translateY(1px)}75%{transform:translateY(-2px)}100%{transform:none}}
+@keyframes soc-glitch{0%{transform:translate(-2px,1px)}25%{transform:translate(2px,-1px)}50%{transform:translate(-1px,-1px)}75%{transform:translate(1px,1px)}100%{transform:none}}
+@keyframes soc-pop{40%{transform:scale(1.22)}70%{transform:scale(.96)}100%{transform:scale(1.06)}}
+@keyframes soc-nudge{50%{transform:translateX(1.5px) scale(1.12)}}
+
 /* ---------- SAGE Triad: water droplets (home and our approach) ---------- */
 /* home: label and headline on the left, introduction and link on the right */
 .triad-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:end}
