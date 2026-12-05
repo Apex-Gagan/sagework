@@ -55,7 +55,9 @@ export const MEDIA = {
     alt: 'Dr Shruti Pai',
   }),
 
-  // Our Approach. The triad pictures sit inside the SAGE Triad droplets.
+  // Our Approach. The triad film also plays on the home page.
+  'approach-gap': image('Our Approach · Human Adaptation Gap', '4 / 3'),
+  'triad-film': video('SAGE Triad · film', '16 / 9', { file: 'sageworks_video.mp4' }),
   'triad-biology': image('SAGE Triad · Biology', '1 / 1', {
     file: 'triad-biology.webp',
     alt: 'A scientist examining a plant sample in a laboratory',

@@ -67,10 +67,9 @@
 /* ---------- The Sagework Edit: reels in a sliding row ---------- */
 .edit{position:relative;overflow:hidden;padding-block:clamp(72px,8vw,120px) clamp(56px,6vw,96px);background:#fff;color:var(--ink)}
 .edit-head{position:relative;z-index:2;text-align:center}
-.edit-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:7px 15px;border-radius:999px;border:1px solid var(--moss);background:rgba(154,202,40,.1);color:var(--forest);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
-.edit-eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime)}
 .edit-title{margin:0 auto;max-width:17ch;font-family:var(--f-display);font-weight:600;font-size:clamp(2.3rem,5.2vw,5rem);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
-.edit-accent{color:var(--forest)}
+.edit-link{color:var(--forest);text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em;text-decoration-color:rgba(154,202,40,.55);transition:text-decoration-color .3s,color .3s}
+.edit-link:hover,.edit-link:focus-visible{color:var(--ink);text-decoration-color:var(--lime)}
 .edit-cta{box-shadow:0 16px 36px -18px rgba(89,117,11,.55)}
 /* white on white: the next section need not add its full top padding */
 .edit + .sec{padding-top:clamp(24px,3vw,48px)}
@@ -162,7 +161,7 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 @keyframes soc-pop{40%{transform:scale(1.22)}70%{transform:scale(.96)}100%{transform:scale(1.06)}}
 @keyframes soc-nudge{50%{transform:translateX(1.5px) scale(1.12)}}
 
-/* ---------- SAGE Triad: water droplets (home and our approach) ---------- */
+/* ---------- SAGE Triad: film and the three domains (home and our approach) ---------- */
 /* home: label and headline on the left, introduction and link on the right */
 .triad-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:end}
 .triad-intro > .label{grid-column:1;grid-row:1}
@@ -170,49 +169,10 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 .triad-intro > .grey{grid-column:2;grid-row:1 / span 2;align-self:end;margin:0}
 .triad-intro > .ul{grid-column:2;grid-row:3;justify-self:start;margin-top:18px}
 @media (max-width:860px){.triad-intro{display:block}.triad-intro > .grey{margin-top:16px}}
-.triad-intro + .drops{margin-top:clamp(48px,6vw,80px)}
-.head + .drops{margin-top:clamp(8px,2vw,24px)}
-
-.drops{display:block;min-width:0}
-.drops [hidden]{display:none!important}
-.drops-stage{position:relative;width:100%;height:clamp(460px,46vw,660px);max-width:100%;border-radius:28px;overflow:hidden;background:#EEEEEA;touch-action:pan-y}
-.drops-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.drop-hit{position:absolute;left:0;top:0;width:10px;height:10px;border-radius:50%;background:transparent;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;pointer-events:none;color:var(--ink)}
-.drops.ready .drop-hit{pointer-events:auto}
-.drop-hit:focus{outline:none}
-.drop-hit:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--lime)}
-.drop-hit .dl{position:absolute;top:calc(100% + var(--ly,12px));left:50%;white-space:nowrap;display:inline-flex;align-items:center;gap:9px;
-  padding:9px 16px 9px 13px;border-radius:999px;background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(12,13,11,.08);font-size:.95rem;font-weight:500;letter-spacing:-.005em;color:var(--ink);
-  opacity:0;transform:translate(-50%,24px) scale(.96);transition:opacity .8s var(--ease),transform 1s var(--ease),background .35s,color .35s}
-.drop-hit .dl b{width:9px;height:9px;border-radius:50%;flex:none}
-.drop-hit[data-i="0"] .dl b{background:var(--lime)}
-.drop-hit[data-i="1"] .dl b{background:var(--aqua)}
-.drop-hit[data-i="2"] .dl b{background:var(--amber)}
-.drops.ready .drop-hit .dl{opacity:1;transform:translate(-50%,0)}
-.drops.ready .drop-hit[data-i="1"] .dl{transition-delay:.15s}
-.drops.ready .drop-hit[data-i="2"] .dl{transition-delay:.3s}
-.drops.has-sel .drop-hit:not(.info) .dl{opacity:.72;transition-delay:0s}
-.drop-hit.info .dl,.drops.has-sel .drop-hit[aria-pressed="true"] .dl{background:var(--ink);color:#fff;border-color:var(--ink)}
-/* a name shows only once its droplet is there: Biology's rises out of the water with it, the other two follow the split */
-.drops.ready .drop-hit.info .dl,.drops.rising .drop-hit[data-i="0"] .dl,.drops.has-sel .drop-hit[aria-pressed="true"] .dl{opacity:1;transform:translate(-50%,0) scale(1.08)}
-.drop-hit:not(.info):hover .dl{background:#fff}
-.drops.small.has-sel .drop-hit[aria-pressed="false"] .dl{opacity:0}
-.drops-info{padding-top:clamp(22px,3vw,36px)}
-.drops-detail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:start}
-.drops-detail.in{animation:ddIn .6s var(--ease) both}
-@keyframes ddIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.drops-detail .dd-n{font-size:.78rem;letter-spacing:.08em;color:var(--muted)}
-.drops-detail .dd-h{margin:4px 0 6px}
-.drops-detail .dd-q{margin:0;font-family:var(--f-display);font-size:1.12rem;letter-spacing:-.02em;color:var(--ink);transition:color .3s}
-.drops-detail[data-domain="biology"] .dd-q{color:var(--forest)}
-.drops-detail[data-domain="environment"] .dd-q{color:var(--aqua-ink)}
-.drops-detail[data-domain="behaviour"] .dd-q{color:var(--amber-ink)}
-.drops-detail .dd-p{grid-column:1 / -1;margin:0;color:var(--ink-2)}
-.dd-close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;line-height:1;cursor:pointer;transition:background .3s}
-.dd-close:hover{background:var(--lime);border-color:var(--lime)}
-@media (min-width:900px){.drops-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:20px clamp(24px,4vw,56px);max-width:1100px;margin:0 auto}.drops-detail .dd-p{grid-column:auto}}
-@media (max-width:700px){.drops-stage{border-radius:22px;height:auto;aspect-ratio:1/1.1}.drop-hit .dl{font-size:.85rem;padding:7px 13px 7px 11px}}
+.triad-intro + .triad-film{margin-top:clamp(48px,6vw,80px)}
+.head + .triad-film{margin-top:clamp(8px,2vw,24px)}
+.triad-film{border-radius:28px;margin-bottom:clamp(32px,4vw,56px)}
+@media (max-width:760px){.triad-film{border-radius:22px}}
 
 /* ---------- home ---------- */
 /* the DrGutsy card keeps its own height beside the research list, and stays in view along it */
@@ -254,7 +214,19 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 
 /* ---------- news ---------- */
 .podcast{align-items:center}
-.podcast-cover{grid-column:1 / span 6;position:relative;display:block;border-radius:22px;overflow:hidden;aspect-ratio:16 / 9;background:var(--ink);box-shadow:0 24px 60px -28px rgba(12,13,11,.45)}
+.podcast-player{grid-column:1 / span 6;margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 24px 60px -28px rgba(12,13,11,.45)}
+.podcast-stage{position:relative;aspect-ratio:16 / 9;background:var(--ink)}
+.podcast-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.podcast-cover{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;overflow:hidden}
+.podcast-cover:focus-visible{outline:3px solid var(--lime);outline-offset:-3px}
+/* channel bar: always shown, below the player rather than over it */
+.podcast-bar{display:flex;align-items:center;padding:14px 18px;background:#fff;border-top:1px solid var(--line)}
+.podcast-channel{display:flex;align-items:center;gap:12px;min-width:0;color:var(--ink);text-decoration:none}
+.podcast-yt{flex:none;display:block}
+.podcast-channel-text{display:flex;flex-direction:column;min-width:0;line-height:1.3}
+.podcast-channel-text b{font-weight:600;font-size:.95rem}
+.podcast-channel-text span{font-size:.8rem;color:var(--muted)}
+.podcast-channel:hover b{text-decoration:underline;text-underline-offset:3px}
 .podcast-cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
 .podcast-cover:hover img{transform:scale(1.03)}
 .podcast-play{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .3s var(--ease),background .3s}

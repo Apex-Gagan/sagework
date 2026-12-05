@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { ReelPlayer } from '../../components/reels/ReelPlayer';
 import { ReelStrip } from '../../components/reels/ReelStrip';
-import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE, REELS, type Reel } from '../../data/reels';
+import {
+  DRGUTSY_INSTAGRAM_HANDLE,
+  DRGUTSY_INSTAGRAM_PROFILE,
+  INSTAGRAM_HANDLE,
+  INSTAGRAM_PROFILE,
+  REELS,
+  type Reel,
+} from '../../data/reels';
 
 function InstagramIcon() {
   return (
@@ -28,9 +35,28 @@ export function SageworkEdit() {
   return (
     <section className="edit" aria-labelledby="edit-title">
       <div className="wrap edit-head">
-        <p className="edit-eyebrow">The Sagework Edit</p>
         <h2 className="edit-title" id="edit-title">
-          Short films from Sagework and <span className="edit-accent">DrGutsy.</span>
+          Engage with our community,{' '}
+          <a
+            className="edit-link"
+            href={INSTAGRAM_PROFILE}
+            target="_blank"
+            rel="noopener"
+            aria-label={`Sagework on Instagram, ${INSTAGRAM_HANDLE}`}
+          >
+            Sagework
+          </a>{' '}
+          and{' '}
+          <a
+            className="edit-link"
+            href={DRGUTSY_INSTAGRAM_PROFILE}
+            target="_blank"
+            rel="noopener"
+            aria-label={`DrGutsy on Instagram, ${DRGUTSY_INSTAGRAM_HANDLE}`}
+          >
+            DrGutsy
+          </a>
+          .
         </h2>
       </div>
       <ReelStrip reels={REELS} onOpen={setOpen} paused={open !== null}>

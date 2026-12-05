@@ -84,6 +84,9 @@
 .hfounder{align-items:center}
 .hfounder .fphoto img{object-position:74% 50%}
 
+/* our approach: the Human Adaptation Gap picture, under its heading */
+.gapimg{display:block;width:100%;margin-top:24px;border-radius:22px}
+
 /* triad columns */
 .tvid{border-radius:22px;height:clamp(200px,20vw,300px);margin-bottom:28px}
 @media (max-width:860px){.tvid{height:auto;aspect-ratio:4/3}}
@@ -91,6 +94,13 @@
 /* sense films, full width below each sense's text and panel */
 .svid{border-radius:28px}
 @media (max-width:760px){.svid{border-radius:22px}}
+/* soft white fade in from each corner; sits under the sound and pause buttons */
+.lvid.svid::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at top left,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 12%,rgba(255,255,255,0) 26%),
+    radial-gradient(ellipse at top right,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 12%,rgba(255,255,255,0) 26%),
+    radial-gradient(ellipse at bottom left,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 12%,rgba(255,255,255,0) 26%),
+    radial-gradient(ellipse at bottom right,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 12%,rgba(255,255,255,0) 26%)}
 
 @media (max-width:860px){
   .hhero .vhero-scrim{background:linear-gradient(0deg,rgba(12,13,11,.86) 0%,rgba(12,13,11,.58) 55%,rgba(12,13,11,.12) 100%)}

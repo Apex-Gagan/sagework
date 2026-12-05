@@ -2,6 +2,10 @@
 export const INSTAGRAM_PROFILE = 'https://www.instagram.com/drshrutipai/';
 export const INSTAGRAM_HANDLE = '@drshrutipai';
 
+/** DrGutsy's Instagram account. */
+export const DRGUTSY_INSTAGRAM_PROFILE = 'https://www.instagram.com/dr.gutsy/';
+export const DRGUTSY_INSTAGRAM_HANDLE = '@dr.gutsy';
+
 export interface Reel {
   /** Shortcode from the reel's address, instagram.com/reel/<code>/. */
   code: string;
