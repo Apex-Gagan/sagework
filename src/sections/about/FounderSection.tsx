@@ -1,9 +1,7 @@
-import { useRef } from 'react';
 import { HashLink } from '../../components/navigation/HashLink';
 import { Media } from '../../components/shared/Media';
-import type { MediaId } from '../../data/media';
-import { scrollBehavior } from '../../lib/motion';
 import { sectionId } from '../../routing/views';
+import { SageworkEdit } from './SageworkEdit';
 
 /** Founder credentials, grouped as the deck asks: business, science, design, education. */
 const CREDENTIALS = [
@@ -29,22 +27,7 @@ const CREDENTIALS = [
   },
 ];
 
-const GALLERY: MediaId[] = [
-  'founder-gallery-1',
-  'founder-gallery-2',
-  'founder-gallery-3',
-  'founder-gallery-4',
-  'founder-gallery-5',
-];
-
 export function FounderSection() {
-  const stripRef = useRef<HTMLDivElement>(null);
-  const scroll = (direction: 1 | -1) =>
-    stripRef.current?.scrollBy({
-      left: direction * stripRef.current.clientWidth * 0.6,
-      behavior: scrollBehavior,
-    });
-
   return (
     <section id={sectionId('about', 'founder')} className="anchor">
       <div className="wrap two fintro" style={{ alignItems: 'center' }}>
@@ -119,33 +102,7 @@ export function FounderSection() {
         </dl>
       </div>
 
-      <div className="sec paper fgal" style={{ marginTop: 'clamp(64px,8vw,120px)' }}>
-        <div className="wrap fgal-head">
-          <div>
-            <p className="label">Gallery</p>
-            <h2 className="d2">In pictures.</h2>
-          </div>
-          <div className="row">
-            <button className="fgal-btn" aria-label="Previous photos" onClick={() => scroll(-1)}>
-              ←
-            </button>
-            <button className="fgal-btn" aria-label="Next photos" onClick={() => scroll(1)}>
-              →
-            </button>
-          </div>
-        </div>
-        <div
-          className="fgal-strip"
-          ref={stripRef}
-          tabIndex={0}
-          role="region"
-          aria-label="Photos of Dr Shruti Pai"
-        >
-          {GALLERY.map((id) => (
-            <Media key={id} id={id} className="fgal-item" />
-          ))}
-        </div>
-      </div>
+      <SageworkEdit />
 
       <div className="sec">
         <div className="wrap two" style={{ alignItems: 'end' }}>

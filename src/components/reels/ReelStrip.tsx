@@ -1,6 +1,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type FocusEvent,
@@ -12,39 +13,40 @@ import { reelEmbedUrl, reelLength, type Reel } from '../../data/reels';
 import { imageUrl } from '../../lib/imageUrl';
 import { prefersReducedMotion } from '../../lib/motion';
 
-/** Cards per second while the arc turns on its own. */
+/** Cards per second while the row moves on its own. */
 const SPEED = 0.2;
-/** Pause after the visitor drags, swipes or picks a card before the arc turns again. */
+/** Pause after the visitor drags, swipes or picks a card before the row moves again. */
 const RESUME_MS = 2200;
 /** Movement that turns a press into a drag. */
 const DRAG_PX = 6;
-/** The front card's size on screen, relative to its layout size. */
-const FRONT_SCALE = 0.62;
+/** A card's size on screen, relative to its layout size. Card text and icons are sized for this. */
+const CARD_SCALE = 0.62;
 
 interface Geometry {
-  /** Card width before perspective. */
-  cardWidth: number;
-  /** Radius of the circle the cards stand on. The viewer is at its centre, so the arc curves in. */
-  radius: number;
-  perspective: number;
-  /** Angle between neighbouring cards, in radians. */
+  /** Card width on screen. */
+  width: number;
+  /** Distance from one card to the next on screen: a card and a gap. */
   step: number;
+  /** Cards in the row: the reels, repeated until they are wider than the stage. */
+  slots: number;
 }
 
-/** Sizes for a stage of the given width: five cards across a desktop, one and a bit on a phone. */
-function geometry(width: number): Geometry {
-  const front = Math.min(210, Math.max(150, width * 0.13));
-  const cardWidth = front / FRONT_SCALE;
-  const radius = cardWidth * 3.5;
-  return { cardWidth, radius, perspective: radius * FRONT_SCALE, step: (cardWidth * 1.1) / radius };
+/** Sizes for a stage of the given width: five and a half cards across a desktop, one and a bit on a phone. */
+function geometry(stageWidth: number, count: number): Geometry {
+  const width = Math.min(240, Math.max(160, stageWidth * 0.16));
+  const step = width + Math.min(24, Math.max(14, stageWidth * 0.016));
+  // Enough copies that a card leaves one side and comes back on the other while off screen.
+  const copies = Math.max(1, Math.ceil((stageWidth + step + 1) / (count * step)));
+  return { width, step, slots: count * copies };
 }
 
-/** How far card `index` is from the front, in cards, between -count/2 and count/2. */
-function offset(index: number, position: number, count: number) {
-  const ahead = (((index - position) % count) + count) % count;
-  return ahead > count / 2 ? ahead - count : ahead;
+/** How far slot `index` is from the centre, in cards, between -slots/2 and slots/2. */
+function offset(index: number, position: number, slots: number) {
+  const ahead = (((index - position) % slots) + slots) % slots;
+  return ahead > slots / 2 ? ahead - slots : ahead;
 }
 
+const wrap = (value: number, slots: number) => ((Math.round(value) % slots) + slots) % slots;
 const pad = (value: number) => String(value).padStart(2, '0');
 
 /** The picture on a card: the reel's own video, its cover, or Instagram's player cropped to it. */
@@ -61,7 +63,7 @@ function CardMedia({ reel, playing }: { reel: Reel; playing: boolean }) {
     return (
       <video
         ref={videoRef}
-        className="ring-media"
+        className="reel-media"
         src={imageUrl(reel.file)}
         poster={reel.poster && imageUrl(reel.poster)}
         muted
@@ -72,11 +74,11 @@ function CardMedia({ reel, playing }: { reel: Reel; playing: boolean }) {
     );
   }
   if (reel.poster) {
-    return <img className="ring-media" src={imageUrl(reel.poster)} alt="" decoding="async" />;
+    return <img className="reel-media" src={imageUrl(reel.poster)} alt="" decoding="async" />;
   }
   return (
     <iframe
-      className="ring-embed"
+      className="reel-embed"
       src={reelEmbedUrl(reel.code)}
       title={`Instagram reel: ${reel.title}`}
       loading="lazy"
@@ -85,30 +87,30 @@ function CardMedia({ reel, playing }: { reel: Reel; playing: boolean }) {
   );
 }
 
-interface ReelRingProps {
+interface ReelStripProps {
   reels: Reel[];
   onOpen: (reel: Reel) => void;
-  /** Hold the arc still, e.g. while a reel is open. */
+  /** Hold the row still, e.g. while a reel is open. */
   paused?: boolean;
-  /** Shown under the arc, above the counter. */
+  /** Shown under the row, above the counter. */
   children?: ReactNode;
 }
 
 /**
- * Reels standing on a curved arc that turns slowly by itself. Visitors drag or swipe it (or scroll
- * sideways), and tap a card to watch. It holds still on hover, on keyboard focus and while a reel
- * is open, and does not turn by itself under reduced motion.
+ * Reels in a straight row that loops and slides slowly by itself. Visitors drag or swipe it (or
+ * scroll sideways), and tap a card to watch. It holds still on hover, on keyboard focus and while
+ * a reel is open, and does not move by itself under reduced motion.
  */
-export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingProps) {
+export function ReelStrip({ reels, onOpen, paused = false, children }: ReelStripProps) {
   const count = reels.length;
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const geo = useRef<Geometry>(geometry(1200));
-  /** Position of the arc, in cards; the card at a whole number is at the front. */
+  const geo = useRef<Geometry>(geometry(1200, count));
+  /** Position of the row, in cards; the card at a whole number is in the centre. */
   const position = useRef(0);
   /** Cards per second left over from a fling. */
   const velocity = useRef(0);
-  /** Position the arc is easing to, after a card is picked. */
+  /** Position the row is easing to, after a card is picked. */
   const target = useRef<number | null>(null);
   const holdUntil = useRef(0);
   const hovering = useRef(false);
@@ -118,7 +120,9 @@ export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingPr
   const drag = useRef<{ id: number; x: number; from: number; lastX: number; lastT: number; moved: boolean } | null>(null);
   /** A drag just ended: the click that may follow is not a tap. */
   const dragged = useRef(false);
+  /** The slot in the centre. */
   const [front, setFront] = useState(0);
+  const [slots, setSlots] = useState(count);
   const [dragging, setDragging] = useState(false);
   const [inView, setInView] = useState(false);
 
@@ -132,35 +136,38 @@ export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingPr
   }, [paused]);
 
   const layout = useCallback(() => {
-    const { radius, perspective, step } = geo.current;
-    cardRefs.current.forEach((card, index) => {
-      if (!card) return;
-      const angle = -offset(index, position.current, count) * step;
-      card.style.transform = `translateZ(${perspective}px) rotateY(${angle}rad) translateZ(${-radius}px)`;
-    });
-    const nearest = ((Math.round(position.current) % count) + count) % count;
+    const { width, step, slots: total } = geo.current;
+    const scale = `scale(${CARD_SCALE})`;
+    for (let index = 0; index < total; index++) {
+      const card = cardRefs.current[index];
+      if (card) card.style.transform = `translate3d(${offset(index, position.current, total) * step - width / 2}px,0,0) ${scale}`;
+    }
+    const nearest = wrap(position.current, total);
     if (nearest !== frontRef.current) {
       frontRef.current = nearest;
       setFront(nearest);
     }
-  }, [count]);
+  }, []);
 
   // Size everything to the stage, and keep it sized.
-  useEffect(() => {
+  useLayoutEffect(() => {
     const stage = stageRef.current!;
     const resize = () => {
-      geo.current = geometry(stage.clientWidth);
-      const { cardWidth, perspective } = geo.current;
-      stage.style.setProperty('--ring-cw', `${cardWidth}px`);
-      stage.style.setProperty('--ring-p', `${perspective}px`);
-      stage.style.setProperty('--ring-h', `${((cardWidth * 16) / 9) * FRONT_SCALE * 1.2}px`);
+      geo.current = geometry(stage.clientWidth, count);
+      const { width } = geo.current;
+      stage.style.setProperty('--reel-cw', `${width / CARD_SCALE}px`);
+      stage.style.setProperty('--reel-h', `${(width * 16) / 9}px`);
+      setSlots(geo.current.slots);
       layout();
     };
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(stage);
     return () => observer.disconnect();
-  }, [layout]);
+  }, [count, layout]);
+
+  // Place cards that a resize just added.
+  useLayoutEffect(layout, [slots, layout]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
@@ -168,7 +175,7 @@ export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingPr
     return () => observer.disconnect();
   }, []);
 
-  // The arc moves only while on screen.
+  // The row moves only while on screen.
   useEffect(() => {
     if (!inView) return;
     let frame = 0;
@@ -204,7 +211,7 @@ export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingPr
     return () => cancelAnimationFrame(frame);
   }, [inView, layout]);
 
-  // Sideways scrolling (trackpads, tilting wheels) turns the arc; vertical scrolling is left alone.
+  // Sideways scrolling (trackpads, tilting wheels) moves the row; vertical scrolling is left alone.
   useEffect(() => {
     const stage = stageRef.current!;
     const onWheel = (event: WheelEvent) => {
@@ -212,21 +219,43 @@ export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingPr
       event.preventDefault();
       target.current = null;
       velocity.current = 0;
-      position.current += event.deltaX / (geo.current.perspective * geo.current.step);
+      position.current += event.deltaX / geo.current.step;
       hold();
     };
     stage.addEventListener('wheel', onWheel, { passive: false });
     return () => stage.removeEventListener('wheel', onWheel);
   }, []);
 
-  const wrap = (value: number) => ((value % count) + count) % count;
-
-  /** Turn the arc so that card `index` comes to the front by the shortest way. */
-  const bringToFront = (index: number) => {
+  /** Slide the row so that `slot` comes to the centre by the shortest way. */
+  const bringToCentre = (slot: number) => {
     velocity.current = 0;
     hold();
-    if (target.current !== null && wrap(target.current) === index) return;
-    target.current = position.current + offset(index, position.current, count);
+    target.current = position.current + offset(slot, position.current, geo.current.slots);
+  };
+
+  /**
+   * Bring reel `index` to the centre by the shortest way, as the reel's first card: the one that
+   * takes keyboard focus. The copies look the same, so moving the row by whole sets of reels to
+   * swap a copy for the first card cannot be seen.
+   */
+  const bringReelToCentre = (index: number) => {
+    const total = geo.current.slots;
+    velocity.current = 0;
+    hold();
+    let slot: number;
+    if (target.current !== null && wrap(target.current, total) % count === index) {
+      slot = wrap(target.current, total);
+    } else {
+      slot = index;
+      for (let copy = index + count; copy < total; copy += count) {
+        if (Math.abs(offset(copy, position.current, total)) < Math.abs(offset(slot, position.current, total))) {
+          slot = copy;
+        }
+      }
+      target.current = position.current + offset(slot, position.current, total);
+    }
+    position.current -= slot - index;
+    target.current -= slot - index;
   };
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -255,7 +284,7 @@ export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingPr
       event.currentTarget.setPointerCapture(event.pointerId);
       setDragging(true);
     }
-    const perCard = geo.current.perspective * geo.current.step;
+    const perCard = geo.current.step;
     position.current = current.from - dx / perCard;
     const dt = Math.max(8, event.timeStamp - current.lastT) / 1000;
     const instant = -(event.clientX - current.lastX) / perCard / dt;
@@ -283,12 +312,13 @@ export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingPr
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    // Step from where the arc is heading, so quick presses add up.
+    // Step from where the row is heading, so quick presses add up.
     const to = (target.current ?? Math.round(position.current)) + (event.key === 'ArrowRight' ? 1 : -1);
-    velocity.current = 0;
+    const index = wrap(to, geo.current.slots) % count;
     target.current = to;
-    hold();
-    cardRefs.current[wrap(to)]?.querySelector('button')?.focus({ preventScroll: true });
+    bringReelToCentre(index);
+    // Focus goes to the reel's first card, the one screen readers and Tab know about.
+    cardRefs.current[index]?.querySelector('button')?.focus({ preventScroll: true });
   };
 
   const onFocus = (event: FocusEvent<HTMLDivElement>) => {
@@ -299,10 +329,10 @@ export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingPr
   };
 
   return (
-    <div className="ring-wrap">
+    <div className="reels">
       <div
         ref={stageRef}
-        className={dragging ? 'ring dragging' : 'ring'}
+        className={dragging ? 'reels-track dragging' : 'reels-track'}
         role="region"
         aria-roledescription="carousel"
         aria-label="Reels. Use the left and right arrow keys to move between them."
@@ -320,51 +350,59 @@ export function ReelRing({ reels, onOpen, paused = false, children }: ReelRingPr
         onFocus={onFocus}
         onBlur={onBlur}
       >
-        {reels.map((reel, index) => (
-          <div
-            key={reel.code}
-            className="ring-card"
-            ref={(element) => {
-              cardRefs.current[index] = element;
-            }}
-          >
-            <div className="ring-media-wrap" inert>
-              <CardMedia reel={reel} playing={inView && !paused && index === front} />
+        {Array.from({ length: slots }, (_, slot) => {
+          const index = slot % count;
+          const reel = reels[index];
+          // Copies fill the loop on wide screens; only the first card of each reel is announced.
+          const copy = slot >= count;
+          return (
+            <div
+              key={`${reel.code}-${Math.floor(slot / count)}`}
+              className="reel-card"
+              aria-hidden={copy || undefined}
+              ref={(element) => {
+                cardRefs.current[slot] = element;
+              }}
+            >
+              <div className="reel-media-wrap" inert>
+                <CardMedia reel={reel} playing={inView && !paused && slot === front} />
+              </div>
+              <span className="reel-shade" aria-hidden="true" />
+              <span className="reel-tag" aria-hidden="true">
+                {reel.tag}
+              </span>
+              <span className="reel-len" aria-hidden="true">
+                {reelLength(reel.seconds)}
+              </span>
+              <span className="reel-play" aria-hidden="true" />
+              <span className="reel-title" aria-hidden="true">
+                {reel.title}
+              </span>
+              <button
+                type="button"
+                className="reel-hit"
+                tabIndex={copy ? -1 : undefined}
+                aria-label={`Watch ${reel.title} (${reel.tag}, ${reelLength(reel.seconds)})`}
+                onFocus={(event) => {
+                  if (event.currentTarget.matches(':focus-visible')) bringReelToCentre(index);
+                }}
+                onClick={() => {
+                  if (dragged.current) {
+                    dragged.current = false;
+                    return;
+                  }
+                  bringToCentre(slot);
+                  onOpen(reel);
+                }}
+              />
             </div>
-            <span className="ring-shade" aria-hidden="true" />
-            <span className="ring-tag" aria-hidden="true">
-              {reel.tag}
-            </span>
-            <span className="ring-len" aria-hidden="true">
-              {reelLength(reel.seconds)}
-            </span>
-            <span className="ring-play" aria-hidden="true" />
-            <span className="ring-title" aria-hidden="true">
-              {reel.title}
-            </span>
-            <button
-              type="button"
-              className="ring-hit"
-              aria-label={`Watch ${reel.title} (${reel.tag}, ${reelLength(reel.seconds)})`}
-              onFocus={(event) => {
-                if (event.currentTarget.matches(':focus-visible')) bringToFront(index);
-              }}
-              onClick={() => {
-                if (dragged.current) {
-                  dragged.current = false;
-                  return;
-                }
-                bringToFront(index);
-                onOpen(reel);
-              }}
-            />
-          </div>
-        ))}
+          );
+        })}
       </div>
-      <div className="ring-foot">
+      <div className="reels-foot">
         {children}
-        <p className="ring-count">
-          Reel {pad(front + 1)} / {pad(count)}
+        <p className="reels-count">
+          Reel {pad((front % count) + 1)} / {pad(count)}
         </p>
       </div>
     </div>

@@ -54,26 +54,6 @@ export const MEDIA = {
     file: PORTRAIT,
     alt: 'Dr Shruti Pai',
   }),
-  'founder-gallery-1': image('Founder · gallery 1', '3 / 4', {
-    file: 'PHOTO-2026-11-26-21-09-05.jpg',
-    alt: 'Dr Shruti Pai outdoors in a pale blue suit',
-  }),
-  'founder-gallery-2': image('Founder · gallery 2', '3 / 4', {
-    file: 'PHOTO-2026-11-26-21-09-08 2.jpg',
-    alt: 'Dr Shruti Pai beside a pool under a flowering tree',
-  }),
-  'founder-gallery-3': image('Founder · gallery 3', '3 / 4', {
-    file: 'PHOTO-2026-11-26-21-09-05 2.jpg',
-    alt: 'Dr Shruti Pai in an orange dress in a garden',
-  }),
-  'founder-gallery-4': image('Founder · gallery 4', '3 / 4', {
-    file: 'PHOTO-2026-11-26-21-09-08 3.jpg',
-    alt: 'Dr Shruti Pai playing tennis on an outdoor court',
-  }),
-  'founder-gallery-5': image('Founder · gallery 5', '3 / 4', {
-    file: 'photo-shruti.jpeg',
-    alt: 'Dr Shruti Pai in a yellow striped dress among purple flowers',
-  }),
 
   // Our Approach. The triad pictures sit inside the SAGE Triad droplets.
   'triad-biology': image('SAGE Triad · Biology', '1 / 1', {
