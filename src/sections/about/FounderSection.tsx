@@ -29,7 +29,13 @@ const CREDENTIALS = [
   },
 ];
 
-const GALLERY: MediaId[] = ['founder-gallery-1', 'founder-gallery-2', 'founder-gallery-3'];
+const GALLERY: MediaId[] = [
+  'founder-gallery-1',
+  'founder-gallery-2',
+  'founder-gallery-3',
+  'founder-gallery-4',
+  'founder-gallery-5',
+];
 
 export function FounderSection() {
   const stripRef = useRef<HTMLDivElement>(null);

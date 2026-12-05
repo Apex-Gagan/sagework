@@ -18,7 +18,11 @@ export function GutsyHero() {
       <div className="hero">
         <div className="wrap two" style={{ alignItems: 'center' }}>
           <div style={{ gridColumn: '1 / span 7' }}>
-            <p className="label">Our initiatives · DrGutsy</p>
+            <p className="label">
+              <span>
+                Our initiatives · <span className="keep-case">DrGutsy</span>
+              </span>
+            </p>
             <h1 className="d1">Women's health, explained with evidence.</h1>
             <p className="lede">
               Hormonal health, periods, fertility, perimenopause and menopause. Clear answers to the

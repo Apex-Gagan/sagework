@@ -44,12 +44,6 @@ export const MEDIA = {
     file: PORTRAIT,
     alt: 'Dr Shruti Pai',
   }),
-  'edit-reel-1': video('Sagework Edit · Sagework reel', '9 / 16'),
-  'edit-reel-2': video('Sagework Edit · DrGutsy reel', '9 / 16'),
-  'edit-reel-3': video('Sagework Edit · Sagework reel', '9 / 16'),
-  'edit-reel-4': video('Sagework Edit · DrGutsy reel', '9 / 16'),
-  'edit-reel-5': video('Sagework Edit · Sagework reel', '9 / 16'),
-  'edit-reel-6': video('Sagework Edit · DrGutsy reel', '9 / 16'),
 
   // About
   'founder-banner': image('Founder · banner cut-out', '701 / 926', {
@@ -71,6 +65,14 @@ export const MEDIA = {
   'founder-gallery-3': image('Founder · gallery 3', '3 / 4', {
     file: 'PHOTO-2026-11-26-21-09-05 2.jpg',
     alt: 'Dr Shruti Pai in an orange dress in a garden',
+  }),
+  'founder-gallery-4': image('Founder · gallery 4', '3 / 4', {
+    file: 'PHOTO-2026-11-26-21-09-08 3.jpg',
+    alt: 'Dr Shruti Pai playing tennis on an outdoor court',
+  }),
+  'founder-gallery-5': image('Founder · gallery 5', '3 / 4', {
+    file: 'photo-shruti.jpeg',
+    alt: 'Dr Shruti Pai in a yellow striped dress among purple flowers',
   }),
 
   // Our Approach. The triad pictures sit inside the SAGE Triad droplets.

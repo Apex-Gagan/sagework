@@ -56,7 +56,11 @@ export function CredibilitySection() {
           <div className="gutsy-card-col" style={{ gridColumn: '9 / span 4' }}>
             <HashLink to="dr-gutsy" className="feature paper">
               <div>
-                <p className="label">Our initiative · DrGutsy</p>
+                <p className="label">
+                  <span>
+                    Our initiative · <span className="keep-case">DrGutsy</span>
+                  </span>
+                </p>
                 <h3 className="d3">Curiosity backed by evidence.</h3>
                 <p className="grey">
                   DrGutsy is Sagework's women's health education platform: hormonal health,

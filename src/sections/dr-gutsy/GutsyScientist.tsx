@@ -6,7 +6,11 @@ export function GutsyScientist() {
     <div className="sec paper">
       <div className="wrap two">
         <div className="c-l">
-          <p className="label">Meet the scientist behind DrGutsy</p>
+          <p className="label">
+            <span>
+              Meet the scientist behind <span className="keep-case">DrGutsy</span>
+            </span>
+          </p>
           <h2 className="d2">Dr Shruti Pai</h2>
           <HashLink to="about" section="founder" className="btn btn-dark">
             Meet the founder <span className="arr">→</span>
