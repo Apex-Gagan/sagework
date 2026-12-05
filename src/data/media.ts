@@ -41,7 +41,7 @@ export const MEDIA = {
   // Home
   'home-hero': video('Home · hero, full width', undefined, { file: '1203.mov' }),
   'home-founder': image('Home · Dr Shruti Pai portrait', '4 / 5', {
-    file: PORTRAIT,
+    file: 'shruti_home.png',
     alt: 'Dr Shruti Pai',
   }),
 
