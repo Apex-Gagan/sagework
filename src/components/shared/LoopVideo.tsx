@@ -9,7 +9,7 @@ interface LoopVideoProps {
   poster?: string;
   className?: string;
   style?: CSSProperties;
-  /** Load the poster straight away; for heroes. */
+  /** For heroes: load and play straight away, without waiting to be seen, and without the fade. */
   priority?: boolean;
   /** The file has a soundtrack: offer a button for it. It starts silent unless `soundOn`. */
   sound?: boolean;
@@ -32,8 +32,8 @@ const soundAllowed = () => navigator.userActivation?.hasBeenActive ?? true;
 
 /**
  * Decorative looping video, silent unless the visitor turns its sound on. Nothing is downloaded
- * until it is first on screen, and it only plays while visible. Under reduced motion it stays on
- * the poster until played by hand.
+ * until it is first on screen (a priority video starts at once), and it only plays while visible.
+ * Under reduced motion it stays on the poster until played by hand.
  */
 export function LoopVideo({
   src,
@@ -47,10 +47,11 @@ export function LoopVideo({
 }: LoopVideoProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [inView, setInView] = useState(false);
+  // A priority video is taken to be on screen from the start; the observer corrects that if not.
+  const [inView, setInView] = useState(priority);
   const [paused, setPaused] = useState(prefersReducedMotion);
-  const [loaded, setLoaded] = useState(false);
-  const [showing, setShowing] = useState(false);
+  const [loaded, setLoaded] = useState(priority);
+  const [showing, setShowing] = useState(priority);
   const [audible, setAudible] = useState(false);
   /** Sound-on video waiting for the visitor's first interaction before its sound can play. */
   const [awaitingGesture, setAwaitingGesture] = useState(false);
@@ -161,7 +162,7 @@ export function LoopVideo({
           muted={!audible}
           loop
           playsInline
-          preload={poster ? 'auto' : 'metadata'}
+          preload={priority || poster ? 'auto' : 'metadata'}
           aria-hidden="true"
           tabIndex={-1}
           onPlaying={() => setShowing(true)}
