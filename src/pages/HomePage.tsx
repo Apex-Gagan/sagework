@@ -5,7 +5,6 @@ import { ChallengeSection } from '../sections/home/ChallengeSection';
 import { CredibilitySection } from '../sections/home/CredibilitySection';
 import { FrameworksSection } from '../sections/home/FrameworksSection';
 import { HomeHero } from '../sections/home/HomeHero';
-import { SageworkEdit } from '../sections/home/SageworkEdit';
 import { ServicesOverview } from '../sections/home/ServicesOverview';
 
 /** Establishes the brand and guides visitors to the right destination. */
@@ -17,7 +16,6 @@ export function HomePage() {
       <FrameworksSection />
       <ServicesOverview />
       <CredibilitySection />
-      <SageworkEdit />
       <div className="sec s">
         <div className="wrap">
           <CtaPanel>

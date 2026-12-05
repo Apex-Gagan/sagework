@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ReelPlayer } from '../../components/reels/ReelPlayer';
-import { ReelRing } from '../../components/reels/ReelRing';
+import { ReelStrip } from '../../components/reels/ReelStrip';
 import { INSTAGRAM_HANDLE, INSTAGRAM_PROFILE, REELS, type Reel } from '../../data/reels';
 
 function InstagramIcon() {
@@ -21,7 +21,7 @@ function InstagramIcon() {
   );
 }
 
-/** The Sagework Edit: reels from Dr Shruti Pai's Instagram on a slowly turning arc. */
+/** The Sagework Edit: reels from Dr Shruti Pai's Instagram in a slowly sliding row. */
 export function SageworkEdit() {
   const [open, setOpen] = useState<Reel | null>(null);
 
@@ -33,11 +33,11 @@ export function SageworkEdit() {
           Short films from Sagework and <span className="edit-accent">DrGutsy.</span>
         </h2>
       </div>
-      <ReelRing reels={REELS} onOpen={setOpen} paused={open !== null}>
+      <ReelStrip reels={REELS} onOpen={setOpen} paused={open !== null}>
         <a className="btn btn-dark edit-cta" href={INSTAGRAM_PROFILE} target="_blank" rel="noopener">
           Follow {INSTAGRAM_HANDLE} <InstagramIcon />
         </a>
-      </ReelRing>
+      </ReelStrip>
       <ReelPlayer reel={open} onClose={() => setOpen(null)} />
     </section>
   );
