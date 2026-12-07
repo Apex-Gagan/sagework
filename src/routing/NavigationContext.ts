@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { ViewName } from './views';
+import type { Route, ViewName } from './views';
 
 /** Something the destination page should do on arrival. */
 export interface NavigationIntent {
@@ -12,8 +12,11 @@ export interface Navigation {
   section?: string;
   /** Increments on every navigation, including re-selecting the current page. */
   visit: number;
-  /** Re-runs arrival behaviour (scroll into place, close menus) for the current address. */
-  revisit: () => void;
+  /**
+   * Opens a page, or a section of one, as a new history entry. Asked for the current address, it
+   * re-runs arrival instead (scroll into place, close menus).
+   */
+  navigate: (to: Route) => void;
   setIntent: (intent: NavigationIntent) => void;
   /** Reads an intent once, clearing it. */
   takeIntent: <K extends keyof NavigationIntent>(key: K) => NavigationIntent[K];

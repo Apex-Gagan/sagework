@@ -1,5 +1,5 @@
 import { ServicesAccordion } from '../../components/home/ServicesAccordion';
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { SECTORS } from '../../data/sectors';
 
 /** Services and sectors in brief; What We Do has the detail. */
@@ -14,9 +14,9 @@ export function ServicesOverview() {
             Health, resilience and performance designed into the way you operate, not added as a
             disconnected initiative.
           </p>
-          <HashLink to="what-we-do" className="btn btn-dark mt">
+          <Link to="what-we-do" className="btn btn-dark mt">
             What we do <span className="arr">→</span>
-          </HashLink>
+          </Link>
         </div>
         <div className="c-r7">
           <ServicesAccordion />
@@ -25,9 +25,9 @@ export function ServicesOverview() {
           </p>
           <div className="aud">
             {SECTORS.map(({ name }) => (
-              <HashLink key={name} to="what-we-do" section="sectors">
+              <Link key={name} to="what-we-do" section="sectors">
                 {name}
-              </HashLink>
+              </Link>
             ))}
           </div>
         </div>

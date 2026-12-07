@@ -1,5 +1,5 @@
 import { View } from '../components/layout/View';
-import { HashLink } from '../components/navigation/HashLink';
+import { Link } from '../components/navigation/Link';
 import { CtaPanel } from '../components/shared/CtaPanel';
 import { PageHero } from '../components/shared/PageHero';
 import { ArticlesSection } from '../sections/knowledge/ArticlesSection';
@@ -37,12 +37,12 @@ export function KnowledgePage() {
               resources and the practical requirements of implementation and evaluation.
             </p>
             <div className="row mt">
-              <HashLink to="what-we-do" className="btn btn-light">
+              <Link to="what-we-do" className="btn btn-light">
                 Work with Sagework <span className="arr">→</span>
-              </HashLink>
-              <HashLink to="approach" section="five-senses" className="btn btn-ghost-w">
+              </Link>
+              <Link to="approach" section="five-senses" className="btn btn-ghost-w">
                 Explore the Five Senses
-              </HashLink>
+              </Link>
             </div>
           </CtaPanel>
         </div>

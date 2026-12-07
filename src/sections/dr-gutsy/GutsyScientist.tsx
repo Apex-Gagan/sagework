@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 
 /** The scientist behind DrGutsy, and how it relates to Sagework. */
 export function GutsyScientist() {
@@ -12,9 +12,9 @@ export function GutsyScientist() {
             </span>
           </p>
           <h2 className="d2">Dr Shruti Pai</h2>
-          <HashLink to="about" section="founder" className="btn btn-dark">
+          <Link to="about" section="founder" className="btn btn-dark">
             Meet the founder <span className="arr">→</span>
-          </HashLink>
+          </Link>
         </div>
         <div className="c-r">
           <p className="lede" style={{ color: 'var(--ink)' }}>
@@ -37,12 +37,12 @@ export function GutsyScientist() {
               Sagework.
             </p>
             <div className="row">
-              <HashLink to="about" className="ul">
+              <Link to="about" className="ul">
                 About Sagework <span className="arr">→</span>
-              </HashLink>
-              <HashLink to="what-we-do" className="ul">
+              </Link>
+              <Link to="what-we-do" className="ul">
                 Work with Sagework <span className="arr">→</span>
-              </HashLink>
+              </Link>
             </div>
           </div>
         </div>

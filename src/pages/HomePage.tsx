@@ -1,5 +1,5 @@
 import { View } from '../components/layout/View';
-import { HashLink } from '../components/navigation/HashLink';
+import { Link } from '../components/navigation/Link';
 import { CtaPanel } from '../components/shared/CtaPanel';
 import { ChallengeSection } from '../sections/home/ChallengeSection';
 import { CredibilitySection } from '../sections/home/CredibilitySection';
@@ -26,9 +26,9 @@ export function HomePage() {
               live, learn, work, eat, heal or age.
             </p>
             <div className="row mt">
-              <HashLink to="contact" className="btn btn-light">
+              <Link to="contact" className="btn btn-light">
                 Start a Conversation <span className="arr">→</span>
-              </HashLink>
+              </Link>
             </div>
           </CtaPanel>
         </div>

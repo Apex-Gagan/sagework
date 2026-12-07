@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { referenceId, References } from '../../components/senses/References';
 import { SenseBar } from '../../components/senses/SenseBar';
 import { SenseVideo } from '../../components/senses/SenseVideo';
@@ -235,14 +235,14 @@ export function FiveSensesSection() {
           <div className="c-l">
             <p className="label">From understanding to implementation</p>
             <h3 className="d2">A change is useful when it can be implemented and evaluated.</h3>
-            <HashLink
+            <Link
               to="approach"
               section="sage-os"
               className="ul mt"
               style={{ display: 'inline-flex' }}
             >
               How SAGE OS structures the work <span className="arr">↑</span>
-            </HashLink>
+            </Link>
           </div>
           <div className="c-r">
             <p className="lede" style={{ color: 'var(--ink)' }}>
@@ -263,7 +263,7 @@ export function FiveSensesSection() {
         <div className="wrap two">
           <div className="c-l4">
             <p className="label">References</p>
-            <HashLink
+            <Link
               to="knowledge"
               section="white-papers"
               className="feature"
@@ -276,7 +276,7 @@ export function FiveSensesSection() {
               <span className="ul" style={{ alignSelf: 'flex-start' }}>
                 White papers <span className="arr">→</span>
               </span>
-            </HashLink>
+            </Link>
           </div>
           <div className="c-r7">
             <ol className="refs">

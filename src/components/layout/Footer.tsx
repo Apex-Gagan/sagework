@@ -1,6 +1,6 @@
 import { SHOW_PENDING_CONTENT } from '../../config/launch';
 import type { ViewName } from '../../routing/views';
-import { HashLink } from '../navigation/HashLink';
+import { Link } from '../navigation/Link';
 import { SocialLinks } from '../shared/SocialLinks';
 
 interface FooterLink {
@@ -64,9 +64,9 @@ export function Footer() {
               <ul>
                 {links.map(({ label, to, section }) => (
                   <li key={label}>
-                    <HashLink to={to} section={section}>
+                    <Link to={to} section={section}>
                       {label}
-                    </HashLink>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -88,7 +88,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <HashLink to="contact">Contact Us</HashLink>
+                <Link to="contact">Contact Us</Link>
               </li>
             </ul>
           </div>
@@ -98,9 +98,9 @@ export function Footer() {
           <span>© 2026 Sagework. All rights reserved.</span>
           <nav className="legal" aria-label="Legal">
             {LEGAL.filter(shown).map(({ label, to }) => (
-              <HashLink key={label} to={to}>
+              <Link key={label} to={to}>
                 {label}
-              </HashLink>
+              </Link>
             ))}
           </nav>
         </div>

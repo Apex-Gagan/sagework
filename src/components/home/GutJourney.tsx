@@ -3,7 +3,7 @@ import still from '../../assets/anatomy/still.webp';
 import { prefersReducedMotion } from '../../lib/motion';
 import { useNavigation } from '../../routing/NavigationContext';
 import type { AnatomyLabel, GutAnatomy } from '../../scenes/anatomy/gutAnatomy';
-import { HashLink } from '../navigation/HashLink';
+import { Link } from '../navigation/Link';
 
 const STEPS = [
   {
@@ -185,10 +185,10 @@ export function GutJourney() {
                   <h3 className="d3">{title}</h3>
                   <p className="grey">{body}</p>
                   {link && (
-                    <HashLink to="knowledge" section="white-papers" className="ul">
+                    <Link to="knowledge" section="white-papers" className="ul">
                       {`${link} `}
                       <span className="arr">→</span>
-                    </HashLink>
+                    </Link>
                   )}
                 </div>
               ))}

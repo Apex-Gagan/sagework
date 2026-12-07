@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { Media } from '../../components/shared/Media';
 import { SageOs } from '../../components/shared/SageOs';
 import { TriadColumns } from '../../components/shared/TriadColumns';
@@ -17,9 +17,9 @@ export function FrameworksSection() {
               these domains interact, identifies where the system is working against people and
               designs interventions that can be applied in the real world.
             </p>
-            <HashLink to="approach" section="sage-triad" className="ul">
+            <Link to="approach" section="sage-triad" className="ul">
               The SAGE Triad <span className="arr">→</span>
-            </HashLink>
+            </Link>
           </div>
           <Media id="triad-film" className="triad-film" />
           <TriadColumns variant="short" />
@@ -38,14 +38,14 @@ export function FrameworksSection() {
             </p>
           </div>
           <SageOs variant="discover" />
-          <HashLink
+          <Link
             to="approach"
             section="sage-os"
             className="ul mt"
             style={{ display: 'inline-flex' }}
           >
             How SAGE OS works <span className="arr">→</span>
-          </HashLink>
+          </Link>
         </div>
       </div>
     </>

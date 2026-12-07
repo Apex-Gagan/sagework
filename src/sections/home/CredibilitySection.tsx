@@ -1,5 +1,5 @@
 import { LatestPublications } from '../../components/home/LatestPublications';
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { Media } from '../../components/shared/Media';
 
 /** Founder, research and DrGutsy: the people and evidence behind Sagework. */
@@ -22,9 +22,9 @@ export function CredibilitySection() {
               business, healthcare, education, food systems, research and environmental design.
             </p>
             <div className="row mt">
-              <HashLink to="about" section="founder" className="btn btn-dark">
+              <Link to="about" section="founder" className="btn btn-dark">
                 Meet the founder <span className="arr">→</span>
-              </HashLink>
+              </Link>
               <a
                 className="btn btn-line"
                 href="https://shodhganga.inflibnet.ac.in/handle/10603/677114"
@@ -47,14 +47,14 @@ export function CredibilitySection() {
                   Recent peer-reviewed work.
                 </h2>
               </div>
-              <HashLink to="knowledge" section="research" className="ul">
+              <Link to="knowledge" section="research" className="ul">
                 All research <span className="arr">→</span>
-              </HashLink>
+              </Link>
             </div>
             <LatestPublications />
           </div>
           <div className="gutsy-card-col" style={{ gridColumn: '9 / span 4' }}>
-            <HashLink to="dr-gutsy" className="feature paper">
+            <Link to="dr-gutsy" className="feature paper">
               <div>
                 <p className="label">
                   <span>
@@ -71,7 +71,7 @@ export function CredibilitySection() {
               <span className="ul" style={{ alignSelf: 'flex-start' }}>
                 Explore DrGutsy <span className="arr">→</span>
               </span>
-            </HashLink>
+            </Link>
           </div>
         </div>
       </div>

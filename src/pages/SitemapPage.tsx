@@ -1,5 +1,5 @@
 import { View } from '../components/layout/View';
-import { HashLink } from '../components/navigation/HashLink';
+import { Link } from '../components/navigation/Link';
 import { PageHero } from '../components/shared/PageHero';
 import { SHOW_PENDING_CONTENT } from '../config/launch';
 import { CONTACT_LINK, PRIMARY_NAV } from '../data/navigation';
@@ -20,15 +20,15 @@ export function SitemapPage() {
           {PRIMARY_NAV.map(({ label, to, items }) => (
             <div key={label}>
               <h2 className="h4">
-                <HashLink to={to}>{label}</HashLink>
+                <Link to={to}>{label}</Link>
               </h2>
               {items && items.length > 0 && (
                 <ul>
                   {items.map((item) => (
                     <li key={item.label}>
-                      <HashLink to={item.to} section={item.section} className="ul">
+                      <Link to={item.to} section={item.section} className="ul">
                         {item.label}
-                      </HashLink>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -37,15 +37,15 @@ export function SitemapPage() {
           ))}
           <div>
             <h2 className="h4">
-              <HashLink to={CONTACT_LINK.to}>{CONTACT_LINK.label}</HashLink>
+              <Link to={CONTACT_LINK.to}>{CONTACT_LINK.label}</Link>
             </h2>
             {SHOW_PENDING_CONTENT && (
               <ul>
                 {LEGAL_LINKS.map(({ label, to }) => (
                   <li key={to}>
-                    <HashLink to={to} className="ul">
+                    <Link to={to} className="ul">
                       {label}
-                    </HashLink>
+                    </Link>
                   </li>
                 ))}
               </ul>

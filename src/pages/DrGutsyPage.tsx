@@ -1,5 +1,5 @@
 import { View } from '../components/layout/View';
-import { HashLink } from '../components/navigation/HashLink';
+import { Link } from '../components/navigation/Link';
 import { CtaPanel } from '../components/shared/CtaPanel';
 import { AboutGutsy } from '../sections/dr-gutsy/AboutGutsy';
 import { GutHealth } from '../sections/dr-gutsy/GutHealth';
@@ -32,9 +32,9 @@ export function DrGutsyPage() {
               and see where context changes the interpretation.
             </p>
             <div className="row mt">
-              <HashLink to="dr-gutsy" section="questions" className="btn btn-light">
+              <Link to="dr-gutsy" section="questions" className="btn btn-light">
                 Explore the questions <span className="arr">↑</span>
-              </HashLink>
+              </Link>
             </div>
           </CtaPanel>
         </div>

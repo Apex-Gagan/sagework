@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { PageHero } from '../../components/shared/PageHero';
 import { sectionId } from '../../routing/views';
 
@@ -12,12 +12,12 @@ export function AboutSagework() {
         lede="Sagework advises leaders, institutions and organisations on how environments, systems and everyday practices influence how people feel, function, recover and perform, then translates that understanding into strategy, design and action."
       >
         <div className="row mt">
-          <HashLink to="contact" className="btn btn-dark">
+          <Link to="contact" className="btn btn-dark">
             Start a Conversation <span className="arr">→</span>
-          </HashLink>
-          <HashLink to="approach" className="ul">
+          </Link>
+          <Link to="approach" className="ul">
             Our approach <span className="arr">→</span>
-          </HashLink>
+          </Link>
         </div>
       </PageHero>
       <div className="sec paper">

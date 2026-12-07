@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { Media } from '../../components/shared/Media';
 import { sectionId } from '../../routing/views';
 import { SageworkEdit } from './SageworkEdit';
@@ -84,9 +84,9 @@ export function FounderSection() {
             <dt>DrGutsy</dt>
             <dd>
               {"Founder of DrGutsy, Sagework's women's health education platform. "}
-              <HashLink to="dr-gutsy" className="ul">
+              <Link to="dr-gutsy" className="ul">
                 Explore DrGutsy <span className="arr">→</span>
-              </HashLink>
+              </Link>
             </dd>
           </div>
           <div>
@@ -114,9 +114,9 @@ export function FounderSection() {
           </div>
           <div style={{ gridColumn: '10 / span 3' }}>
             <div className="row">
-              <HashLink to="what-we-do" className="btn btn-dark">
+              <Link to="what-we-do" className="btn btn-dark">
                 Work with Sagework <span className="arr">→</span>
-              </HashLink>
+              </Link>
             </div>
           </div>
         </div>

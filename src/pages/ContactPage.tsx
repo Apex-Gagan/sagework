@@ -1,6 +1,6 @@
 import { EnquiryForm } from '../components/contact/EnquiryForm';
 import { View } from '../components/layout/View';
-import { HashLink } from '../components/navigation/HashLink';
+import { Link } from '../components/navigation/Link';
 import { CopyButton } from '../components/shared/CopyButton';
 import { PageHero } from '../components/shared/PageHero';
 
@@ -42,12 +42,12 @@ export function ContactPage() {
                 sources, visit Knowledge.
               </p>
               <div className="row">
-                <HashLink to="dr-gutsy" className="ul">
+                <Link to="dr-gutsy" className="ul">
                   Explore DrGutsy <span className="arr">→</span>
-                </HashLink>
-                <HashLink to="knowledge" className="ul">
+                </Link>
+                <Link to="knowledge" className="ul">
                   Knowledge <span className="arr">→</span>
-                </HashLink>
+                </Link>
               </div>
             </div>
           </aside>

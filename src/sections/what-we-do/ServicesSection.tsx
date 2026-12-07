@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { SERVICES } from '../../data/services';
 import { sectionId } from '../../routing/views';
 
@@ -27,10 +27,10 @@ export function ServicesSection() {
                 <b>Possible outputs</b>
                 {outputs}
               </div>
-              <HashLink to="contact" intent={{ enquiry: name }} className="btn btn-line svc-btn">
+              <Link to="contact" intent={{ enquiry: name }} className="btn btn-line svc-btn">
                 {`Discuss ${name} `}
                 <span className="arr">→</span>
-              </HashLink>
+              </Link>
             </div>
           ))}
         </div>

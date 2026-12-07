@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { WISE_SERIES } from '../../data/whitePapers';
 
 /** The WISE papers behind a DrGutsy theme, linking through to the series. */
@@ -7,7 +7,7 @@ export function WisePapers({ numbers }: { numbers: string[] }) {
   return (
     <div className="grid g2 wise-cards">
       {papers.map(({ number, title, summary }) => (
-        <HashLink key={number} to="knowledge" section="white-papers" className="tile">
+        <Link key={number} to="knowledge" section="white-papers" className="tile">
           <span className="k">{`WISE ${number}`}</span>
           <h3 className="h4" style={{ margin: 0 }}>
             {title}
@@ -16,7 +16,7 @@ export function WisePapers({ numbers }: { numbers: string[] }) {
           <span className="ul" style={{ alignSelf: 'flex-start' }}>
             WISE series <span className="arr">→</span>
           </span>
-        </HashLink>
+        </Link>
       ))}
     </div>
   );

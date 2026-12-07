@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { Media } from '../../components/shared/Media';
 
 const TAGS = [
@@ -29,12 +29,12 @@ export function GutsyHero() {
               questions women actually ask, without fear, shame or quick fixes.
             </p>
             <div className="row mt">
-              <HashLink to="dr-gutsy" section="questions" className="btn btn-dark">
+              <Link to="dr-gutsy" section="questions" className="btn btn-dark">
                 Explore the questions <span className="arr">↓</span>
-              </HashLink>
-              <HashLink to="knowledge" section="white-papers" className="ul">
+              </Link>
+              <Link to="knowledge" section="white-papers" className="ul">
                 The WISE series <span className="arr">→</span>
-              </HashLink>
+              </Link>
             </div>
           </div>
           <div className="gutsy-art" style={{ gridColumn: '8 / span 5' }}>

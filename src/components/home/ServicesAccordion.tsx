@@ -1,5 +1,5 @@
 import { SERVICES } from '../../data/services';
-import { HashLink } from '../navigation/HashLink';
+import { Link } from '../navigation/Link';
 import { AccordionItem } from '../shared/Accordion';
 
 export function ServicesAccordion() {
@@ -18,7 +18,7 @@ export function ServicesAccordion() {
             <b>Possible outputs</b>
             {service.outputs}
             <div style={{ marginTop: '12px' }}>
-              <HashLink
+              <Link
                 to="contact"
                 intent={{ enquiry: service.name }}
                 className="ul"
@@ -26,7 +26,7 @@ export function ServicesAccordion() {
               >
                 {`Discuss ${service.name} `}
                 <span className="arr">→</span>
-              </HashLink>
+              </Link>
             </div>
           </div>
         </AccordionItem>

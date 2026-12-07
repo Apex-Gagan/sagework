@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 
 /** The challenge, and Sagework's answer to it, in brief. */
 export function ChallengeSection() {
@@ -11,9 +11,9 @@ export function ChallengeSection() {
           <p className="grey">
             Sagework begins with the system itself, not with the effects once they appear.
           </p>
-          <HashLink to="approach" section="adaptation-gap" className="ul">
+          <Link to="approach" section="adaptation-gap" className="ul">
             The Human Adaptation Gap <span className="arr">→</span>
-          </HashLink>
+          </Link>
         </div>
         <div className="c-r">
           <p className="label">About Sagework</p>
@@ -23,9 +23,9 @@ export function ChallengeSection() {
             environment and human behaviour interact continuously, influencing health, resilience
             and performance.
           </p>
-          <HashLink to="about" className="ul">
+          <Link to="about" className="ul">
             About Sagework <span className="arr">→</span>
-          </HashLink>
+          </Link>
         </div>
       </div>
     </div>
