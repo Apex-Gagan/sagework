@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { sectionId } from '../../routing/views';
 
 /** Disciplines the practice draws on, as already described across the site. */
@@ -42,9 +42,9 @@ export function ExpertiseSection() {
               <span key={discipline}>{discipline}</span>
             ))}
           </div>
-          <HashLink to="knowledge" className="ul mt" style={{ display: 'inline-flex' }}>
+          <Link to="knowledge" className="ul mt" style={{ display: 'inline-flex' }}>
             The research behind the practice <span className="arr">→</span>
-          </HashLink>
+          </Link>
         </div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { Media } from '../../components/shared/Media';
 
 /** Hero and brand promise. */
@@ -16,12 +16,12 @@ export function HomeHero() {
             systems that shape how people live, work and perform.
           </p>
           <div className="row mt">
-            <HashLink to="about" className="btn btn-dark">
+            <Link to="about" className="btn btn-dark">
               Discover Sagework <span className="arr">→</span>
-            </HashLink>
-            <HashLink to="about" section="founder" className="ul">
+            </Link>
+            <Link to="about" section="founder" className="ul">
               Meet Dr Shruti Pai <span className="arr">→</span>
-            </HashLink>
+            </Link>
           </div>
         </div>
       </div>

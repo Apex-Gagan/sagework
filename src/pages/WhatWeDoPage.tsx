@@ -1,5 +1,5 @@
 import { View } from '../components/layout/View';
-import { HashLink } from '../components/navigation/HashLink';
+import { Link } from '../components/navigation/Link';
 import { CtaPanel } from '../components/shared/CtaPanel';
 import { PageHero } from '../components/shared/PageHero';
 import { SectionBar } from '../components/shared/SectionBar';
@@ -25,9 +25,9 @@ export function WhatWeDoPage() {
         compact
       >
         <div className="row mt">
-          <HashLink to="contact" className="btn btn-dark">
+          <Link to="contact" className="btn btn-dark">
             Start a Conversation <span className="arr">→</span>
-          </HashLink>
+          </Link>
         </div>
       </PageHero>
       <div className="barred">
@@ -46,12 +46,12 @@ export function WhatWeDoPage() {
               useful. Where there is a fit, the next step is an agreed scope of work.
             </p>
             <div className="row mt">
-              <HashLink to="contact" className="btn btn-light">
+              <Link to="contact" className="btn btn-light">
                 Start a Conversation <span className="arr">→</span>
-              </HashLink>
-              <HashLink to="knowledge" className="btn btn-ghost-w">
+              </Link>
+              <Link to="knowledge" className="btn btn-ghost-w">
                 Knowledge
-              </HashLink>
+              </Link>
             </div>
           </CtaPanel>
         </div>

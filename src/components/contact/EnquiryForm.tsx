@@ -10,7 +10,7 @@ import {
 import { SHOW_PENDING_CONTENT } from '../../config/launch';
 import { SERVICES } from '../../data/services';
 import { useNavigation } from '../../routing/NavigationContext';
-import { HashLink } from '../navigation/HashLink';
+import { Link } from '../navigation/Link';
 
 const EMPTY = { name: '', email: '', org: '', role: '', country: '', type: '', msg: '' };
 type Field = keyof typeof EMPTY | 'consent';
@@ -132,9 +132,9 @@ export function EnquiryForm() {
   );
 
   const privacyNotice = SHOW_PENDING_CONTENT ? (
-    <HashLink to="privacy" className="ul">
+    <Link to="privacy" className="ul">
       Privacy Notice
-    </HashLink>
+    </Link>
   ) : (
     'Privacy Notice'
   );

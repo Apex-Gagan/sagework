@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CONTACT_LINK, PRIMARY_NAV, type NavGroup } from '../../data/navigation';
 import { useNavigation } from '../../routing/NavigationContext';
-import { HashLink } from '../navigation/HashLink';
+import { Link } from '../navigation/Link';
 
 function Chevron() {
   return (
@@ -29,9 +29,9 @@ function MenuGroup({ group, active }: { group: NavGroup; active: boolean }) {
         if (event.key === 'Escape') close();
       }}
     >
-      <HashLink to={group.to} className="navg-link" onNavigate={close}>
+      <Link to={group.to} className="navg-link" onNavigate={close}>
         {group.label}
-      </HashLink>
+      </Link>
       {hasMenu && (
         <>
           <button
@@ -44,9 +44,9 @@ function MenuGroup({ group, active }: { group: NavGroup; active: boolean }) {
           </button>
           <div className="navg-menu glass">
             {group.items!.map((item) => (
-              <HashLink key={item.label} to={item.to} section={item.section} onNavigate={close}>
+              <Link key={item.label} to={item.to} section={item.section} onNavigate={close}>
                 {item.label}
-              </HashLink>
+              </Link>
             ))}
           </div>
         </>
@@ -93,20 +93,20 @@ export function Header() {
       ref={headerRef}
     >
       <div className="wrap nav-in">
-        <HashLink to="home" className="logo" aria-label="Sagework home">
+        <Link to="home" className="logo" aria-label="Sagework home">
           <span className="brand-logo" role="img" aria-label="sagework"></span>
-        </HashLink>
+        </Link>
         <nav className="links" aria-label="Primary">
           {PRIMARY_NAV.map((group) => (
             <MenuGroup key={group.label} group={group} active={isActive(group)} />
           ))}
         </nav>
-        <HashLink
+        <Link
           to={CONTACT_LINK.to}
           className={view === 'contact' ? 'btn btn-dark nav-cta active' : 'btn btn-dark nav-cta'}
         >
           {CONTACT_LINK.label}
-        </HashLink>
+        </Link>
         <button
           className="burger"
           id="burger"
@@ -124,9 +124,9 @@ export function Header() {
           return (
             <div key={group.label} className={open ? 'sheet-group open' : 'sheet-group'}>
               <div className="sheet-row">
-                <HashLink to={group.to} className={isActive(group) ? 'active' : undefined}>
+                <Link to={group.to} className={isActive(group) ? 'active' : undefined}>
                   {group.label}
-                </HashLink>
+                </Link>
                 {group.items?.length ? (
                   <button
                     className="sheet-toggle"
@@ -141,18 +141,18 @@ export function Header() {
               {open && (
                 <div className="sheet-items">
                   {group.items!.map((item) => (
-                    <HashLink key={item.label} to={item.to} section={item.section}>
+                    <Link key={item.label} to={item.to} section={item.section}>
                       {item.label}
-                    </HashLink>
+                    </Link>
                   ))}
                 </div>
               )}
             </div>
           );
         })}
-        <HashLink to={CONTACT_LINK.to} className="btn btn-dark sheet-cta">
+        <Link to={CONTACT_LINK.to} className="btn btn-dark sheet-cta">
           {CONTACT_LINK.label} <span className="arr">→</span>
-        </HashLink>
+        </Link>
       </div>
     </header>
   );

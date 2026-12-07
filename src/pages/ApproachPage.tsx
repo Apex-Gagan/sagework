@@ -1,5 +1,5 @@
 import { View } from '../components/layout/View';
-import { HashLink } from '../components/navigation/HashLink';
+import { Link } from '../components/navigation/Link';
 import { CtaPanel } from '../components/shared/CtaPanel';
 import { PageHero } from '../components/shared/PageHero';
 import { AdaptationGap } from '../sections/approach/AdaptationGap';
@@ -17,12 +17,12 @@ export function ApproachPage() {
         lede="Human health is shaped by the ongoing relationship between what happens within us, what happens around us and what becomes possible in everyday life."
       >
         <div className="row mt">
-          <HashLink to="approach" section="sage-triad" className="btn btn-dark">
+          <Link to="approach" section="sage-triad" className="btn btn-dark">
             The SAGE Triad <span className="arr">↓</span>
-          </HashLink>
-          <HashLink to="approach" section="five-senses" className="ul">
+          </Link>
+          <Link to="approach" section="five-senses" className="ul">
             The Five Senses <span className="arr">↓</span>
-          </HashLink>
+          </Link>
         </div>
       </PageHero>
       <AdaptationGap />
@@ -41,12 +41,12 @@ export function ApproachPage() {
               setting, educational institution or hospitality environment.
             </p>
             <div className="row mt">
-              <HashLink to="contact" className="btn btn-light">
+              <Link to="contact" className="btn btn-light">
                 Start a Conversation <span className="arr">→</span>
-              </HashLink>
-              <HashLink to="what-we-do" className="btn btn-ghost-w">
+              </Link>
+              <Link to="what-we-do" className="btn btn-ghost-w">
                 What we do
-              </HashLink>
+              </Link>
             </div>
           </CtaPanel>
         </div>

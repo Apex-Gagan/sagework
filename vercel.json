@@ -5,5 +5,6 @@
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": false,
-  "redirects": [{ "source": "/sample-2", "destination": "/", "permanent": false }]
+  "redirects": [{ "source": "/sample-2", "destination": "/", "permanent": false }],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }

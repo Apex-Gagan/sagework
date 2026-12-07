@@ -1,4 +1,4 @@
-import { HashLink } from '../../components/navigation/HashLink';
+import { Link } from '../../components/navigation/Link';
 import { sectionId } from '../../routing/views';
 
 /** Gut health: where Dr Shruti's microbiome research meets women's health. */
@@ -20,12 +20,12 @@ export function GutHealth() {
             gut microbiome.
           </p>
           <div className="row mt">
-            <HashLink to="knowledge" section="explainers" className="btn btn-line">
+            <Link to="knowledge" section="explainers" className="btn btn-line">
               A journey through the gut <span className="arr">→</span>
-            </HashLink>
-            <HashLink to="knowledge" section="research" className="ul">
+            </Link>
+            <Link to="knowledge" section="research" className="ul">
               Academic research <span className="arr">→</span>
-            </HashLink>
+            </Link>
           </div>
         </div>
       </div>
