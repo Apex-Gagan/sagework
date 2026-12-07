@@ -1,11 +1,14 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Cutout } from '../../components/shared/Cutout';
 import { LeafMark } from '../../components/shared/LeafMark';
 import { MEDIA } from '../../data/media';
 import { sectionId } from '../../routing/views';
 
 const PHOTO = MEDIA['founder-banner'];
-const FIRST_LINE = 'Dr Shruti';
-const SECOND_LINE = 'Pai';
+/** shruti_founder.webp (1086 x 1448) from the top of her hair down to the knees, as fractions. */
+const CROP = { x: 267 / 1086, y: 133 / 1448, w: 761 / 1086, h: 877 / 1448 };
+/** No-break spaces: each letter is its own inline-block, where a plain space would collapse. */
+const NAME = 'Dr Shruti Pai';
 
 /** Specks of light drifting up the banner: position, size, timing and sideways drift. */
 const MOTES = Array.from(
@@ -30,12 +33,16 @@ function Letters({ text, from }: { text: string; from: number }) {
 }
 
 /**
- * Opens the About page: her name set large, the cut-out portrait standing in front of it. The name
- * comes into focus letter by letter, the leaf draws itself, then light passes across the name.
+ * Opens the About page: her name set large on one line, her portrait seated in front of it so her
+ * hair just overlaps the letters; the photo's studio backdrop is removed in the browser first. The
+ * name comes into focus letter by letter, the leaf draws itself, then light passes across the name.
+ * The portrait fades in once its cut-out is ready.
  */
 export function FounderBanner() {
   const ref = useRef<HTMLElement>(null);
   const [play, setPlay] = useState(false);
+  const [shown, setShown] = useState(false);
+  const show = useCallback(() => setShown(true), []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -59,15 +66,11 @@ export function FounderBanner() {
     >
       <h2 className="fbanner-name" aria-label="Dr Shruti Pai">
         <span className="ln" aria-hidden="true">
-          <Letters text={FIRST_LINE} from={0} />
-        </span>
-        <span className="ln" aria-hidden="true">
-          <Letters text={SECOND_LINE} from={FIRST_LINE.length} />
+          <Letters text={NAME} from={0} />
           <LeafMark className="fbanner-leaf" />
         </span>
         <span className="sheen" aria-hidden="true">
-          <span className="ln">{FIRST_LINE}</span>
-          <span className="ln">{SECOND_LINE}</span>
+          <span className="ln">{NAME}</span>
         </span>
       </h2>
       <div className="fbanner-motes" aria-hidden="true">
@@ -75,8 +78,8 @@ export function FounderBanner() {
           <i key={m} style={style}></i>
         ))}
       </div>
-      <figure className="fbanner-photo">
-        <img src={PHOTO.src} alt={PHOTO.alt} decoding="async" />
+      <figure className={shown ? 'fbanner-photo shown' : 'fbanner-photo'}>
+        {PHOTO.src && <Cutout src={PHOTO.src} crop={CROP} alt={PHOTO.alt ?? ''} onShow={show} />}
       </figure>
       <div className="fbanner-copy">
         <p className="label">Founder and Director, Sagework</p>

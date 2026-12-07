@@ -46,8 +46,9 @@ export const MEDIA = {
   }),
 
   // About
-  'founder-banner': image('Founder · banner cut-out', '701 / 926', {
-    file: 'founder-cutout.webp',
+  /** Studio shot on a grey backdrop. The banner removes the backdrop in the browser (useCutout). */
+  'founder-banner': image('Founder · banner portrait', '1086 / 1448', {
+    file: 'shruti_founder.webp',
     alt: 'Dr Shruti Pai, Founder and Director of Sagework',
   }),
   'founder-portrait': image('Founder · portrait', '4 / 5', {
