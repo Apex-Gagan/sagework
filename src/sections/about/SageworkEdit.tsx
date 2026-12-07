@@ -36,27 +36,29 @@ export function SageworkEdit() {
     <section className="edit" aria-labelledby="edit-title">
       <div className="wrap edit-head">
         <h2 className="edit-title" id="edit-title">
-          Engage with our community,{' '}
-          <a
-            className="edit-link"
-            href={INSTAGRAM_PROFILE}
-            target="_blank"
-            rel="noopener"
-            aria-label={`Sagework on Instagram, ${INSTAGRAM_HANDLE}`}
-          >
-            Sagework
-          </a>{' '}
-          and{' '}
-          <a
-            className="edit-link"
-            href={DRGUTSY_INSTAGRAM_PROFILE}
-            target="_blank"
-            rel="noopener"
-            aria-label={`DrGutsy on Instagram, ${DRGUTSY_INSTAGRAM_HANDLE}`}
-          >
-            DrGutsy
-          </a>
-          .
+          <span className="edit-lead">Engage with our community, </span>
+          <span className="edit-names">
+            <a
+              className="edit-link"
+              href={INSTAGRAM_PROFILE}
+              target="_blank"
+              rel="noopener"
+              aria-label={`Sagework on Instagram, ${INSTAGRAM_HANDLE}`}
+            >
+              Sagework
+            </a>{' '}
+            and{' '}
+            <a
+              className="edit-link"
+              href={DRGUTSY_INSTAGRAM_PROFILE}
+              target="_blank"
+              rel="noopener"
+              aria-label={`DrGutsy on Instagram, ${DRGUTSY_INSTAGRAM_HANDLE}`}
+            >
+              DrGutsy
+            </a>
+            .
+          </span>
         </h2>
       </div>
       <ReelStrip reels={REELS} onOpen={setOpen} paused={open !== null}>
