@@ -15,8 +15,8 @@ interface LoopVideoProps {
   sound?: boolean;
   /**
    * With `sound`: play with sound whenever it is on screen, until the visitor turns it off. Browsers
-   * only allow that once the visitor has interacted with the page; until then it plays silent and
-   * the sound comes in at their first click or key press.
+   * only allow that once the visitor has interacted with the page; until then it plays silent, its
+   * switch already reads "Sound on", and the sound comes in at their first click or key press.
    */
   soundOn?: boolean;
 }
@@ -57,8 +57,10 @@ export function LoopVideo({
   const [awaitingGesture, setAwaitingGesture] = useState(false);
   /** Enough of the video is on screen for its sound to carry on. */
   const visibleRef = useRef(false);
+  const [visible, setVisible] = useState(false);
   /** The visitor turned the sound off; a sound-on video then stays silent. */
   const mutedByVisitorRef = useRef(false);
+  const [mutedByVisitor, setMutedByVisitor] = useState(false);
 
   const silence = useCallback(() => {
     setAudible(false);
@@ -71,10 +73,17 @@ export function LoopVideo({
     setAudible(true);
   }, [silence]);
 
+  /**
+   * The switch reads "Sound on" while the sound plays or waits for the first gesture, and on a
+   * sound-on video the visitor has not silenced, until it is far enough on screen to take the sound.
+   */
+  const soundOnShown = audible || awaitingGesture || (soundOn && !mutedByVisitor && !visible);
+
   const toggleSound = () => {
     setAwaitingGesture(false);
-    mutedByVisitorRef.current = audible;
-    if (audible) {
+    mutedByVisitorRef.current = soundOnShown;
+    setMutedByVisitor(soundOnShown);
+    if (soundOnShown) {
       silence();
       return;
     }
@@ -87,6 +96,7 @@ export function LoopVideo({
       ([entry]) => {
         setInView(entry.isIntersecting);
         visibleRef.current = entry.intersectionRatio >= AUDIBLE_RATIO;
+        setVisible(visibleRef.current);
         // Scrolling or navigating away turns the sound off. It stays off on return, except on a
         // sound-on video the visitor has not silenced.
         if (!visibleRef.current) silence();
@@ -176,8 +186,8 @@ export function LoopVideo({
       )}
       {sound && (
         <button
-          className={audible ? 'lvid-sound on' : 'lvid-sound'}
-          aria-pressed={audible}
+          className={soundOnShown ? 'lvid-sound on' : 'lvid-sound'}
+          aria-pressed={soundOnShown}
           onClick={toggleSound}
         >
           <svg
@@ -192,13 +202,13 @@ export function LoopVideo({
             aria-hidden="true"
           >
             <path d="M4 9v6h4l5 4V5L8 9H4z" />
-            {audible ? (
+            {soundOnShown ? (
               <path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
             ) : (
               <path d="M17 9.5l5 5M22 9.5l-5 5" />
             )}
           </svg>
-          {audible ? 'Sound on' : 'Sound off'}
+          {soundOnShown ? 'Sound on' : 'Sound off'}
         </button>
       )}
       <button
