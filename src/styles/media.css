@@ -33,15 +33,17 @@
 .hhero .lede{margin:24px 0 0}
 .hhero .ul{color:#fff}
 
-/* about: full-screen founder banner, her name on one line behind the seated cut-out portrait.
-   --fs sizes the name so it spans the width; the photo starts --k name-heights below the name's
-   top, so only her hair overlaps the letters and the name stays readable. Her head sits at
-   --hx of the photo's width (the chair widens it to the right), and is placed at --px. */
-.fbanner{--fs:min(17vw,35svh);--nt:clamp(14px,3.2svh,40px);--k:.62;--hx:33.2%;--px:50%;
-  position:relative;overflow:hidden;background:#fff;height:calc(100svh - var(--navh,73px));min-height:600px;max-height:1000px;isolation:isolate}
-.fbanner-name{position:absolute;z-index:1;left:50%;top:var(--nt);transform:translateX(-50%);margin:0;font-family:var(--f-display);font-weight:600;
-  font-size:var(--fs);line-height:.8;letter-spacing:-.062em;color:var(--ink)}
-.fbanner-name .ln{display:block;white-space:nowrap}
+/* about: full-screen founder banner. On laptops and desktops her name runs on one line across the
+   top, sized so it spans the width between the gutters (--g); the name is about 5.4em wide, and 16px
+   allows for a scrollbar. The seated cut-out portrait stands at the right, starting --k
+   name-heights below the name's top so only her hair overlaps the letters, and the copy fills the
+   space to her left. --bh is the banner's height, --ph and --pw the portrait's. */
+.fbanner{--g:max(20px,3.2vw);--fs:min(calc((100vw - 2 * var(--g) - 16px) / 5.5),30svh);--nt:clamp(14px,3.2svh,40px);--k:.66;
+  --bh:clamp(600px,calc(100svh - var(--navh,73px)),1000px);--ph:calc(var(--bh) - var(--nt) - var(--fs) * var(--k));--pw:calc(var(--ph) * 761 / 877);
+  position:relative;overflow:hidden;background:#fff;height:var(--bh);isolation:isolate}
+.fbanner-name{position:absolute;z-index:1;left:var(--g);top:var(--nt);margin:0;font-family:var(--f-display);font-weight:600;
+  font-size:var(--fs);line-height:.8;letter-spacing:-.062em;color:var(--ink);white-space:nowrap}
+.fbanner-name .ln{display:inline}
 .fbanner-name .ch{display:inline-block;opacity:0;filter:blur(18px);transform:translateY(.16em) scale(1.12);transform-origin:50% 80%}
 .fbanner.play .fbanner-name .ch{animation:fbFocus 1.6s cubic-bezier(.2,.75,.15,1) forwards;animation-delay:calc(.45s + var(--i)*80ms)}
 @keyframes fbFocus{0%{opacity:0;filter:blur(18px);transform:translateY(.16em) scale(1.12)}55%{opacity:1}100%{opacity:1;filter:blur(0);transform:none}}
@@ -56,15 +58,17 @@
 .fbanner-leaf path{fill:none;stroke:var(--lime);stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
 .fbanner.play .fbanner-leaf path{animation:fbGrow 2.4s cubic-bezier(.3,.6,.2,1) 1.6s forwards}
 @keyframes fbGrow{to{stroke-dashoffset:0}}
-.fbanner-photo{position:absolute;z-index:2;margin:0;left:var(--px);bottom:0;transform:translateX(calc(var(--hx) * -1));
-  height:calc(100% - var(--nt) - var(--fs) * var(--k));aspect-ratio:761 / 877}
+.fbanner-photo{position:absolute;z-index:2;margin:0;right:var(--g);bottom:0;height:var(--ph);aspect-ratio:761 / 877}
 /* the cut-out is cropped at the knees: fade that edge into the white rather than end on a hard line */
 .fbanner-photo > *{width:100%;height:100%;object-fit:contain;object-position:bottom center;display:block;opacity:0;
   -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);filter:brightness(1.25) saturate(.85) blur(6px);transform:translateY(14px) scale(1.02);transform-origin:50% 100%;
   transition:opacity 1.6s var(--ease),filter 2.2s var(--ease),transform 2.6s var(--ease)}
 /* it fades in once the banner plays and the cut-out has loaded */
 .fbanner.play .fbanner-photo.shown > *{opacity:1;filter:none;transform:none}
-.fbanner-copy{position:absolute;z-index:3;left:max(20px,3.2vw);bottom:clamp(28px,6vh,64px);max-width:min(40ch,30vw)}
+/* the copy fills the space left of her and below the name, set large and centred in it */
+.fbanner-copy{position:absolute;z-index:3;left:var(--g);top:calc(var(--nt) + var(--fs) * .8);bottom:0;
+  width:min(calc(100% - var(--g) * 2 - var(--pw) - 32px),720px);display:flex;flex-direction:column;justify-content:center}
+.fbanner-copy .lede{max-width:none;font-family:var(--f-display);font-weight:500;font-size:clamp(1.4rem,2.5vw,2.6rem);line-height:1.16;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
 .fbanner .label{margin:0 0 14px;opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease) 1.6s,transform .8s var(--ease) 1.6s}
 .fbanner .lede{margin:0;opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease) 1.8s,transform 1s var(--ease) 1.8s}
 .fbanner.play .label,.fbanner.play .lede{opacity:1;transform:none}
@@ -72,15 +76,16 @@
 .fbanner-motes i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(154,202,40,.55),rgba(154,202,40,0) 70%);opacity:0}
 .fbanner.play .fbanner-motes i{animation:fbMote var(--d) linear var(--dl) infinite}
 @keyframes fbMote{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}85%{opacity:.6}100%{opacity:0;transform:translate(var(--x),-70vh)}}
-/* narrower desktops: move her right so the copy keeps clear of her hands */
-@media (max-width:1180px){.fbanner{--px:57%}}
-/* phones and portrait tablets: name, then the portrait tucked under it, then the copy */
+/* phones and portrait tablets: her name on two lines, then the portrait tucked under it at the right,
+   then the copy */
 @media (max-width:760px),(max-aspect-ratio:9 / 10){
-  .fbanner{--fs:min(16.6vw,165px);--k:.6;height:auto;min-height:0;max-height:none;display:flex;flex-direction:column}
-  .fbanner-name{position:relative;left:auto;top:auto;transform:none;align-self:center;margin-top:clamp(20px,6vw,40px)}
-  .fbanner-photo{--pw:min(100%,600px);position:relative;left:auto;bottom:auto;transform:none;align-self:flex-start;height:auto;width:var(--pw);
-    margin:calc(var(--fs) * (var(--k) - .8)) 0 0 calc(50% - var(--pw) * .332)}
-  .fbanner-copy{position:relative;left:auto;bottom:auto;max-width:none;padding:22px max(16px,4vw) 36px;background:#fff}
+  .fbanner{height:auto;display:flex;flex-direction:column}
+  .fbanner-name{position:relative;left:auto;top:auto;padding:24px max(16px,4vw) 0;font-size:23vw}
+  .fbanner-name .ln{display:block}
+  .fbanner-name .sp{display:none}
+  .fbanner-photo{position:relative;right:auto;align-self:flex-end;margin:-14vw max(8px,2vw) 0 0;height:auto;width:78%}
+  .fbanner-copy{position:relative;left:auto;top:auto;bottom:auto;width:auto;display:block;padding:22px max(16px,4vw) 36px;background:#fff}
+  .fbanner-copy .lede{font-family:inherit;font-weight:inherit;font-size:clamp(1.08rem,1.35vw,1.25rem);line-height:1.55;letter-spacing:normal;color:var(--ink-2)}
 }
 @media (prefers-reduced-motion:reduce){
   .fbanner *{animation:none!important;transition:none!important}

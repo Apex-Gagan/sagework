@@ -72,7 +72,7 @@ export const MEDIA = {
     alt: 'A father and child sitting together by a lake',
   }),
   'sense-sight': video('Five Senses · Sight', '4 / 3', { file: 'timelapse day to night.mp4' }),
-  'sense-sound': video('Five Senses · Sound', '4 / 3', { file: 'sound .mp4' }),
+  'sense-sound': video('Five Senses · Sound', '4 / 3', { file: 'sound.mp4' }),
   'sense-smell': video('Five Senses · Smell', '4 / 3', { file: 'smell website.mp4' }),
   'sense-taste': video('Five Senses · Taste', '4 / 3', { file: 'Taste website.mp4' }),
   'sense-touch': video('Five Senses · Touch', '4 / 3', { file: 'touch website.mp4' }),
