@@ -3,7 +3,8 @@ import { imageUrl } from '../lib/imageUrl';
 /**
  * Every photograph and video on the site, by section. The files live in the root of the Cloudflare
  * R2 bucket (VITE_MEDIA_BASE_URL) under the names the client supplied. To fill a slot, upload the
- * file there and give the slot its `file` name. A slot without a file shows a labelled placeholder.
+ * file there and give the slot its `file` name. A slot without a file shows nothing, unless the page
+ * asks for a labelled placeholder there (Media's `placeholder`).
  */
 export interface MediaSlot {
   kind: 'image' | 'video';
@@ -34,9 +35,6 @@ const slot =
 const image = slot('image');
 const video = slot('video');
 
-/** Founder portrait. macOS put a narrow no-break space before "PM" in the name. */
-const PORTRAIT = 'Screenshot 2026-12-03 at 4.18.09 PM.png';
-
 export const MEDIA = {
   // Home
   'home-hero': video('Home · hero, full width', undefined, { file: '1203.mov' }),
@@ -51,9 +49,10 @@ export const MEDIA = {
     file: 'shruti_founder.webp',
     alt: 'Dr Shruti Pai, Founder and Director of Sagework',
   }),
-  'founder-portrait': image('Founder · portrait', '4 / 5', {
-    file: PORTRAIT,
-    alt: 'Dr Shruti Pai',
+  /** Beside "How do we build systems that truly help people?". The words are part of the photo. */
+  'founder-portrait': image('Founder · portrait', '3 / 4', {
+    file: 'founder_shruti.jpeg',
+    alt: 'Dr Shruti Pai at a table stacked with books, beside the words Biology, Environment, Behaviour',
   }),
 
   // Our Approach. The triad film also plays on the home page.
@@ -78,10 +77,8 @@ export const MEDIA = {
   'sense-touch': video('Five Senses · Touch', '4 / 3', { file: 'touch website.mp4' }),
 
   // DrGutsy
-  'gutsy-character': image('DrGutsy · artwork', '1087 / 1447', {
-    file: 'Garden Workspace Collaboration.png',
-    alt: 'Women talking over coffee and a laptop at a garden café table',
-  }),
+  /** Shown as a placeholder (GutsyHero) until the hero image is supplied. */
+  'gutsy-character': image('DrGutsy · hero image', '3 / 4'),
 } satisfies Record<string, MediaSlot>;
 
 export type MediaId = keyof typeof MEDIA;

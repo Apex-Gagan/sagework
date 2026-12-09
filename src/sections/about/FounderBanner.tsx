@@ -7,11 +7,9 @@ import { sectionId } from '../../routing/views';
 const PHOTO = MEDIA['founder-banner'];
 /** shruti_founder.webp (1086 x 1448) from the top of her hair down to the knees, as fractions. */
 const CROP = { x: 267 / 1086, y: 133 / 1448, w: 761 / 1086, h: 877 / 1448 };
-/** No-break space: each letter is its own inline-block, where a plain space would collapse. */
+/** Her name on two lines. Each letter is its own inline-block, so the space is a no-break one. */
 const FIRST_LINE = 'Dr Shruti';
 const SECOND_LINE = 'Pai';
-/** Joins the two lines where they share one, on laptops and desktops; hidden on phones. */
-const NBSP = '\u00a0';
 
 /** Specks of light drifting up the banner: position, size, timing and sideways drift. */
 const MOTES = Array.from(
@@ -36,9 +34,10 @@ function Letters({ text, from }: { text: string; from: number }) {
 }
 
 /**
- * Opens the About page: her name set large across the top (on one line on laptops and desktops,
- * two on phones), her seated portrait at the right and the introduction to her left; the photo's
- * studio backdrop is removed in the browser first. The name comes into focus letter by letter, the
+ * Opens the About page: her name set large on two lines ("Dr Shruti", then "Pai" and the leaf) with
+ * the introduction under it on the left, and her seated portrait filling the right; the photo's
+ * studio backdrop is removed in the browser first. On phones and portrait tablets the name comes
+ * first, then the portrait, then the introduction. The name comes into focus letter by letter, the
  * leaf draws itself, then light passes across the name. The portrait fades in once its cut-out is
  * ready.
  */
@@ -71,19 +70,13 @@ export function FounderBanner() {
       <h2 className="fbanner-name" aria-label="Dr Shruti Pai">
         <span className="ln" aria-hidden="true">
           <Letters text={FIRST_LINE} from={0} />
-          <span className="ch sp" style={{ '--i': FIRST_LINE.length } as CSSProperties}>
-            {NBSP}
-          </span>
         </span>
         <span className="ln" aria-hidden="true">
           <Letters text={SECOND_LINE} from={FIRST_LINE.length + 1} />
           <LeafMark className="fbanner-leaf" />
         </span>
         <span className="sheen" aria-hidden="true">
-          <span className="ln">
-            {FIRST_LINE}
-            <span className="sp">{NBSP}</span>
-          </span>
+          <span className="ln">{FIRST_LINE}</span>
           <span className="ln">{SECOND_LINE}</span>
         </span>
       </h2>

@@ -215,7 +215,8 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 
 /* ---------- DrGutsy ---------- */
 .gutsy-art img{display:block;width:100%;height:auto;border-radius:28px;background:var(--paper)}
-@media (max-width:900px){.gutsy-art img{margin-top:28px}}
+.gutsy-art .ph{width:100%;border-radius:28px}
+@media (max-width:900px){.gutsy-art img,.gutsy-art .ph{margin-top:28px}}
 .wise-cards{margin-top:8px}
 
 /* ---------- news ---------- */

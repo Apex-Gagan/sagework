@@ -12,9 +12,14 @@ interface MediaProps {
   sound?: boolean;
   /** With `sound`: play with sound by default (see LoopVideo). */
   soundOn?: boolean;
+  /** Until the file is supplied, show a labelled placeholder (otherwise nothing). */
+  placeholder?: boolean;
 }
 
-/** A photo or video from the media register, or its placeholder until the file is supplied. */
+/**
+ * A photo or video from the media register. Until its file is supplied it shows nothing, or a
+ * labelled placeholder where `placeholder` asks for one.
+ */
 export function Media({
   id,
   className,
@@ -22,11 +27,13 @@ export function Media({
   priority = false,
   sound = false,
   soundOn = false,
+  placeholder = false,
 }: MediaProps) {
   const slot: MediaSlot = MEDIA[id];
   const style = sized && slot.ratio ? { aspectRatio: slot.ratio } : undefined;
 
   if (!slot.src) {
+    if (!placeholder) return null;
     return <Placeholder kind={slot.kind} label={slot.label} className={className} style={style} />;
   }
   if (slot.kind === 'video') {
