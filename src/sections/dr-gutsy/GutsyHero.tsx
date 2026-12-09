@@ -11,7 +11,7 @@ const TAGS = [
   'The gut–hormone connection',
 ];
 
-/** DrGutsy opening, with the artwork beside the headline. */
+/** DrGutsy opening, with the hero image (a placeholder until it is supplied) beside the headline. */
 export function GutsyHero() {
   return (
     <>
@@ -38,7 +38,7 @@ export function GutsyHero() {
             </div>
           </div>
           <div className="gutsy-art" style={{ gridColumn: '8 / span 5' }}>
-            <Media id="gutsy-character" />
+            <Media id="gutsy-character" placeholder />
           </div>
         </div>
       </div>
