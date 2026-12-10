@@ -4,6 +4,8 @@ import { cutoutBitmap, type CutoutCrop } from '../../lib/cutout';
 interface CutoutProps {
   src: string;
   crop: CutoutCrop;
+  /** Where the floor starts, as a fraction of the photo's height, if the crop shows it. */
+  floor?: number;
   alt: string;
   /** Called once the picture is on screen, so the caller can fade it in. */
   onShow?: () => void;
@@ -13,7 +15,7 @@ interface CutoutProps {
  * A studio photo with its backdrop removed, drawn on a canvas. Renders nothing while the cut-out is
  * being made; where the browser cannot make one, shows the photo as it is instead.
  */
-export function Cutout({ src, crop, alt, onShow }: CutoutProps) {
+export function Cutout({ src, crop, floor, alt, onShow }: CutoutProps) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [bitmap, setBitmap] = useState<ImageBitmap | null>(null);
   const [failed, setFailed] = useState(false);
@@ -21,14 +23,14 @@ export function Cutout({ src, crop, alt, onShow }: CutoutProps) {
 
   useEffect(() => {
     let live = true;
-    cutoutBitmap(src, { x, y, w, h }).then(
+    cutoutBitmap(src, { x, y, w, h }, floor).then(
       (made) => live && setBitmap(made),
       () => live && setFailed(true),
     );
     return () => {
       live = false;
     };
-  }, [src, x, y, w, h]);
+  }, [src, x, y, w, h, floor]);
 
   useEffect(() => {
     const ctx = bitmap && canvas.current?.getContext('2d');

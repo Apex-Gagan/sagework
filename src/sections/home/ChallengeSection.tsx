@@ -1,4 +1,5 @@
 import { Link } from '../../components/navigation/Link';
+import { ChallengeHeading } from '../../components/shared/ChallengeHeading';
 
 /** The challenge, and Sagework's answer to it, in brief. */
 export function ChallengeSection() {
@@ -7,9 +8,9 @@ export function ChallengeSection() {
       <div className="wrap two">
         <div className="c-l">
           <p className="label">The challenge</p>
-          <h2 className="d2">Modern systems are changing faster than human biology.</h2>
+          <ChallengeHeading />
           <p className="grey">
-            Sagework begins with the system itself, not with the effects once they appear.
+            When systems overlook human biology, health, resilience and performance suffer
           </p>
           <Link to="approach" section="adaptation-gap" className="ul">
             The Human Adaptation Gap <span className="arr">→</span>

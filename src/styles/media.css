@@ -1,5 +1,8 @@
 /* Photo and video additions. global.css stays as ported from the original design. */
 
+/* sections run to the edges of the window */
+body{margin:0}
+
 
 /* looping video */
 .lvid{position:relative;overflow:hidden;background:var(--paper)}
@@ -29,47 +32,65 @@
 .hhero .vhero-scrim{background:linear-gradient(90deg,rgba(12,13,11,.74) 0%,rgba(12,13,11,.5) 42%,rgba(12,13,11,0) 76%),linear-gradient(0deg,rgba(12,13,11,.5) 0%,rgba(12,13,11,0) 46%)}
 .hhero .vhero-copy{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap}
 .hhero .vhero-copy > div:first-child{max-width:1000px}
-.hhero .d1{font-size:clamp(2.6rem,5.6vw,5.9rem)}
+/* the smallest phones: shrink so "PERFORMANCE" in capitals still fits on a line */
+.hhero .d1{font-size:clamp(min(11vw,2.6rem),5.6vw,5.9rem)}
 .hhero .lede{margin:24px 0 0}
 .hhero .ul{color:#fff}
 
-/* about: full-screen founder banner. On laptops and desktops the seated cut-out portrait stands at
-   the right, as tall as the banner allows (but no wider than half the screen). Her name sits at the
-   top left on two lines, sized to fill the column beside the portrait ("Dr Shruti" is about 3.4em
-   wide; 16px allows for a scrollbar), and the copy fills the space under it. --bh is the banner's
-   height, --pw and --ph the portrait's, --lw the width of the column to its left. */
-.fbanner{--g:max(20px,3.2vw);--nt:clamp(14px,3.2svh,40px);--bh:clamp(600px,calc(100svh - var(--navh,73px)),1000px);
-  --pw:min(calc((var(--bh) - var(--nt)) * 761 / 877),50vw);--ph:calc(var(--pw) * 877 / 761);
-  --lw:calc(100vw - 16px - 2 * var(--g) - var(--pw) - 24px);--fs:min(calc(var(--lw) / 3.5),calc(var(--bh) * .3));
-  position:relative;overflow:hidden;background:#fff;height:var(--bh);isolation:isolate}
-.fbanner-name{position:absolute;z-index:1;left:var(--g);top:var(--nt);margin:0;font-family:var(--f-display);font-weight:600;
-  font-size:var(--fs);line-height:.8;letter-spacing:-.062em;color:var(--ink);white-space:nowrap}
+/* about: full-screen founder banner, composed like a magazine cover. On laptops and desktops her name
+   is the masthead: one line across the top, behind the seated cut-out portrait, which is shown whole
+   from hair to shoes, as tall as the banner allows. Her head (--hx across the portrait) comes forward
+   in the gap between "Shruti" and "Pai", which puts her right of centre. The copy fills the space to
+   her left, under the name.
+   --bh is the banner's height, --nb the gap under her shoes, --pw and --ph the portrait's size, --gap
+   the space between the names. "Dr Shruti" is 3.537em wide, the name and leaf without the gap 5.45em;
+   16px allows for a scrollbar. --nl is the left edge of the name and copy, --pl the portrait's.
+   The background carries the photo's studio across the whole banner, so she sits in it: a pale sage
+   wall, lit behind her, meeting the floor at --hz (78% down the portrait, as in the photo), and
+   white at the top and bottom to run into the header and the next section. --cx, --cy: the light. */
+.fbanner{--g:max(20px,3.2vw);--nt:clamp(14px,3.2svh,40px);--nb:clamp(10px,2svh,24px);--bh:clamp(600px,calc(100svh - var(--navh,73px)),1000px);
+  --pw:calc((var(--bh) - var(--nt) - var(--nb)) * 792 / 1243);--ph:calc(var(--pw) * 1243 / 792);--gap:calc(var(--pw) * .34);--hx:.36;
+  --fs:min(calc((100vw - 16px - 2 * var(--g) - var(--gap)) / 5.45),calc(var(--bh) * .36));
+  --nl:calc((100vw - 16px - var(--fs) * 5.45 - var(--gap)) / 2);--pl:calc(var(--nl) + var(--fs) * 3.537 + var(--gap) * .5 - var(--pw) * var(--hx));
+  --hz:calc(var(--bh) - var(--nb) - var(--ph) * .222);--cx:calc(var(--pl) + var(--pw) * .45);--cy:calc(var(--bh) * .4);
+  position:relative;overflow:hidden;height:var(--bh);isolation:isolate;
+  background:
+    radial-gradient(ellipse calc(var(--pw) * 1.15) calc(var(--ph) * .62) at var(--cx) var(--cy),rgba(255,255,255,.6),rgba(255,255,255,0)),
+    linear-gradient(to bottom,#fff 0,#F3F6EA calc(var(--hz) * .4),#E3E9D3 calc(var(--hz) - 12px),#EAEFDD calc(var(--hz) + 36px),#fff 100%)}
+/* raised letters: sides stepping down to the right, and a soft shadow on the wall. Each letter is
+   painted over the sides of the one before it. No kerning, so the sheen's run of text matches the
+   separate letters. */
+.fbanner-name{position:absolute;z-index:1;left:var(--nl);top:var(--nt);margin:0;font-family:var(--f-display);font-weight:600;
+  font-size:var(--fs);line-height:.8;letter-spacing:-.045em;font-kerning:none;color:var(--ink);white-space:nowrap;
+  text-shadow:.004em .004em 0 #B4BEA2,.008em .008em 0 #ABB599,.012em .012em 0 #A1AC8F,.016em .016em 0 #98A386,.02em .02em 0 #8F9A7D,.024em .024em 0 #859173,.028em .028em 0 #7C886A,
+    .05em .065em .04em rgba(38,46,24,.3),.1em .14em .15em rgba(38,46,24,.2)}
+.fbanner-name .gap{display:inline-block;width:var(--gap)}
 .fbanner-name .ln{display:block}
 .fbanner-name .ch{display:inline-block;opacity:0;filter:blur(18px);transform:translateY(.16em) scale(1.12);transform-origin:50% 80%}
 .fbanner.play .fbanner-name .ch{animation:fbFocus 1.6s cubic-bezier(.2,.75,.15,1) forwards;animation-delay:calc(.45s + var(--i)*80ms)}
 @keyframes fbFocus{0%{opacity:0;filter:blur(18px);transform:translateY(.16em) scale(1.12)}55%{opacity:1}100%{opacity:1;filter:blur(0);transform:none}}
-.fbanner-name .sheen{position:absolute;inset:0;padding:inherit;pointer-events:none;color:transparent;-webkit-background-clip:text;background-clip:text;
+.fbanner-name .sheen{position:absolute;inset:0;padding:inherit;pointer-events:none;color:transparent;text-shadow:none;-webkit-background-clip:text;background-clip:text;
   background-image:linear-gradient(100deg,transparent 0 34%,rgba(154,202,40,0) 36%,rgba(154,202,40,.9) 44%,rgba(240,248,220,1) 50%,rgba(154,202,40,.9) 56%,rgba(154,202,40,0) 64%,transparent 66% 100%);
   background-size:260% 100%;background-repeat:no-repeat;background-position:130% 0;opacity:0}
 .fbanner.play .fbanner-name .sheen{animation:fbSheen 9s cubic-bezier(.45,.05,.25,1) 2.4s infinite}
 @keyframes fbSheen{0%{background-position:130% 0;opacity:1}28%{background-position:-30% 0;opacity:1}29%,100%{background-position:-30% 0;opacity:0}}
 /* sized and placed as in the logo: from the top of the tallest letters to well below the baseline.
    The negative bottom margin keeps it from making the line taller. */
-.fbanner-leaf{display:inline-block;width:.49em;height:1.03em;margin:0 0 -.29em .19em;vertical-align:baseline}
+.fbanner-leaf{display:inline-block;width:.49em;height:1.03em;margin:0 0 -.29em .19em;vertical-align:baseline;overflow:visible;
+  filter:drop-shadow(.05em .065em .03em rgba(38,46,24,.22))}
 .fbanner-leaf path{fill:none;stroke:var(--lime);stroke-width:30;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000}
 .fbanner.play .fbanner-leaf path{animation:fbGrow 2.4s cubic-bezier(.3,.6,.2,1) 1.6s forwards}
 @keyframes fbGrow{to{stroke-dashoffset:0}}
-.fbanner-photo{position:absolute;z-index:2;margin:0;right:var(--g);bottom:0;width:var(--pw);height:var(--ph)}
-/* the cut-out is cropped at the knees: fade that edge into the white rather than end on a hard line */
+.fbanner-photo{position:absolute;z-index:2;margin:0;left:var(--pl);bottom:var(--nb);width:var(--pw);height:var(--ph)}
 .fbanner-photo > *{width:100%;height:100%;object-fit:contain;object-position:bottom center;display:block;opacity:0;
-  -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);mask-image:linear-gradient(to bottom,#000 80%,transparent 99%);filter:brightness(1.25) saturate(.85) blur(6px);transform:translateY(14px) scale(1.02);transform-origin:50% 100%;
+  filter:brightness(1.25) saturate(.85) blur(6px);transform:translateY(14px) scale(1.02);transform-origin:50% 100%;
   transition:opacity 1.6s var(--ease),filter 2.2s var(--ease),transform 2.6s var(--ease)}
 /* it fades in once the banner plays and the cut-out has loaded */
 .fbanner.play .fbanner-photo.shown > *{opacity:1;filter:none;transform:none}
-/* the copy fills the space left of her and below the name (two lines at line-height .8, and the
+/* the copy fills the space left of her and below the name (one line at line-height .8, and the
    leaf's tail), set large and centred in it */
-.fbanner-copy{position:absolute;z-index:3;left:var(--g);top:calc(var(--nt) + var(--fs) * 1.9);bottom:0;
-  width:min(var(--lw),720px);display:flex;flex-direction:column;justify-content:center}
+.fbanner-copy{position:absolute;z-index:3;left:var(--nl);top:calc(var(--nt) + var(--fs) * 1.1);bottom:0;
+  width:min(calc(var(--pl) - var(--nl) - 24px),720px);display:flex;flex-direction:column;justify-content:center}
 .fbanner-copy .lede{max-width:none;font-family:var(--f-display);font-weight:500;font-size:clamp(1.4rem,2.5vw,2.6rem);line-height:1.16;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}
 .fbanner .label{margin:0 0 14px;opacity:0;transform:translateY(10px);transition:opacity .8s var(--ease) 1.6s,transform .8s var(--ease) 1.6s}
 .fbanner .lede{margin:0;opacity:0;transform:translateY(12px);transition:opacity 1s var(--ease) 1.8s,transform 1s var(--ease) 1.8s}
@@ -78,13 +99,15 @@
 .fbanner-motes i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(154,202,40,.55),rgba(154,202,40,0) 70%);opacity:0}
 .fbanner.play .fbanner-motes i{animation:fbMote var(--d) linear var(--dl) infinite}
 @keyframes fbMote{0%{opacity:0;transform:translate(0,0)}15%{opacity:.9}85%{opacity:.6}100%{opacity:0;transform:translate(var(--x),-70vh)}}
-/* phones and portrait tablets: her name, then the portrait under it at the right (her hair just
-   reaching the leaf), then the copy */
+/* phones and portrait tablets: her name, then the portrait under it (from --pt, and sized
+   to show whole on the first screen), then the copy */
 @media (max-width:760px),(max-aspect-ratio:9 / 10){
-  .fbanner{height:auto;display:flex;flex-direction:column}
-  .fbanner-name{position:relative;left:auto;top:auto;padding:24px max(16px,4vw) 0;font-size:23vw}
-  .fbanner-photo{position:relative;right:auto;align-self:flex-end;margin:-2vw max(8px,2vw) 0 0;height:auto;width:86%;aspect-ratio:761 / 877}
-  .fbanner-copy{position:relative;left:auto;top:auto;bottom:auto;width:auto;display:block;padding:22px max(16px,4vw) 36px;background:#fff}
+  .fbanner{--gap:.15em;--fs:calc((100vw - 2 * max(16px,4vw)) / 5.65);--pt:calc(24px + var(--fs) * .8 + 8vw);
+    --pw:min(86vw,max(56vw,calc((100svh - var(--navh,73px) - var(--pt) - 16px) * 792 / 1243)));
+    --hz:calc(var(--pt) + var(--ph) * .778);--cx:50%;--cy:calc(var(--pt) + var(--ph) * .35);height:auto;display:flex;flex-direction:column}
+  .fbanner-name{position:relative;left:auto;top:auto;padding:24px max(16px,4vw) 0}
+  .fbanner-photo{position:relative;left:auto;bottom:auto;align-self:center;margin:8vw 0 0;height:auto;aspect-ratio:792 / 1243}
+  .fbanner-copy{position:relative;left:auto;top:auto;bottom:auto;width:auto;display:block;padding:22px max(16px,4vw) 36px}
   .fbanner-copy .lede{font-family:inherit;font-weight:inherit;font-size:clamp(1.08rem,1.35vw,1.25rem);line-height:1.55;letter-spacing:normal;color:var(--ink-2)}
 }
 @media (prefers-reduced-motion:reduce){

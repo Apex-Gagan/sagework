@@ -254,3 +254,10 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 .sitemap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:40px 32px;padding-top:40px;border-top:1px solid var(--line)}
 .sitemap h2 a:hover{color:var(--forest)}
 .sitemap ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;font-size:.95rem}
+
+/* ---------- home, the challenge, and approach, the gap: heading set as a block, each line --w wide ---------- */
+.blockhead{--w:min(78vw,380px);margin-bottom:28px}
+.blockhead span{display:block;font-size:calc(var(--w) / var(--em));line-height:1;letter-spacing:-.04em;white-space:nowrap}
+/* room for the tails of the large words above */
+.blockhead span:nth-child(even){margin-top:calc(var(--w) * .04)}
+@media (min-width:901px){.blockhead{--w:clamp(280px,26.5vw,395px)}}

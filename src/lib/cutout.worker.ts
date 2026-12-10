@@ -8,8 +8,10 @@
  * 3. Clean: drop specks, keep the large connected shapes, fill pinholes.
  * 4. Matte the edge band: each edge pixel's alpha is where it sits between the backdrop colour and
  *    the nearby subject colour, and its colour is unmixed from the backdrop, so hair keeps no grey rim.
+ * 5. Shadow, for a photo that shows the floor: below `floor` the subject is told apart by warmth and
+ *    brightness only, and what is darker than the floor becomes a soft, see-through shadow.
  *
- * Message in: { url, crop } (crop as fractions of the photo). Message out: { bitmap } or { error }.
+ * Message in: { url, crop, floor } (as fractions of the photo). Message out: { bitmap } or { error }.
  */
 
 export interface CutoutCrop {
@@ -22,11 +24,19 @@ export interface CutoutCrop {
 interface Request {
   url: string;
   crop: CutoutCrop;
+  /** Where the floor starts, as a fraction of the photo's height. Leave out if the crop has none. */
+  floor?: number;
 }
 
 const lum = (r: number, g: number, b: number) => 0.299 * r + 0.587 * g + 0.114 * b;
 
 const clamp = (v: number, hi: number) => (v < 0 ? 0 : v > hi ? hi : v);
+
+/** 0 to 1 with soft ends, as `t` goes from 0 to 1. */
+const smooth = (t: number) => {
+  const u = clamp(t, 1);
+  return u * u * (3 - 2 * u);
+};
 
 /**
  * In-place separable box blur over `ch` interleaved channels, edges clamped. Sliding sums, and the
@@ -140,7 +150,7 @@ function tidy(mask: Uint8Array, w: number, h: number, minShape: number, maxHole:
   return out;
 }
 
-async function cutout({ url, crop }: Request): Promise<ImageBitmap> {
+async function cutout({ url, crop, floor = 1 }: Request): Promise<ImageBitmap> {
   const res = await fetch(url, { mode: 'cors' });
   if (!res.ok) throw new Error(`${res.status} fetching ${url}`);
   const bitmap = await createImageBitmap(await res.blob());
@@ -230,10 +240,25 @@ async function cutout({ url, crop }: Request): Promise<ImageBitmap> {
     }
   }
 
+  // the unshaded floor's brightness in each crop row, from the photo's edges, evened out
+  const floorY = Math.round(floor * H) - cy;
+  const floorLum = new Float32Array(chh);
+  for (let y = Math.max(0, floorY); y < chh; y++) {
+    const row = Math.round(((y + cy) * sh) / H);
+    let sum = 0;
+    for (let k = -6; k <= 6; k++) {
+      const o = clamp(row + k, sh - 1) * 3;
+      sum += lum(rowBg[o], rowBg[o + 1], rowBg[o + 2]);
+    }
+    floorLum[y] = sum / 13;
+  }
+
   // ---- 2. key: soft alpha from the distance to the backdrop
   const T0 = 9;
   const T1 = 26;
   const soft = new Float32Array(N);
+  /** The photo's own brightness, kept for the shadow: the edge matting below rewrites `px`. */
+  const source = new Float32Array(N);
   let hard: Uint8Array = new Uint8Array(N);
   for (let p = 0; p < N; p++) {
     const r = px[p * 4];
@@ -241,16 +266,20 @@ async function cutout({ url, crop }: Request): Promise<ImageBitmap> {
     const b = px[p * 4 + 2];
     const br = B[p * 3];
     const bb = B[p * 3 + 2];
-    const dl = lum(r, g, b) - lum(br, B[p * 3 + 1], bb);
+    const l = lum(r, g, b);
+    const lb = lum(br, B[p * 3 + 1], bb);
     const dw = r - b - (br - bb);
-    // darker counts a little less (soft shadows), warmth counts more (cream on grey)
-    const d = Math.max(dl > 0 ? dl : -dl * 0.85, Math.abs(dw) * 2.2);
-    let a = 0;
-    if (d >= T1) a = 1;
-    else if (d > T0) {
-      const t = (d - T0) / (T1 - T0);
-      a = t * t * (3 - 2 * t);
+    const y = Math.floor(p / cw);
+    let d: number;
+    if (y >= floorY) {
+      // darker is shadow here, and shadows are slightly warm
+      d = Math.max(l - Math.max(lb, floorLum[y]), (dw - 7) * 2.2);
+    } else {
+      // darker counts a little less (soft shadows), warmth counts more (cream on grey)
+      d = Math.max(l > lb ? l - lb : (lb - l) * 0.85, Math.abs(dw) * 2.2);
     }
+    const a = smooth((d - T0) / (T1 - T0));
+    source[p] = l;
     soft[p] = a;
     hard[p] = a > 0.5 ? 1 : 0;
   }
@@ -321,6 +350,37 @@ async function cutout({ url, crop }: Request): Promise<ImageBitmap> {
       const p = y * cw + x;
       px[p * 4 + 3] = (tmp[p] * K0 + (tmp[y > 0 ? p - cw : p] + tmp[y < chh - 1 ? p + cw : p]) * K1) * 255;
     }
+
+  // ---- 5. shadow: how much darker than the bare floor, read clear of the subject and blurred in
+  // under its edges, then laid behind it in black. Fades out towards the wall and the crop's edges.
+  if (floorY < chh) {
+    const top = Math.max(0, floorY);
+    const rows = chh - top;
+    const shade = new Float32Array(cw * rows * 2);
+    for (let i = 0; i < cw * rows; i++) {
+      const p = top * cw + i;
+      if (near[p]) continue;
+      const ref = floorLum[top + Math.floor(i / cw)];
+      shade[i * 2] = 1;
+      shade[i * 2 + 1] = Math.max(0, 1 - source[p] / ref - 0.03);
+    }
+    gaussian(shade, cw, rows, 2, 4);
+    for (let i = 0; i < cw * rows; i++) {
+      const weight = shade[i * 2];
+      if (weight < 0.001) continue;
+      const x = i % cw;
+      const y = Math.floor(i / cw);
+      const side = smooth(Math.min(x, cw - 1 - x) / (cw * 0.16));
+      const ends = smooth(y / (H * 0.06)) * smooth((rows - 1 - y) / (H * 0.05));
+      const s = (shade[i * 2 + 1] / weight) * side * ends;
+      const o = (top * cw + i) * 4;
+      const a = px[o + 3] / 255;
+      const out = a + s * (1 - a);
+      if (out <= 0) continue;
+      for (let k = 0; k < 3; k++) px[o + k] = (px[o + k] * a) / out;
+      px[o + 3] = out * 255;
+    }
+  }
 
   fctx.putImageData(img, 0, 0);
   // handed over as a bitmap, not encoded: the page draws it straight onto a canvas
