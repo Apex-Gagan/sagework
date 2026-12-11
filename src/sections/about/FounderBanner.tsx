@@ -29,6 +29,20 @@ const MOTES = Array.from(
     }) as CSSProperties,
 );
 
+const LEDE =
+  'Business leader, clinical nutrition scientist, gut microbiome researcher and human systems designer.';
+
+/** The introduction, with the first letter of every word set apart in its own face. */
+function Initials({ text }: { text: string }) {
+  return text.split(' ').map((word, w) => (
+    <span className="word" key={w}>
+      {w > 0 && ' '}
+      <span className="ini">{word[0]}</span>
+      {word.slice(1)}
+    </span>
+  ));
+}
+
 /** One span per letter, so each can come into focus in turn. */
 function Letters({ text, from }: { text: string; from: number }) {
   return [...text].map((letter, i) => (
@@ -101,8 +115,7 @@ export function FounderBanner() {
       <div className="fbanner-copy">
         <p className="label">Founder and Director, Sagework</p>
         <p className="lede">
-          Business leader, clinical nutrition scientist, gut microbiome researcher and human systems
-          designer.
+          <Initials text={LEDE} />
         </p>
       </div>
     </section>
