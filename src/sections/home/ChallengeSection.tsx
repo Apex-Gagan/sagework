@@ -5,7 +5,7 @@ import { ChallengeHeading } from '../../components/shared/ChallengeHeading';
 export function ChallengeSection() {
   return (
     <div className="sec">
-      <div className="wrap two">
+      <div className="wrap two two-wide">
         <div className="c-l">
           <p className="label">The challenge</p>
           <ChallengeHeading />

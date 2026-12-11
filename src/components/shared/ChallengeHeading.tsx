@@ -1,25 +1,19 @@
-import type { CSSProperties } from 'react';
-
 /**
- * The heading, set as a block: every line is sized to the same width, so the short lines ("Systems",
- * "productivity,") come out largest. `em` is the line's width at font-size 1, in Inter Tight 500.
+ * The heading, set as a block its column wide, in three sizes: "Systems" largest; "human potential"
+ * large, but smaller than it; and "are designed for", "productivity," and "not for" all at one smaller
+ * size. Four lines, set left: "Systems", "are designed for", "productivity, not for" (with "not for"
+ * in italic) and "human potential", the first and last as wide as the block, so it reads as a
+ * square-ish block. Sizes are in site.css (.blockhead).
  */
-const LINES = [
-  { text: 'Systems', em: 3.54 },
-  { text: 'are designed for', em: 6.47 },
-  { text: 'productivity,', em: 4.95 },
-  { text: 'not for human potential', em: 9.28 },
-];
-
-/** Heads the challenge on the home page and the Human Adaptation Gap section it links to. */
 export function ChallengeHeading() {
   return (
     <h2 className="d2 blockhead">
-      {LINES.map(({ text, em }) => (
-        <span key={text} style={{ '--em': em } as CSSProperties}>
-          {text}{' '}
-        </span>
-      ))}
+      <span className="bh-xl">Systems </span>
+      <span className="bh-sm">are designed for </span>
+      <span className="bh-sm">
+        productivity, <em className="bh-not">not for</em>{' '}
+      </span>
+      <span className="bh-lg">human potential</span>
     </h2>
   );
 }
