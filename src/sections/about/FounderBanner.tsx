@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react';
 import { Cutout } from '../../components/shared/Cutout';
-import { LeafMark } from '../../components/shared/LeafMark';
 import { MEDIA } from '../../data/media';
 import { sectionId } from '../../routing/views';
 
@@ -29,18 +28,105 @@ const MOTES = Array.from(
     }) as CSSProperties,
 );
 
-const LEDE =
-  'Business leader, clinical nutrition scientist, gut microbiome researcher and human systems designer.';
+/** Her titles, one under another, in the order the client gave. */
+const TITLES = [
+  'Business Leader',
+  'Clinical Nutrition Scientist',
+  'Gut Microbiome Researcher',
+  'Human Systems Design Expert',
+];
 
-/** The introduction, with the first letter of every word set apart in its own face. */
-function Initials({ text }: { text: string }) {
-  return text.split(' ').map((word, w) => (
-    <span className="word" key={w}>
-      {w > 0 && ' '}
-      <span className="ini">{word[0]}</span>
-      {word.slice(1)}
-    </span>
-  ));
+/**
+ * The header logo (src/assets/brand-logo.png, 1041 x 230): its ink starts 6px in and is 1029px
+ * wide, and 217px tall, from the leaf's tip to the foot of the g.
+ */
+const LOGO_INK = { left: 6 / 1041, width: 1029 / 1041, height: 217 / 230 };
+/** Space kept clear above and below the enlarged logo inside the header. */
+const LOGO_CLEAR = 6;
+/** The layout where the name is stacked above the portrait; there "Dr" is narrower than the logo. */
+const STACKED = '(max-width:760px),(max-aspect-ratio:9 / 10)';
+/** The least space kept between the logo, the menu and the Contact button: the header's own gap. */
+const NAV_GAP = 24;
+const LOGO_VARS = ['--fb-logo-s', '--fb-logo-x', '--fb-nav-x'];
+
+/** Whether two elements of the header sit on the same row (below 1040px the menu wraps under). */
+function sameRow(a: HTMLElement, b: HTMLElement) {
+  return b.offsetWidth > 0 && Math.abs(a.offsetTop + a.offsetHeight / 2 - (b.offsetTop + b.offsetHeight / 2)) < a.offsetHeight;
+}
+
+/**
+ * While the page is at the top, the header's Sagework logo is sized where it is so that it spans
+ * "Dr", from the left edge of the D to the right edge of the r: enlarged on most screens, a touch
+ * smaller on the narrowest landscape ones. The menu beside it slides right, as
+ * far as the Contact button allows, to make room; where there is still not enough, the logo grows
+ * only as far as the menu. It never grows taller than the header (only the widest screens, around
+ * 2400px and up, reach that). This measures them all and sets --fb-logo-x, --fb-logo-s and --fb-nav-x
+ * on the root, with the class fb-logo; media.css moves and scales the logo and the menu, and puts
+ * them back once the page scrolls. Positions are taken in the header's own coordinates, from
+ * offsetLeft, which transforms do not change.
+ */
+function useLogoOverName(name: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = document.documentElement;
+    const stacked = window.matchMedia(STACKED);
+    const ctx = document.createElement('canvas').getContext('2d');
+    let live = true;
+    const reset = () => {
+      root.classList.remove('fb-logo');
+      LOGO_VARS.forEach((v) => root.style.removeProperty(v));
+    };
+
+    const place = () => {
+      const heading = name.current;
+      const nav = document.querySelector<HTMLElement>('.nav');
+      const link = nav?.querySelector<HTMLElement>('.logo');
+      const logo = link?.querySelector<HTMLElement>('.brand-logo');
+      const [d, r] = heading?.querySelectorAll<HTMLElement>('.ln .ch') ?? [];
+      if (!live) return;
+      if (!heading || !nav || !link || !logo || !d || !r || !ctx || stacked.matches) return reset();
+
+      // the letters' boxes include their side bearings: measure the ink itself
+      const style = getComputedStyle(heading);
+      ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+      const left = heading.getBoundingClientRect().left - nav.getBoundingClientRect().left;
+      const inkLeft = left + d.offsetLeft - ctx.measureText('D').actualBoundingBoxLeft;
+      const inkRight = left + r.offsetLeft + ctx.measureText('r').actualBoundingBoxRight;
+
+      const links = nav.querySelector<HTMLElement>('.links');
+      const cta = nav.querySelector<HTMLElement>('.nav-cta');
+      let limit = cta && sameRow(link, cta) ? cta.offsetLeft - NAV_GAP : nav.offsetWidth - NAV_GAP;
+      let navShift = 0;
+      if (links && sameRow(link, links)) {
+        const room = Math.max(0, limit - (links.offsetLeft + links.offsetWidth));
+        navShift = Math.min(room, Math.max(0, inkRight + NAV_GAP - links.offsetLeft));
+        limit = links.offsetLeft + navShift - NAV_GAP;
+      }
+
+      // it stays inside the header: on the widest screens "Dr" is taller than the header allows
+      const middle = link.offsetTop + link.offsetHeight / 2;
+      const headroom = 2 * Math.min(middle, nav.clientHeight - middle) - 2 * LOGO_CLEAR;
+      const width = logo.offsetWidth;
+      const scale = Math.min(
+        (Math.min(inkRight, limit) - inkLeft) / (width * LOGO_INK.width),
+        headroom / (logo.offsetHeight * LOGO_INK.height),
+      );
+      // somewhat smaller than its own size is fine; much smaller and it is left alone
+      if (scale < 0.7) return reset();
+      const shift = inkLeft - link.offsetLeft - scale * width * LOGO_INK.left;
+      root.style.setProperty('--fb-logo-s', scale.toFixed(4));
+      root.style.setProperty('--fb-logo-x', `${shift.toFixed(2)}px`);
+      root.style.setProperty('--fb-nav-x', `${navShift.toFixed(2)}px`);
+      root.classList.add('fb-logo');
+    };
+
+    document.fonts.ready.then(place);
+    window.addEventListener('resize', place);
+    return () => {
+      live = false;
+      window.removeEventListener('resize', place);
+      reset();
+    };
+  }, [name]);
 }
 
 /** One span per letter, so each can come into focus in turn. */
@@ -53,19 +139,21 @@ function Letters({ text, from }: { text: string; from: number }) {
 }
 
 /**
- * Opens the About page like a magazine cover: her name and the leaf run across the top as the
- * masthead, in raised letters, and her seated portrait, shown whole, stands in front of it right of
- * centre, with her head between "Shruti" and "Pai". The introduction is at the left, under the name.
- * The photo's studio backdrop is removed in the browser first. On phones and portrait tablets the
- * name comes first, then the portrait, then the introduction. The name comes into focus letter by
- * letter, the leaf draws itself, then light passes across the name. The portrait fades in once its
- * cut-out is ready.
+ * Opens the About page like a magazine cover: her name runs across the top as the masthead, in
+ * raised letters, under the header's logo enlarged to span "Dr", and her seated portrait, shown
+ * whole, stands in front of it right of centre, with her head between "Shruti" and "Pai". Her role
+ * and her titles, one under another, are at the left, under the name. The photo's studio backdrop
+ * is removed in the browser first. On phones and portrait tablets the name comes first, then the
+ * portrait, then the role and titles. The name comes into focus letter by letter, then light passes
+ * across it. The portrait fades in once its cut-out is ready.
  */
 export function FounderBanner() {
   const ref = useRef<HTMLElement>(null);
+  const nameRef = useRef<HTMLHeadingElement>(null);
   const [play, setPlay] = useState(false);
   const [shown, setShown] = useState(false);
   const show = useCallback(() => setShown(true), []);
+  useLogoOverName(nameRef);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -87,12 +175,11 @@ export function FounderBanner() {
       id={sectionId('about', 'hero')}
       ref={ref}
     >
-      <h2 className="fbanner-name" aria-label="Dr Shruti Pai">
+      <h2 className="fbanner-name" aria-label="Dr Shruti Pai" ref={nameRef}>
         <span className="ln" aria-hidden="true">
           <Letters text={FIRST} from={0} />
           <span className="gap"></span>
           <Letters text={LAST} from={FIRST.length + 1} />
-          <LeafMark className="fbanner-leaf" />
         </span>
         <span className="sheen" aria-hidden="true">
           <span className="ln">
@@ -113,10 +200,12 @@ export function FounderBanner() {
         )}
       </figure>
       <div className="fbanner-copy">
-        <p className="label">Founder and Director, Sagework</p>
-        <p className="lede">
-          <Initials text={LEDE} />
-        </p>
+        <p className="label">Founder Director</p>
+        <ul className="fbanner-titles">
+          {TITLES.map((title) => (
+            <li key={title}>{title}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

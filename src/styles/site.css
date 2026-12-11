@@ -255,9 +255,30 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 .sitemap h2 a:hover{color:var(--forest)}
 .sitemap ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;font-size:.95rem}
 
-/* ---------- home, the challenge, and approach, the gap: heading set as a block, each line --w wide ---------- */
-.blockhead{--w:min(78vw,380px);margin-bottom:28px}
-.blockhead span{display:block;font-size:calc(var(--w) / var(--em));line-height:1;letter-spacing:-.04em;white-space:nowrap}
-/* room for the tails of the large words above */
-.blockhead span:nth-child(even){margin-top:calc(var(--w) * .04)}
-@media (min-width:901px){.blockhead{--w:clamp(280px,26.5vw,395px)}}
+/* ---------- home, the challenge, and approach, the gap: heading set as a block its column wide ---------- */
+/* The block is a container, and its lines are sized to its width (100cqi). --f is the size at which
+   "Systems" (3.542em wide) would fill it; "Systems" is set a little under that, at .9 of it, so
+   "human potential", which does fill it, is the widest line. The small words are .32 of --f. Every
+   line set left. The divisor for "human potential" is measured so its l ends where the s of a
+   block-wide "Systems" would, ink to ink. */
+.blockhead{container-type:inline-size;--f:calc(100cqi / 3.542);--xl:calc(var(--f) * .9);margin-bottom:28px}
+.blockhead > span{display:block;line-height:1;letter-spacing:-.04em;white-space:nowrap}
+.blockhead > span + span{margin-top:calc(var(--f) * .08)}
+.blockhead .bh-xl{font-size:var(--xl)}
+.blockhead .bh-lg{font-size:calc(100cqi / 6.457)}
+.blockhead .bh-sm{font-size:calc(var(--f) * .32)}
+/* room for the tail of the y above */
+.blockhead .bh-xl + span{margin-top:calc(var(--xl) * .14)}
+/* "not for" in the flow of the line after "productivity,". Set apart by italic alone, in the ink and
+   weight of the rest (the italic is loaded in index.html). */
+.blockhead .bh-not{font-style:italic;letter-spacing:-.02em}
+/* beside the copy, a little short of its column; stacked, the column is the page's width: no wider
+   than this */
+@media (min-width:901px){.blockhead{width:90%}}
+@media (max-width:900px){.blockhead{max-width:560px}}
+
+/* home, the challenge, and approach, the gap: the heading's column one wider, the copy's one narrower */
+@media (min-width:901px){.two-wide > .c-l{grid-column:1 / span 6}.two-wide > .c-r{grid-column:8 / span 5}}
+
+/* approach, the gap: the copy's first line level with the label's (cap tops), beside it */
+@media (min-width:901px){.gap-copy{margin-top:-.16rem}}

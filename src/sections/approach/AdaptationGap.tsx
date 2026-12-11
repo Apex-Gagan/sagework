@@ -6,14 +6,14 @@ import { sectionId } from '../../routing/views';
 export function AdaptationGap() {
   return (
     <section id={sectionId('approach', 'adaptation-gap')} className="anchor sec paper">
-      <div className="wrap two">
+      <div className="wrap two two-wide">
         <div className="c-l">
           <p className="label">The Human Adaptation Gap</p>
           <ChallengeHeading />
           <Media id="approach-gap" className="gapimg" />
         </div>
-        <div className="c-r">
-          <p className="lede" style={{ color: 'var(--ink)' }}>
+        <div className="c-r gap-copy">
+          <p>
             Work and education often demand sustained performance without creating the conditions to
             support it. This mismatch is associated with disrupted sleep, fatigue, persistent
             stress, reduced concentration, poorer metabolic health and slower recovery.
