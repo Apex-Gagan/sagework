@@ -31,9 +31,9 @@ const MOTES = Array.from(
 /** Her titles, one under another, in the order the client gave. */
 const TITLES = [
   'Business Leader',
+  'Human Systems Design Expert',
   'Clinical Nutrition Scientist',
   'Gut Microbiome Researcher',
-  'Human Systems Design Expert',
 ];
 
 /** One span per letter, so each can come into focus in turn. */
@@ -77,7 +77,7 @@ export function FounderBanner() {
 
   return (
     <section
-      className={play ? 'fbanner play' : 'fbanner'}
+      className={play ? 'fbanner anchor play' : 'fbanner anchor'}
       id={sectionId('about', 'hero')}
       ref={ref}
     >

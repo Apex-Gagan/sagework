@@ -16,10 +16,10 @@ export function HomeHero() {
             solutions and build systems that shape how people live, work and perform.
           </p>
           <div className="row mt">
-            <Link to="about" className="btn btn-dark">
+            <Link to="about" section="sagework" className="btn btn-dark">
               Explore Sagework <span className="arr">→</span>
             </Link>
-            <Link to="about" section="founder" className="ul">
+            <Link to="about" section="hero" className="ul">
               Meet Dr Shruti Pai <span className="arr">→</span>
             </Link>
           </div>

@@ -9,7 +9,9 @@ export interface NavItem {
   pending?: boolean;
 }
 
-export interface NavGroup extends NavItem {
+export interface NavGroup extends Omit<NavItem, 'to'> {
+  /** The page it opens. Left out while its page is not built: the entry then links to '#'. */
+  to?: ViewName;
   items?: NavItem[];
   /** Pages that light up this menu entry. */
   views: ViewName[];
@@ -69,6 +71,8 @@ const NAVIGATION: NavGroup[] = [
     views: ['dr-gutsy'],
     items: [{ label: 'DrGutsy', to: 'dr-gutsy' }],
   },
+  // No page yet: in the menu, linking to '#', until the gallery is built.
+  { label: 'Photo Gallery', views: [] },
   {
     label: 'News & Media',
     to: 'news',
@@ -78,11 +82,15 @@ const NAVIGATION: NavGroup[] = [
   },
 ];
 
-const shown = <T extends NavItem>(item: T) => SHOW_PENDING_CONTENT || !item.pending;
+const shown = (item: { pending?: boolean }) => SHOW_PENDING_CONTENT || !item.pending;
 
 export const PRIMARY_NAV: NavGroup[] = NAVIGATION.filter(shown).map((group) => ({
   ...group,
   items: group.items?.filter(shown),
 }));
+
+/** Whether a menu entry opens a page of the site (the Photo Gallery has none yet). */
+export const hasPage = (group: NavGroup): group is NavGroup & { to: ViewName } =>
+  group.to !== undefined;
 
 export const CONTACT_LINK: NavItem = { label: 'Contact Us', to: 'contact' };

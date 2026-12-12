@@ -12,9 +12,9 @@ export function AboutPage() {
   return (
     <View name="about">
       <FounderBanner />
+      <FounderSection />
       <AboutSagework />
       <VisionSection />
-      <FounderSection />
       <ExpertiseSection />
       <div className="sec s">
         <div className="wrap">

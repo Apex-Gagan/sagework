@@ -12,6 +12,30 @@ function Chevron() {
   );
 }
 
+/** A menu entry's own link: to its page or, while its page is not built, a placeholder '#'. */
+function GroupLink({
+  group,
+  className,
+  onNavigate,
+}: {
+  group: NavGroup;
+  className?: string;
+  onNavigate?: () => void;
+}) {
+  if (group.to) {
+    return (
+      <Link to={group.to} className={className} onNavigate={onNavigate}>
+        {group.label}
+      </Link>
+    );
+  }
+  return (
+    <a href="#" className={className} onClick={(event) => event.preventDefault()}>
+      {group.label}
+    </a>
+  );
+}
+
 /** Desktop entry: the label opens the page; hovering or focusing shows its sections. */
 function MenuGroup({ group, active }: { group: NavGroup; active: boolean }) {
   const [open, setOpen] = useState(false);
@@ -30,9 +54,7 @@ function MenuGroup({ group, active }: { group: NavGroup; active: boolean }) {
         if (event.key === 'Escape') close();
       }}
     >
-      <Link to={group.to} className="navg-link" onNavigate={close}>
-        {group.label}
-      </Link>
+      <GroupLink group={group} className="navg-link" onNavigate={close} />
       {hasMenu && (
         <>
           <button
@@ -126,9 +148,7 @@ export function Header() {
           return (
             <div key={group.label} className={open ? 'sheet-group open' : 'sheet-group'}>
               <div className="sheet-row">
-                <Link to={group.to} className={isActive(group) ? 'active' : undefined}>
-                  {group.label}
-                </Link>
+                <GroupLink group={group} className={isActive(group) ? 'active' : undefined} />
                 {group.items?.length ? (
                   <button
                     className="sheet-toggle"
