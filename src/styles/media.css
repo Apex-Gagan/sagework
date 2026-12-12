@@ -76,9 +76,9 @@ body{margin:0}
   background-size:260% 100%;background-repeat:no-repeat;background-position:130% 0;opacity:0}
 .fbanner.play .fbanner-name .sheen{animation:fbSheen 9s cubic-bezier(.45,.05,.25,1) 2.4s infinite}
 @keyframes fbSheen{0%{background-position:130% 0;opacity:1}28%{background-position:-30% 0;opacity:1}29%,100%{background-position:-30% 0;opacity:0}}
-/* the header's logo, while the About page is at the top: moved and enlarged to span "Dr", with the
-   menu slid right to make room (see useLogoOverName in FounderBanner.tsx); both go back once the
-   page scrolls */
+/* the header's logo, on every page while it is at the top: moved and enlarged to where, on the
+   About page, it spans "Dr", with the menu slid right to make room (see useEnlargedLogo); both go
+   back once the page scrolls */
 .nav .logo .brand-logo{transform-origin:0 50%;transition:transform .7s var(--ease)}
 .nav .links{transition:transform .7s var(--ease)}
 .fb-logo .nav:not(.scrolled) .logo .brand-logo{transform:translateX(var(--fb-logo-x,0)) scale(var(--fb-logo-s,1))}
