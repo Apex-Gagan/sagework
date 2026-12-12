@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { CONTACT_LINK, PRIMARY_NAV, type NavGroup } from '../../data/navigation';
 import { useNavigation } from '../../routing/NavigationContext';
 import { Link } from '../navigation/Link';
+import { useEnlargedLogo } from './useEnlargedLogo';
 
 function Chevron() {
   return (
@@ -61,6 +62,7 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
+  useEnlargedLogo(headerRef);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
