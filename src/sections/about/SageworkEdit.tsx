@@ -10,24 +10,6 @@ import {
   type Reel,
 } from '../../data/reels';
 
-function InstagramIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="18"
-      height="18"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      aria-hidden="true"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 /** The Sagework Edit: reels from Dr Shruti Pai's Instagram in a slowly sliding row. */
 export function SageworkEdit() {
   const [open, setOpen] = useState<Reel | null>(null);
@@ -36,16 +18,16 @@ export function SageworkEdit() {
     <section className="edit" aria-labelledby="edit-title">
       <div className="wrap edit-head">
         <h2 className="edit-title" id="edit-title">
-          <span className="edit-lead">Engage with our community, </span>
+          <span className="edit-lead">Join our Community, </span>
           <span className="edit-names">
             <a
               className="edit-link"
               href={INSTAGRAM_PROFILE}
               target="_blank"
               rel="noopener"
-              aria-label={`Sagework on Instagram, ${INSTAGRAM_HANDLE}`}
+              aria-label={`Dr Shruti Pai on Instagram, ${INSTAGRAM_HANDLE}`}
             >
-              Sagework
+              Dr Shruti Pai
             </a>{' '}
             and{' '}
             <a
@@ -61,11 +43,7 @@ export function SageworkEdit() {
           </span>
         </h2>
       </div>
-      <ReelStrip reels={REELS} onOpen={setOpen} paused={open !== null}>
-        <a className="btn btn-dark edit-cta" href={INSTAGRAM_PROFILE} target="_blank" rel="noopener">
-          Follow {INSTAGRAM_HANDLE} <InstagramIcon />
-        </a>
-      </ReelStrip>
+      <ReelStrip reels={REELS} onOpen={setOpen} paused={open !== null} />
       <ReelPlayer reel={open} onClose={() => setOpen(null)} />
     </section>
   );

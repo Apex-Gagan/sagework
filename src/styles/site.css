@@ -68,15 +68,15 @@
 .edit{position:relative;overflow:hidden;padding-block:clamp(72px,8vw,120px) clamp(56px,6vw,96px);background:#fff;color:var(--ink)}
 .edit-head{position:relative;z-index:2;text-align:center}
 /* two lines: a smaller lead-in (40px), then the two Instagram links set larger (about 58px) on wide
-   screens. Each line stays whole: below the caps both shrink with the width, keeping that ratio. */
+   screens. Each line stays whole: below the caps both shrink with the width, keeping that ratio.
+   "Dr Shruti Pai and DrGutsy." is 11.07em wide; it is sized for 11.6em, so it always fits. */
 .edit-title{margin:0 auto;font-family:var(--f-display);font-weight:600;line-height:1;letter-spacing:-.045em}
-.edit-lead{display:block;font-size:clamp(1rem,calc((100vw - 64px) / 15.8),2.5rem);line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
-.edit-names{display:block;margin-top:.1em;font-size:clamp(1.45rem,calc((100vw - 64px) / 10.9),3.6rem);white-space:nowrap}
+.edit-lead{display:block;font-size:clamp(1rem,calc((100vw - 64px) / 16.8),2.5rem);line-height:1.1;letter-spacing:-.035em;white-space:nowrap}
+.edit-names{display:block;margin-top:.1em;font-size:clamp(1.45rem,calc((100vw - 64px) / 11.6),3.6rem);white-space:nowrap}
 /* the narrowest phones may wrap rather than overflow */
 @media (max-width:330px){.edit-lead,.edit-names{white-space:normal;text-wrap:balance}}
 .edit-link{color:var(--forest);text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em;text-decoration-color:rgba(154,202,40,.55);transition:text-decoration-color .3s,color .3s}
 .edit-link:hover,.edit-link:focus-visible{color:var(--ink);text-decoration-color:var(--lime)}
-.edit-cta{box-shadow:0 16px 36px -18px rgba(89,117,11,.55)}
 /* white on white: the next section need not add its full top padding */
 .edit + .sec{padding-top:clamp(24px,3vw,48px)}
 
@@ -189,7 +189,15 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 /* who we are: the label spans both columns, so the text starts level with the heading */
 .who > .label{grid-column:1 / -1;margin:0}
 .who .d2{margin:0}
+/* founder: her credentials come first, straight under the banner */
+.fcreds{padding-top:clamp(56px,6vw,90px)}
 .creds-grid .k{display:block;margin-bottom:14px;font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--forest)}
+/* each title stays on one line, set as large as its card allows up to 1.25rem (the longest, "Human
+   Systems Design Expert", is 13.07em), so every description starts level across the row. Four
+   across from 1280px; below, two, where the titles keep their full size. */
+.creds-grid .bord{container-type:inline-size}
+.creds-grid .h4{font-size:min(1.25rem,100cqw / 13.3);white-space:nowrap}
+@media (min-width:641px) and (max-width:1279px){.creds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ---------- what we do ---------- */
 .svc-card{display:flex;flex-direction:column;gap:14px}

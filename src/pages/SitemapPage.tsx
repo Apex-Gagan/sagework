@@ -2,7 +2,7 @@ import { View } from '../components/layout/View';
 import { Link } from '../components/navigation/Link';
 import { PageHero } from '../components/shared/PageHero';
 import { SHOW_PENDING_CONTENT } from '../config/launch';
-import { CONTACT_LINK, PRIMARY_NAV } from '../data/navigation';
+import { CONTACT_LINK, PRIMARY_NAV, hasPage } from '../data/navigation';
 
 const LEGAL_LINKS = [
   { label: 'Privacy Notice', to: 'privacy' },
@@ -17,7 +17,7 @@ export function SitemapPage() {
       <PageHero label="Sitemap" title="Every page, in one place." compact />
       <div className="sec s" style={{ paddingTop: 0 }}>
         <div className="wrap sitemap">
-          {PRIMARY_NAV.map(({ label, to, items }) => (
+          {PRIMARY_NAV.filter(hasPage).map(({ label, to, items }) => (
             <div key={label}>
               <h2 className="h4">
                 <Link to={to}>{label}</Link>

@@ -7,10 +7,27 @@ export function AboutSagework() {
   return (
     <section id={sectionId('about', 'sagework')} className="anchor">
       <PageHero
+        wide
         label="About Sagework"
-        title="The conditions around us become part of the conditions within us."
-        lede="Sagework advises leaders, institutions and organisations on how environments, systems and everyday practices influence how people feel, function, recover and perform, then translates that understanding into strategy, design and action."
+        title={
+          <>
+            Sagework is an <span style={{ whiteSpace: 'nowrap' }}>evidence-led</span> advisory and
+            human systems design practice.
+          </>
+        }
+        lede="We work with leaders, institutions and organisations on decisions about the environments and operating practices that influence health, resilience and performance."
       >
+        <p className="lede">
+          Our approach integrates biology, environment and behaviour in designing systems. We
+          examine how factors such as nutrition, the gut microbiome, the built environment and
+          everyday behaviours interact within a specific setting. This helps us identify which
+          factors warrant attention and where the organisation can make meaningful changes.
+        </p>
+        <p className="lede">
+          We work from assessment through implementation. We define the challenge, evaluate the
+          evidence and develop strategies that inform how spaces, programme and operating practices
+          are designed and delivered.
+        </p>
         <div className="row mt">
           <Link to="contact" className="btn btn-dark">
             Start a Conversation <span className="arr">→</span>

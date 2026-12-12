@@ -33,6 +33,39 @@ const ICONS: Record<SocialNetwork, ReactNode> = {
 };
 
 /**
+ * Logos to set beside text, where a bare mark would read as part of a word: LinkedIn's "in" cut
+ * out of a rounded square, as wide and as tall as the Instagram outline (2 to 22 on the grid).
+ */
+const LOGOS: Partial<Record<SocialNetwork, ReactNode>> = {
+  linkedin: (
+    <path
+      fillRule="evenodd"
+      d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM6.78 10.23h1.92v6.72H6.78zM7.74 7.05a1.14 1.14 0 1 0 0 2.28a1.14 1.14 0 1 0 0-2.28zM10.74 10.23H12.6v.9c.3-.54.96-1.08 1.98-1.08 2.04 0 2.64 1.32 2.64 3.12v3.78h-1.98v-3.36c0-.84-.06-1.8-1.14-1.8s-1.32.84-1.32 1.74v3.42h-1.98z"
+    />
+  ),
+};
+
+/**
+ * One network's brand mark, drawn in the current colour. `logo` gives the network's full logo
+ * where it has one, for setting beside text. `size` is in pixels, or any CSS length.
+ */
+export function SocialIcon({
+  network,
+  size = 20,
+  logo = false,
+}: {
+  network: SocialNetwork;
+  size?: number | string;
+  logo?: boolean;
+}) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="currentColor" aria-hidden="true">
+      {(logo && LOGOS[network]) || ICONS[network]}
+    </svg>
+  );
+}
+
+/**
  * Round icons for Sagework's social accounts. At rest they are quiet; on hover or focus each one
  * fills with its network's colour and its mark moves in its own way. They rise in one after
  * another the first time they scroll into view.
@@ -67,9 +100,7 @@ export function SocialLinks() {
             aria-label={`${name}: ${account}`}
             data-name={name}
           >
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-              {ICONS[network]}
-            </svg>
+            <SocialIcon network={network} />
           </a>
         </li>
       ))}

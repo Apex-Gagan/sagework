@@ -1,28 +1,37 @@
 import { Link } from '../../components/navigation/Link';
 import { Media } from '../../components/shared/Media';
+import { SocialIcon } from '../../components/shared/SocialLinks';
+import { SOCIAL_LINKS, type SocialNetwork } from '../../data/social';
 import { sectionId } from '../../routing/views';
 import { SageworkEdit } from './SageworkEdit';
 
-/** Founder credentials, grouped as the deck asks: business, science, design, education. */
+/** Her own profile on a network, from the site's social links. */
+const profile = (network: SocialNetwork) =>
+  SOCIAL_LINKS.find((link) => link.network === network)?.url;
+
+/**
+ * Founder credentials: business, design, science, education. Each is headed with one of her titles
+ * from the About banner (FounderBanner), in the same order.
+ */
 const CREDENTIALS = [
   {
     area: 'Business',
-    title: 'Business leader',
+    title: 'Business Leader',
     text: 'Founded and scaled Chef on Wheels at Manipal Resorts into a catering operation delivering approximately 110,000 meals a day. It later became part of Manipal Integrated Services, whose facility management and catering businesses Quess Corp acquired in 2016.',
   },
   {
-    area: 'Science',
-    title: 'Scientist',
-    text: 'PhD and MSc in Clinical Nutrition; BSc (Hons) in Biomedical Sciences (Medical Virology). Doctoral research on the maternal and infant gut microbiome, infant growth and body composition in the first year of life.',
-  },
-  {
     area: 'Design',
-    title: 'Human systems designer',
+    title: 'Human Systems Design Expert',
     text: 'More than a decade as Creative Director across hospitals, universities, clinics, hostels and workplaces.',
   },
   {
+    area: 'Science',
+    title: 'Clinical Nutrition Scientist',
+    text: 'PhD and MSc in Clinical Nutrition; BSc (Hons) in Biomedical Sciences (Medical Virology). Doctoral research on the maternal and infant gut microbiome, infant growth and body composition in the first year of life.',
+  },
+  {
     area: 'Education',
-    title: 'Writer and educator',
+    title: 'Gut Microbiome Researcher',
     text: "The gut microbiome, nutrition, women's health, early-life biology, behaviour, and the relationship between people and their environments.",
   },
 ];
@@ -30,76 +39,47 @@ const CREDENTIALS = [
 export function FounderSection() {
   return (
     <section id={sectionId('about', 'founder')} className="anchor">
-      <div className="wrap two fintro" style={{ alignItems: 'center' }}>
-        <figure className="fphoto" style={{ gridColumn: '1 / span 5' }}>
-          <Media id="founder-portrait" sized={false} />
-        </figure>
-        <div className="c-r">
-          <p className="quote">How do we build systems that truly help people?</p>
-          <p className="lede" style={{ color: 'var(--ink)', marginTop: 0 }}>
-            For more than two decades, Dr Shruti has worked at the intersection of business,
-            science, environment and human behaviour, across hospitality, healthcare, education and
-            food systems.
-          </p>
-          <p className="grey">
-            She founded Sagework to help leaders and institutions move beyond fragmented solutions
-            and address the connected biological, environmental and behavioural conditions that
-            shape human outcomes.
-          </p>
-          <div className="row mt">
-            <a
-              className="btn btn-dark"
-              href="https://shodhganga.inflibnet.ac.in/handle/10603/677114"
-              target="_blank"
-              rel="noopener"
-            >
-              Read the PhD thesis ↗
-            </a>
-            <a
-              className="btn btn-line"
-              href="https://www.researchgate.net/profile/Shruti-Pai-3"
-              target="_blank"
-              rel="noopener"
-            >
-              ResearchGate ↗
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="wrap">
+      <div className="wrap fcreds">
         <div className="grid g4 creds-grid">
           {CREDENTIALS.map(({ area, title, text }) => (
             <div className="bord" key={area}>
               <span className="k">{area}</span>
               <h3 className="h4">{title}</h3>
-              <p className="grey small" style={{ margin: 0 }}>
+              <p className="small" style={{ margin: 0 }}>
                 {text}
               </p>
             </div>
           ))}
         </div>
-        <dl className="facets" style={{ margin: 'clamp(40px,5vw,64px) 0 0' }}>
-          <div>
-            <dt>DrGutsy</dt>
-            <dd>
-              {"Founder of DrGutsy, Sagework's women's health education platform. "}
-              <Link to="dr-gutsy" className="ul">
-                Explore DrGutsy <span className="arr">→</span>
-              </Link>
-            </dd>
+      </div>
+
+      <div className="wrap two fintro" style={{ alignItems: 'start' }}>
+        <figure className="fphoto" style={{ gridColumn: '1 / span 5' }}>
+          <Media id="founder-portrait" sized={false} />
+        </figure>
+        <div className="c-r">
+          <h2 className="d2">How do we build systems that truly help people?</h2>
+          <p className="lede" style={{ color: 'var(--ink)', marginTop: 0 }}>
+            “For more than two decades, I have worked at the intersection of business, science,
+            environment and human behaviour, across hospitality, healthcare, education and food
+            systems.”
+          </p>
+          <p className="grey">
+            Dr Shruti Pai founded Sagework to help leaders and institutions move beyond fragmented
+            solutions and address the connected biological, environmental and behavioural conditions
+            that shape human outcomes.
+          </p>
+          <div className="row mt">
+            <a className="btn btn-dark" href={profile('instagram')} target="_blank" rel="noopener">
+              <SocialIcon network="instagram" size="1.1em" logo />
+              Follow Dr Shruti Pai
+            </a>
+            <a className="btn btn-line" href={profile('linkedin')} target="_blank" rel="noopener">
+              <SocialIcon network="linkedin" size="1.1em" logo />
+              Connect with Dr Shruti Pai
+            </a>
           </div>
-          <div>
-            <dt>Global perspective</dt>
-            <dd>
-              Life and work across India, Singapore, Malaysia, Australia and the United Kingdom.
-            </dd>
-          </div>
-          <div>
-            <dt>Lived experience</dt>
-            <dd>Mother, entrepreneur, researcher, designer and lifelong learner.</dd>
-          </div>
-        </dl>
+        </div>
       </div>
 
       <SageworkEdit />
