@@ -9,7 +9,10 @@ import { sectionId } from '../../routing/views';
 
 const HIGHLIGHT_MS = 1800;
 
-/** The Five Senses: how the environment communicates with the body, with a film for each sense. */
+/**
+ * The Five Senses, within Our Expertise: how the environment communicates with the body, with a
+ * film for each sense.
+ */
 export function FiveSensesSection() {
   const [highlighted, setHighlighted] = useState<ReadonlySet<number>>(new Set());
   const timers = useRef(new Set<number>());
@@ -30,7 +33,7 @@ export function FiveSensesSection() {
   };
 
   return (
-    <section id={sectionId('approach', 'five-senses')} className="anchor senses">
+    <section id={sectionId('about', 'five-senses')} className="anchor senses">
       <div className="hero" style={{ paddingTop: 'clamp(80px,10vw,150px)', paddingBottom: '40px' }}>
         <div className="wrap two" style={{ alignItems: 'end', rowGap: 0 }}>
           <div style={{ gridColumn: '1 / span 9' }}>
@@ -241,7 +244,7 @@ export function FiveSensesSection() {
               className="ul mt"
               style={{ display: 'inline-flex' }}
             >
-              How SAGE OS structures the work <span className="arr">↑</span>
+              How SAGE OS structures the work <span className="arr">→</span>
             </Link>
           </div>
           <div className="c-r">

@@ -1,10 +1,9 @@
-import { PublicationsList } from '../../components/research/PublicationsList';
 import { CopyButton } from '../../components/shared/CopyButton';
 import { sectionId } from '../../routing/views';
 
 const THESIS_HANDLE = 'http://hdl.handle.net/10603/677114';
 
-/** Research Publications: the doctoral thesis and journal work. */
+/** Research: Dr Shruti Pai's academic work and doctoral thesis. The Knowledge page puts its tabs below. */
 export function ResearchSection() {
   return (
     <section id={sectionId('knowledge', 'research')} className="anchor">
@@ -56,21 +55,6 @@ export function ResearchSection() {
               </div>
             </div>
           </div>
-        </div>
-      </div>
-      <div className="sec">
-        <div className="wrap">
-          <div className="head">
-            <div>
-              <p className="label">Research publications</p>
-              <h2 className="d2">Published research and original sources.</h2>
-            </div>
-            <p>
-              Journal publications on infant growth, body composition, breastfeeding and the gut
-              microbiome, with preprint manuscripts shown separately from peer-reviewed work.
-            </p>
-          </div>
-          <PublicationsList />
         </div>
       </div>
     </section>

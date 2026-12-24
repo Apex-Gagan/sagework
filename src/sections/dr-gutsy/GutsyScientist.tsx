@@ -12,7 +12,7 @@ export function GutsyScientist() {
             </span>
           </p>
           <h2 className="d2">Dr Shruti Pai</h2>
-          <Link to="about" section="founder" className="btn btn-dark">
+          <Link to="about" section="hero" className="btn btn-dark">
             Meet the founder <span className="arr">→</span>
           </Link>
         </div>

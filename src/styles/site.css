@@ -3,18 +3,28 @@
 /* ---------- section anchors: land clear of the sticky header and section bars ---------- */
 .anchor{scroll-margin-top:var(--navh,73px)}
 .ssec{scroll-margin-top:calc(var(--navh,73px) + 16px)}
+/* it follows on from Our Expertise with no space of its own above, so a link stops short of it */
+.gap-sec{padding-top:0;scroll-margin-top:calc(var(--navh,73px) + 48px)}
+
+/* a section bar set as tabs under a section, and one stepping aside for a full-screen section */
+.sense-bar{transition:opacity .3s var(--ease),visibility .3s}
+.sense-bar.under{margin-top:28px}
+.sense-bar.under + .sec{padding-top:clamp(72px,6vw,90px)}
+.sense-bar.aside{opacity:0;visibility:hidden}
 
 /* ---------- header: menu groups with dropdowns ---------- */
 .links{gap:2px;align-items:center}
 .navg{position:relative;display:flex;align-items:center}
 .links .navg-link{padding:8px 10px;white-space:nowrap}
 .links .navg-link::after{left:10px;right:10px;bottom:3px}
-.navg.active .navg-link{color:var(--ink)}
+/* an entry with a submenu is a button that only opens it, so it does not look like a link */
+.navg-btn{display:flex;align-items:center;cursor:default}
+.navg.active .navg-link,.navg.open .navg-link{color:var(--ink)}
 .navg.active .navg-link::after{transform:scaleX(1)}
 .navg-toggle{width:22px;height:30px;margin-left:-8px;display:grid;place-items:center;color:var(--muted);border-radius:8px}
 .navg-toggle svg{transition:transform .25s var(--ease)}
 .navg.open .navg-toggle svg{transform:rotate(180deg)}
-.navg-toggle:hover,.navg.open .navg-toggle{color:var(--ink)}
+.navg.open .navg-toggle{color:var(--ink)}
 .navg-menu{position:absolute;top:calc(100% + 10px);left:0;z-index:60;display:grid;gap:2px;min-width:236px;padding:8px;border-radius:18px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s linear .22s}
 .navg-menu.glass{background:rgba(255,255,255,.94)}
 .navg-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
@@ -23,6 +33,17 @@
 .links .navg-menu a::after{display:none}
 .links .navg-menu a:hover,.links .navg-menu a:focus-visible{background:rgba(164,201,74,.2);color:var(--ink)}
 .navg:last-child .navg-menu{left:auto;right:0}
+/* an item with a submenu of its own, which opens beside it, level with it */
+.navg-sub{position:relative}
+.navg-sub-row{display:flex;align-items:center;border-radius:12px;transition:background .2s}
+.navg-sub-row a{flex:1}
+.links .navg-sub-row a:hover,.links .navg-sub-row a:focus-visible{background:none}
+.navg-sub-row button{display:grid;place-items:center;width:34px;align-self:stretch;color:var(--muted)}
+.navg-sub-row svg{transform:rotate(-90deg)}
+.navg-sub.open .navg-sub-row,.navg-sub-row:focus-within{background:rgba(164,201,74,.2)}
+.navg-sub-menu{position:absolute;top:-8px;left:calc(100% + 14px);display:grid;gap:2px;min-width:200px;padding:8px;border-radius:18px;background:#fff;box-shadow:0 10px 30px -12px rgba(89,117,11,.35);opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .22s var(--ease),transform .22s var(--ease),visibility 0s linear .22s}
+.navg-sub-menu::before{content:"";position:absolute;top:0;bottom:0;left:-16px;width:16px}
+.navg.open .navg-sub.open .navg-sub-menu{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 
 .burger span::before,.burger span::after{transition:transform .3s var(--ease),top .3s var(--ease)}
 .burger span{transition:background .2s}
@@ -31,6 +52,8 @@
 .menu-open .burger span::after{top:0;transform:rotate(-45deg)}
 
 @media (max-width:1240px){.links .navg-link{padding-inline:7px;font-size:.86rem}.links .navg-link::after{left:7px;right:7px}.navg-toggle{margin-left:-6px}}
+/* all eight entries and the Contact button, on the narrowest desktop widths */
+@media (max-width:1160px){.links .navg-link{padding-inline:4px}.links .navg-link::after{left:4px;right:4px}.navg-toggle{margin-left:-4px;width:20px}.nav-in{gap:18px}.nav .nav-cta{padding:0 16px}}
 @media (max-width:1100px){
   .nav-in{flex-wrap:nowrap;height:64px;padding-top:0;gap:12px}
   .links{display:none}
@@ -44,13 +67,20 @@
 .sheet:not([hidden]){display:block;max-height:calc(100svh - 64px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain}
 @media (min-width:1101px){.sheet{display:none!important}}
 .sheet-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
-.sheet .sheet-row a{flex:1;border-bottom:0;font-size:1.45rem}
-.sheet .sheet-row a.active{color:var(--forest)}
+.sheet .sheet-label{flex:1;padding:14px 0;border-bottom:0;font-family:var(--f-display);font-size:1.45rem;font-weight:500;letter-spacing:-.03em;text-align:left}
+.sheet .sheet-label.active{color:var(--forest)}
+button.sheet-row{width:100%}
 .sheet-toggle{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
 .sheet-toggle svg{width:12px;height:12px}
 .sheet-group.open .sheet-toggle{transform:rotate(180deg);background:var(--paper)}
 .sheet-items{display:grid;padding:4px 0 12px 14px;border-bottom:1px solid var(--line)}
 .sheet .sheet-items a{font-family:var(--f-body);font-size:1rem;font-weight:400;letter-spacing:0;padding:10px 0;border-bottom:0;color:var(--ink-2)}
+.sheet-sub-row{display:flex;align-items:center}
+.sheet-sub-row a{flex:1}
+.sheet-sub-row button{display:grid;place-items:center;width:42px;height:42px}
+.sheet-sub-row svg{width:12px;height:12px;transition:transform .3s var(--ease)}
+.sheet-sub.open .sheet-sub-row svg{transform:rotate(180deg)}
+.sheet-sub-items{display:grid;margin:2px 0 8px;padding-left:14px;border-left:1px solid var(--line)}
 .sheet .sheet-cta{display:inline-flex;margin-top:20px;padding:0 26px;height:52px;font-family:var(--f-body);font-size:.96rem;letter-spacing:0;border-bottom:0}
 
 /* ---------- media placeholders, until Jyoti supplies each section's files ---------- */
@@ -261,6 +291,7 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 .legal-body{max-width:760px}
 .sitemap{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:40px 32px;padding-top:40px;border-top:1px solid var(--line)}
 .sitemap h2 a:hover{color:var(--forest)}
+.sitemap ul ul{margin-top:10px;padding-left:16px}
 .sitemap ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;font-size:.95rem}
 
 /* ---------- home, the challenge, and approach, the gap: heading set as a block its column wide ---------- */

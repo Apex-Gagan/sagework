@@ -16,7 +16,7 @@ const QUICK_LINKS: { title: string; links: FooterLink[] }[] = [
     title: 'Sagework',
     links: [
       { label: 'About', to: 'about' },
-      { label: 'Founder', to: 'about', section: 'founder' },
+      { label: 'Founder', to: 'about', section: 'hero' },
       { label: 'Our Approach', to: 'approach' },
     ],
   },

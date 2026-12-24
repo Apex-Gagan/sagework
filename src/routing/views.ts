@@ -26,12 +26,18 @@ export interface Route {
 /** Addresses from the earlier site structure, so old links still land in the right place. */
 const MOVED: Record<string, Route> = {
   discover: { view: 'about' },
-  founder: { view: 'about', section: 'founder' },
-  senses: { view: 'approach', section: 'five-senses' },
+  founder: { view: 'about', section: 'hero' },
+  senses: { view: 'about', section: 'five-senses' },
   gutsy: { view: 'dr-gutsy' },
   research: { view: 'knowledge' },
   work: { view: 'what-we-do' },
   initiatives: { view: 'dr-gutsy' },
+};
+
+/** Sections that have moved to another page, by their old address, `page#section`. */
+const MOVED_SECTIONS: Record<string, Route> = {
+  'approach#adaptation-gap': { view: 'about', section: 'adaptation-gap' },
+  'approach#five-senses': { view: 'about', section: 'five-senses' },
 };
 
 /** Pages with no approved content yet. With pending content hidden, they lead home. */
@@ -71,7 +77,7 @@ export const pageTitle = (view: ViewName) =>
 
 function resolve(page: string, section: string | undefined): Route | null {
   if (!page) return { view: 'home' };
-  if (isViewName(page)) return { view: page, section };
+  if (isViewName(page)) return MOVED_SECTIONS[`${page}#${section}`] ?? { view: page, section };
   const moved = MOVED[page];
   if (!moved) return null;
   return section ? { ...moved, section } : moved;

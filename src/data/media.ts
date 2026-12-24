@@ -54,9 +54,9 @@ export const MEDIA = {
     file: 'founder_shruti.jpeg',
     alt: 'Dr Shruti Pai at a table stacked with books, beside the words Biology, Environment, Behaviour',
   }),
+  'adaptation-gap': image('About · Human Adaptation Gap', '4 / 3'),
 
   // Our Approach. The triad film also plays on the home page.
-  'approach-gap': image('Our Approach · Human Adaptation Gap', '4 / 3'),
   'triad-film': video('SAGE Triad · film', '16 / 9', { file: 'sageworks_video.mp4' }),
   'triad-biology': image('SAGE Triad · Biology', '1 / 1', {
     file: 'triad-biology.webp',

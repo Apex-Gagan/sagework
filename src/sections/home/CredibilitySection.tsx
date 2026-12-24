@@ -22,7 +22,7 @@ export function CredibilitySection() {
               business, healthcare, education, food systems, research and environmental design.
             </p>
             <div className="row mt">
-              <Link to="about" section="founder" className="btn btn-dark">
+              <Link to="about" section="hero" className="btn btn-dark">
                 Meet the founder <span className="arr">→</span>
               </Link>
               <a
