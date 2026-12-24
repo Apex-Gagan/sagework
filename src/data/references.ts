@@ -1,4 +1,4 @@
-/** Numbered 1–6 on the Five Senses page, in this order. */
+/** Numbered 1–6 in the Five Senses explainer (Knowledge), in this order. */
 export const REFERENCES = [
   'International expert consensus on recommendations for daytime, evening and night-time light exposure in healthy adults. PLOS Biology (journals.plos.org).',
   'WHO-commissioned systematic review: long-term road-traffic noise exposure and ischaemic heart disease (pubmed.ncbi.nlm.nih.gov).',

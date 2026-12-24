@@ -1,6 +1,5 @@
 import { View } from '../components/layout/View';
-import { Link } from '../components/navigation/Link';
-import { CtaPanel } from '../components/shared/CtaPanel';
+import { ConversationCta } from '../components/shared/ConversationCta';
 import { ChallengeSection } from '../sections/home/ChallengeSection';
 import { CredibilitySection } from '../sections/home/CredibilitySection';
 import { FrameworksSection } from '../sections/home/FrameworksSection';
@@ -16,23 +15,7 @@ export function HomePage() {
       <FrameworksSection />
       <ServicesOverview />
       <CredibilitySection />
-      <div className="sec s">
-        <div className="wrap">
-          <CtaPanel>
-            <p className="label">Start a conversation</p>
-            <h2 className="d2">Better health begins with better conditions.</h2>
-            <p>
-              For leaders shaping places, services, institutions or ideas that influence how people
-              live, learn, work, eat, heal or age.
-            </p>
-            <div className="row mt">
-              <Link to="contact" className="btn btn-light">
-                Start a Conversation <span className="arr">→</span>
-              </Link>
-            </div>
-          </CtaPanel>
-        </div>
-      </div>
+      <ConversationCta />
     </View>
   );
 }

@@ -1,7 +1,7 @@
 export interface WhitePaper {
   number: string;
   title: string;
-  question?: string;
+  /** Its scope, in a sentence. */
   summary: string;
 }
 
@@ -9,42 +9,36 @@ export const HUMAN_ADAPTATION_SERIES: WhitePaper[] = [
   {
     number: '01',
     title: 'The Human Adaptation Gap',
-    question: 'What has changed between human biology and contemporary life?',
     summary:
       'An introduction to the mismatch between modern conditions and human biological needs, establishing the wider Sagework systems perspective.',
   },
   {
     number: '02',
     title: 'The Biology of the Five Senses',
-    question: 'What is the environment repeatedly communicating to the human system?',
     summary:
       'An examination of sensory inputs and the relationships between environmental conditions, biological responses and lived experience.',
   },
   {
     number: '03',
     title: 'The Gut–Brain Axis',
-    question: 'How do external inputs and behaviour become internal biological signals?',
     summary:
       'An exploration of communication between the gut and brain, distinguishing biological mechanisms from claims about practical benefits.',
   },
   {
     number: '04',
     title: 'Circadian Biology',
-    question: 'When are inputs occurring, and are biological and social time aligned?',
     summary:
       'An examination of biological timing and its relationship with environmental inputs, daily routines and contemporary schedules.',
   },
   {
     number: '05',
     title: 'Sleep by Design',
-    question: 'Does the system permit sufficient and restorative recovery?',
     summary:
       'A focus on the environments, routines and demands surrounding sleep, and the questions they raise when designing for recovery.',
   },
   {
     number: '06',
     title: 'Stress, Safety & Human Regulation',
-    question: 'Does repeated demand consume adaptive capacity or support resilient function?',
     summary:
       'A synthesis of repeated demand, recovery opportunities, adaptive capacity and resilience within the wider human system.',
   },

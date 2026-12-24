@@ -12,12 +12,8 @@ export function GutHealth() {
         </div>
         <div className="c-r">
           <p className="lede" style={{ color: 'var(--ink)' }}>
-            How do nutrition, the gut microbiome and hormones interact?
-          </p>
-          <p className="grey">
-            Explore emerging research, with established findings clearly separated from hypotheses.
-            DrGutsy draws on Dr Shruti's research in clinical nutrition and the maternal and infant
-            gut microbiome.
+            Explore the relationships between nutrition, the microbiome and hormonal health,
+            distinguishing established science from emerging research.
           </p>
           <div className="row mt">
             <Link to="knowledge" section="explainers" className="btn btn-line">

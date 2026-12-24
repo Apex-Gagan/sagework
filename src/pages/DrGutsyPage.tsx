@@ -1,7 +1,6 @@
 import { View } from '../components/layout/View';
 import { Link } from '../components/navigation/Link';
 import { CtaPanel } from '../components/shared/CtaPanel';
-import { AboutGutsy } from '../sections/dr-gutsy/AboutGutsy';
 import { GutHealth } from '../sections/dr-gutsy/GutHealth';
 import { GutsyHero } from '../sections/dr-gutsy/GutsyHero';
 import { GutsyMethod } from '../sections/dr-gutsy/GutsyMethod';
@@ -15,7 +14,6 @@ export function DrGutsyPage() {
   return (
     <View name="dr-gutsy">
       <GutsyHero />
-      <AboutGutsy />
       <QuestionsSection />
       <MaternalHealth />
       <MidlifeHealth />

@@ -106,7 +106,7 @@ export function FounderBanner() {
         )}
       </figure>
       <div className="fbanner-copy">
-        <p className="label">Founder Director</p>
+        <p className="label">Founder and Director</p>
         <ul className="fbanner-titles">
           {TITLES.map((title) => (
             <li key={title}>{title}</li>

@@ -15,7 +15,7 @@ export function ServicesSection() {
           <p>Services can be combined, with scope and deliverables agreed at the outset.</p>
         </div>
         <div className="grid g3">
-          {SERVICES.map(({ name, detail, outputs }) => (
+          {SERVICES.map(({ name, detail, deliverables }) => (
             <div key={name} className="bord svc-card">
               <h3 className="d3" style={{ margin: 0 }}>
                 {name}
@@ -24,8 +24,8 @@ export function ServicesSection() {
                 {detail}
               </p>
               <div className="out">
-                <b>Possible outputs</b>
-                {outputs}
+                <b>Indicative deliverables</b>
+                {deliverables}
               </div>
               <Link to="contact" intent={{ enquiry: name }} className="btn btn-line svc-btn">
                 {`Discuss ${name} `}

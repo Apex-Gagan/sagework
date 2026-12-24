@@ -9,14 +9,11 @@ export function FrameworksSection() {
     <>
       <div className="sec paper">
         <div className="wrap">
-          <div className="triad-intro">
-            <p className="label">The SAGE Triad</p>
-            <h2 className="d2">Three domains. One human system.</h2>
-            <p className="grey">
-              Biology, environment and behaviour are not separate variables. Sagework examines how
-              these domains interact, identifies where the system is working against people and
-              designs interventions that can be applied in the real world.
-            </p>
+          <div className="head">
+            <div>
+              <p className="label">The SAGE Triad</p>
+              <h2 className="d2">Three domains. One human system.</h2>
+            </div>
             <Link to="approach" section="sage-triad" className="ul">
               The SAGE Triad <span className="arr">→</span>
             </Link>
@@ -30,22 +27,13 @@ export function FrameworksSection() {
           <div className="head">
             <div>
               <p className="label">SAGE OS</p>
-              <h2 className="d2">From diagnosis to action, in four stages.</h2>
+              <h2 className="d2">From assessment to implementation</h2>
             </div>
-            <p>
-              SAGE OS connects biology, environment and behaviour in a disciplined process that
-              moves from observation to execution.
-            </p>
+            <Link to="approach" section="sage-os" className="ul">
+              How SAGE OS works <span className="arr">→</span>
+            </Link>
           </div>
-          <SageOs variant="discover" />
-          <Link
-            to="approach"
-            section="sage-os"
-            className="ul mt"
-            style={{ display: 'inline-flex' }}
-          >
-            How SAGE OS works <span className="arr">→</span>
-          </Link>
+          <SageOs variant="label" />
         </div>
       </div>
     </>

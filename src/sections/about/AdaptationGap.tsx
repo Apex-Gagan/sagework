@@ -1,30 +1,28 @@
-import { ChallengeHeading } from '../../components/shared/ChallengeHeading';
 import { Media } from '../../components/shared/Media';
 import { sectionId } from '../../routing/views';
 
-/** The Human Adaptation Gap, within Our Expertise: it carries straight on from the text above. */
+/** The Human Adaptation Gap, within Our Expertise. */
 export function AdaptationGap() {
   return (
-    <section id={sectionId('about', 'adaptation-gap')} className="anchor sec gap-sec">
-      <div className="wrap two two-wide">
+    <section id={sectionId('about', 'adaptation-gap')} className="anchor sec paper">
+      <div className="wrap two">
         <div className="c-l">
-          <p className="label">The Human Adaptation Gap</p>
-          <ChallengeHeading />
+          <h2 className="d2">The Human Adaptation Gap</h2>
           <Media id="adaptation-gap" className="gapimg" />
         </div>
-        <div className="c-r gap-copy">
-          <p>
-            Work and education often demand sustained performance without creating the conditions to
-            support it. This mismatch is associated with disrupted sleep, fatigue, persistent
-            stress, reduced concentration, poorer metabolic health and slower recovery.
+        <div className="c-r">
+          <p className="lede" style={{ color: 'var(--ink)' }}>
+            The Human Adaptation Gap is the mismatch between the demands of modern systems and what
+            people need to function, recover and perform.
           </p>
           <p>
-            Sagework begins with the system itself. We define the Human Adaptation Gap as the
-            mismatch between the demands of modern systems and the biological needs of people.
+            When workplace routines, physical environments or institutional practices make healthy
+            behaviours difficult, these gaps may affect both human wellbeing and organisational
+            performance.
           </p>
           <p>
-            Rather than addressing these challenges at the individual level alone, Sagework works at
-            the system level to create conditions that support health, resilience and sustained
+            Rather than addressing challenges at the individual level alone, Sagework works at the
+            system level to create conditions that support health, resilience and sustained
             performance.
           </p>
         </div>

@@ -9,8 +9,8 @@ export function ContactPage() {
     <View name="contact">
       <PageHero
         label="Contact us"
-        title="Start a conversation with Sagework."
-        lede="Have a project, challenge or collaboration in mind? Tell us what you are working on and where Sagework could help. We welcome enquiries from leaders, institutions, founders, researchers and organisations."
+        title="Let’s discuss your organisation’s priorities."
+        lede="Tell us about your challenge, project or collaboration. We welcome enquiries from leaders, institutions, founders and researchers."
         compact
       />
       <div className="sec" style={{ paddingTop: '20px' }}>
@@ -22,8 +22,8 @@ export function ContactPage() {
             <div>
               <h3>What happens next</h3>
               <p className="grey" style={{ margin: 0 }}>
-                We will review your message and respond by email. If the enquiry is a fit for
-                Sagework, we can arrange a conversation to clarify the opportunity and next steps.
+                Share your context, the outcome you want to achieve and any relevant timing. We will
+                review your enquiry and respond by email.
               </p>
             </div>
             <div>

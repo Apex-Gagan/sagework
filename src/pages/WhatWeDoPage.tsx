@@ -4,6 +4,7 @@ import { CtaPanel } from '../components/shared/CtaPanel';
 import { PageHero } from '../components/shared/PageHero';
 import { SectionBar } from '../components/shared/SectionBar';
 import { sectionId } from '../routing/views';
+import { ApplicationsSection } from '../sections/what-we-do/ApplicationsSection';
 import { EngagementSection } from '../sections/what-we-do/EngagementSection';
 import { SectorsSection } from '../sections/what-we-do/SectorsSection';
 import { ServicesSection } from '../sections/what-we-do/ServicesSection';
@@ -21,7 +22,7 @@ export function WhatWeDoPage() {
       <PageHero
         label="What we do"
         title="Build health and performance into the way your organisation works."
-        lede="Sagework helps leaders and institutions turn scientific evidence into practical decisions about people, places and everyday practices. We begin with your challenge, the people your organisation serves and what you want to improve."
+        lede="From identifying adaptation gaps to designing and evaluating practical responses, our work is shaped around your organisation’s priorities."
         compact
       >
         <div className="row mt">
@@ -36,15 +37,12 @@ export function WhatWeDoPage() {
         <SectorsSection />
         <EngagementSection />
       </div>
+      <ApplicationsSection />
       <div className="sec s">
         <div className="wrap">
           <CtaPanel>
-            <p className="label">Start with the challenge you want to address</p>
-            <h2 className="d2">Tell us about your organisation and what you'd like to change.</h2>
-            <p>
-              We will review your enquiry and identify whether a further conversation would be
-              useful. Where there is a fit, the next step is an agreed scope of work.
-            </p>
+            <h2 className="d2">Discuss your organisation’s priorities.</h2>
+            <p>Tell us what you want to improve. We will explore whether Sagework can help.</p>
             <div className="row mt">
               <Link to="contact" className="btn btn-light">
                 Start a Conversation <span className="arr">→</span>

@@ -3,14 +3,10 @@
 /* ---------- section anchors: land clear of the sticky header and section bars ---------- */
 .anchor{scroll-margin-top:var(--navh,73px)}
 .ssec{scroll-margin-top:calc(var(--navh,73px) + 16px)}
-/* it follows on from Our Expertise with no space of its own above, so a link stops short of it */
-.gap-sec{padding-top:0;scroll-margin-top:calc(var(--navh,73px) + 48px)}
 
-/* a section bar set as tabs under a section, and one stepping aside for a full-screen section */
-.sense-bar{transition:opacity .3s var(--ease),visibility .3s}
+/* a section bar set as tabs under a section */
 .sense-bar.under{margin-top:28px}
 .sense-bar.under + .sec{padding-top:clamp(72px,6vw,90px)}
-.sense-bar.aside{opacity:0;visibility:hidden}
 
 /* ---------- header: menu groups with dropdowns ---------- */
 .links{gap:2px;align-items:center}
@@ -158,6 +154,8 @@ button.sheet-row{width:100%}
 .fgrid-5{grid-template-columns:1.5fr repeat(4,minmax(0,1fr))}
 @media (max-width:1060px){.fgrid-5{grid-template-columns:repeat(4,minmax(0,1fr))}.fgrid-5 > :first-child{grid-column:1 / -1}}
 @media (max-width:860px){.fgrid-5{grid-template-columns:1fr 1fr}}
+/* narrow phones: the last column as wide as the email address in it */
+@media (max-width:400px){.fgrid-5{grid-template-columns:minmax(0,1fr) max-content;column-gap:20px}}
 .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
 .legal a:hover{color:var(--forest)}
 
@@ -198,27 +196,45 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 @keyframes soc-nudge{50%{transform:translateX(1.5px) scale(1.12)}}
 
 /* ---------- SAGE Triad: film and the three domains (home and our approach) ---------- */
-/* home: label and headline on the left, introduction and link on the right */
-.triad-intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(32px,6vw,96px);align-items:end}
-.triad-intro > .label{grid-column:1;grid-row:1}
-.triad-intro > .d2{grid-column:1;grid-row:2;margin-bottom:0}
-.triad-intro > .grey{grid-column:2;grid-row:1 / span 2;align-self:end;margin:0}
-.triad-intro > .ul{grid-column:2;grid-row:3;justify-self:start;margin-top:18px}
-@media (max-width:860px){.triad-intro{display:block}.triad-intro > .grey{margin-top:16px}}
-.triad-intro + .triad-film{margin-top:clamp(48px,6vw,80px)}
 .head + .triad-film{margin-top:clamp(8px,2vw,24px)}
 .triad-film{border-radius:28px;margin-bottom:clamp(32px,4vw,56px)}
 @media (max-width:760px){.triad-film{border-radius:22px}}
 
+/* the three domains as equal cards */
+.tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tcards .tn{display:block;margin-bottom:22px;font-family:var(--f-display);font-size:.9rem;color:var(--muted)}
+.tcards .tq{margin:0;font-size:1.08rem;line-height:1.45;font-weight:500;color:var(--forest)}
+.tcards .grey{margin:10px 0 0}
+@media (max-width:860px){.tcards{grid-template-columns:1fr}}
+
+/* ---------- SAGE OS: the four stages, side by side (home and our approach) ---------- */
+ol.os-steps{list-style:none;margin:0;padding:0}
+.os-step .ss{margin:0;max-width:32ch}
+@media (max-width:560px){ol.os-steps{grid-template-columns:1fr}.os-step,.os-step + .os-step{padding:20px 0 28px}}
+.os-note{margin:clamp(28px,3.4vw,48px) 0 0;max-width:70ch;font-size:1.05rem}
+
+.nobr{white-space:nowrap}
+
+/* ---------- lists set apart by hairlines ---------- */
+.ruled{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ruled li{padding:20px 0;border-bottom:1px solid var(--line);font-family:var(--f-display);font-weight:500;font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.25;letter-spacing:-.02em}
+.ruled-lg li{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.12;letter-spacing:-.03em}
+
+/* phones: the closing panel's buttons may run to two lines, and its heading keeps long words inside */
+@media (max-width:600px){.cta .d2{font-size:clamp(1.55rem,7.6vw,2.1rem)}.cta{padding-inline:28px}}
+@media (max-width:600px){.cta .btn{height:auto;min-height:52px;padding-block:12px;line-height:1.3;white-space:normal}}
+
 /* ---------- home ---------- */
+.svc-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.svc-list li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:16px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.svc-list .n{font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.svc-list .d3{margin:0;font-size:clamp(1.3rem,2.1vw,1.75rem)}
+.svc-list p{grid-column:2;margin:6px 0 0;color:var(--ink-2)}
 /* the DrGutsy card keeps its own height beside the research list, and stays in view along it */
 .gutsy-card-col{align-self:start;position:sticky;top:110px}
 .gutsy-card-col .feature{min-height:0;justify-content:flex-start;gap:22px}
 
 /* ---------- about ---------- */
-/* who we are: the label spans both columns, so the text starts level with the heading */
-.who > .label{grid-column:1 / -1;margin:0}
-.who .d2{margin:0}
 /* founder: her credentials come first, straight under the banner */
 .fcreds{padding-top:clamp(56px,6vw,90px)}
 .creds-grid .k{display:block;margin-bottom:14px;font-size:.72rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--forest)}
@@ -229,7 +245,42 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 .creds-grid .h4{font-size:min(1.25rem,100cqw / 13.3);white-space:nowrap}
 @media (min-width:641px) and (max-width:1279px){.creds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* the founder's words follow her introduction, which has its own space below */
+.fquote{padding-top:0}
+.fquote figcaption{margin-top:24px;color:var(--ink-2)}
+/* her extended biography, folded away under the introduction */
+.fstory{margin-top:40px}
+.fstory .acc-btn{grid-template-columns:minmax(0,1fr) 40px;padding:20px 0}
+.fstory .acc-btn .an{display:none}
+.fstory .acc-body{display:block;padding:0 0 24px}
+.fstory .acc-body p + p{margin-top:1rem}
+/* the vision leads, across the width; the mission and the philosophy sit side by side under it */
+.vision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) 24px}
+.vision > :first-child{grid-column:1 / -1}
+.vision .h4{margin:0 0 14px;color:var(--forest)}
+.vision p{margin:0}
+.vision .d2{max-width:24ch}
+.vision .lede{color:var(--ink)}
+@media (max-width:760px){.vision{grid-template-columns:minmax(0,1fr)}}
+/* the five senses: what is considered for each, beside the film of the one chosen */
+.lens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.lens-senses{border-top:1px solid var(--line)}
+.lens-senses button{position:relative;display:grid;grid-template-columns:minmax(84px,.42fr) minmax(0,1fr);gap:4px 20px;align-items:baseline;width:100%;padding:20px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink-2)}
+.lens-senses button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--lime);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.lens-senses button.on::after{transform:none}
+.lens-senses .d3{margin:0;color:var(--muted);transition:color .3s}
+.lens-senses button:hover .d3,.lens-senses button.on .d3{color:var(--ink)}
+.lens-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 48px;margin-top:clamp(36px,4vw,64px)}
+.lens-foot .lede{margin:0;color:var(--ink)}
+.lens-foot .row{gap:14px 28px}
+@media (max-width:900px){.lens{grid-template-columns:minmax(0,1fr)}}
+.edit-note{margin:18px auto 0;font-size:1.05rem;color:var(--ink-2);text-wrap:balance}
+
 /* ---------- what we do ---------- */
+/* the copy's first line level with the first format, below the label */
+@media (min-width:901px){.engage-copy{margin-top:58px}}
+.apps .d3{margin:0}
+@media (max-width:1060px){.apps{grid-template-columns:minmax(0,1fr)}}
 .svc-card{display:flex;flex-direction:column;gap:14px}
 .svc-btn{align-self:flex-start;height:auto;min-height:46px;padding-block:10px;white-space:normal;text-align:left}
 
@@ -237,6 +288,15 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 .pub-group + .pub-group{margin-top:clamp(48px,6vw,80px)}
 .pub-group-title{margin:0 0 18px;font-family:var(--f-display);font-weight:500;font-size:1.3rem;letter-spacing:-.02em}
 .lrow .lrow-title{margin:0 0 8px;font-family:var(--f-display);font-weight:500;font-size:clamp(1.15rem,1.8vw,1.45rem);letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+
+/* explainers: long teaching pieces, folded away under a title and a line of text */
+.explainers{padding-top:clamp(56px,6vw,90px);background:var(--paper)}
+.explainers > .wrap > .label{margin:0;padding-bottom:28px}
+.explainer{border-top:1px solid var(--line);border-bottom:0}
+.explainer > .wrap{padding-block:28px 30px}
+.explainer-btn,.explainer .explainer-btn{grid-template-columns:minmax(0,1fr) 40px;padding:0}
+.explainer > .wrap > p{margin:6px 0 0;padding-right:56px;color:var(--ink-2);max-width:78ch}
+.explainer > div:last-child{background:var(--bg)}
 
 .ev-topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .ev-topics button{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);font-size:.9rem;color:var(--ink-2);text-align:left;transition:background .25s,border-color .25s,color .25s}
@@ -294,30 +354,7 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 .sitemap ul ul{margin-top:10px;padding-left:16px}
 .sitemap ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px;font-size:.95rem}
 
-/* ---------- home, the challenge, and approach, the gap: heading set as a block its column wide ---------- */
-/* The block is a container, and its lines are sized to its width (100cqi). --f is the size at which
-   "Systems" (3.542em wide) would fill it; "Systems" is set a little under that, at .9 of it, so
-   "human potential", which does fill it, is the widest line. The small words are .32 of --f. Every
-   line set left. The divisor for "human potential" is measured so its l ends where the s of a
-   block-wide "Systems" would, ink to ink. */
-.blockhead{container-type:inline-size;--f:calc(100cqi / 3.542);--xl:calc(var(--f) * .9);margin-bottom:28px}
-.blockhead > span{display:block;line-height:1;letter-spacing:-.04em;white-space:nowrap}
-.blockhead > span + span{margin-top:calc(var(--f) * .08)}
-.blockhead .bh-xl{font-size:var(--xl)}
-.blockhead .bh-lg{font-size:calc(100cqi / 6.457)}
-.blockhead .bh-sm{font-size:calc(var(--f) * .32)}
-/* room for the tail of the y above */
-.blockhead .bh-xl + span{margin-top:calc(var(--xl) * .14)}
-/* "not for" in the flow of the line after "productivity,". Set apart by italic alone, in the ink and
-   weight of the rest (the italic is loaded in index.html). */
-.blockhead .bh-not{font-style:italic;letter-spacing:-.02em}
-/* beside the copy, a little short of its column; stacked, the column is the page's width: no wider
-   than this */
-@media (min-width:901px){.blockhead{width:90%}}
-@media (max-width:900px){.blockhead{max-width:560px}}
-
-/* home, the challenge, and approach, the gap: the heading's column one wider, the copy's one narrower */
+/* ---------- home, the challenge ---------- */
+/* the heading's column one wider, the copy's one narrower */
 @media (min-width:901px){.two-wide > .c-l{grid-column:1 / span 6}.two-wide > .c-r{grid-column:8 / span 5}}
-
-/* approach, the gap: the copy's first line level with the label's (cap tops), beside it */
-@media (min-width:901px){.gap-copy{margin-top:-.16rem}}
+@media (max-width:900px){.two-wide{row-gap:56px}}

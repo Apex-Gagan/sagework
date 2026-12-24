@@ -11,8 +11,8 @@ export function ApproachPage() {
     <View name="approach">
       <PageHero
         label="Our approach"
-        title="One human system. Three connected forces."
-        lede="Human health is shaped by the ongoing relationship between what happens within us, what happens around us and what becomes possible in everyday life."
+        title="Identify the gap. Design the response."
+        lede="Sagework connects human needs with organisational conditions through the SAGE Triad and SAGE OS."
       >
         <div className="row mt">
           <Link to="approach" section="sage-triad" className="btn btn-dark">
