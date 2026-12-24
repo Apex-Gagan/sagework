@@ -9,13 +9,29 @@ export interface NavItem {
   pending?: boolean;
 }
 
+/** An item with a further submenu beside its own link. */
+export interface NavSubmenu extends NavItem {
+  items: NavItem[];
+}
+
+export type NavEntry = NavItem | NavSubmenu;
+
+export const isSubmenu = (entry: NavEntry): entry is NavSubmenu => 'items' in entry;
+
 export interface NavGroup extends Omit<NavItem, 'to'> {
   /** The page it opens. Left out while its page is not built: the entry then links to '#'. */
   to?: ViewName;
-  items?: NavItem[];
+  items?: NavEntry[];
   /** Pages that light up this menu entry. */
   views: ViewName[];
 }
+
+/** The parts of Research: its submenu, and the tabs under the Research section. */
+export const RESEARCH_SECTIONS = [
+  { label: 'Academic Research', to: 'knowledge', section: 'academic-research' },
+  { label: 'White Papers', to: 'knowledge', section: 'white-papers' },
+  { label: 'Evidence Library', to: 'knowledge', section: 'evidence' },
+] satisfies NavItem[];
 
 /** Primary navigation, as agreed in the 26 Nov 2026 website strategy deck. */
 const NAVIGATION: NavGroup[] = [
@@ -27,7 +43,7 @@ const NAVIGATION: NavGroup[] = [
     items: [
       { label: 'About Sagework', to: 'about', section: 'sagework' },
       { label: 'Vision & Philosophy', to: 'about', section: 'vision', pending: true },
-      { label: 'Founder', to: 'about', section: 'founder' },
+      { label: 'Founder', to: 'about', section: 'hero' },
       { label: 'Our Expertise', to: 'about', section: 'expertise' },
     ],
   },
@@ -36,10 +52,8 @@ const NAVIGATION: NavGroup[] = [
     to: 'approach',
     views: ['approach'],
     items: [
-      { label: 'Human Adaptation Gap', to: 'approach', section: 'adaptation-gap' },
       { label: 'SAGE Triad', to: 'approach', section: 'sage-triad' },
       { label: 'SAGE OS', to: 'approach', section: 'sage-os' },
-      { label: 'Five Senses', to: 'approach', section: 'five-senses' },
     ],
   },
   {
@@ -57,10 +71,8 @@ const NAVIGATION: NavGroup[] = [
     to: 'knowledge',
     views: ['knowledge'],
     items: [
-      { label: 'Academic Research', to: 'knowledge', section: 'research' },
-      { label: 'White Papers', to: 'knowledge', section: 'white-papers' },
-      { label: 'Evidence Library', to: 'knowledge', section: 'evidence' },
-      { label: 'Articles & Perspectives', to: 'knowledge', section: 'articles', pending: true },
+      { label: 'Research', to: 'knowledge', section: 'research', items: RESEARCH_SECTIONS },
+      { label: 'Articles & Blogs', to: 'knowledge', section: 'articles', pending: true },
       { label: 'Books & Publications', to: 'knowledge', section: 'books', pending: true },
     ],
   },
@@ -86,7 +98,9 @@ const shown = (item: { pending?: boolean }) => SHOW_PENDING_CONTENT || !item.pen
 
 export const PRIMARY_NAV: NavGroup[] = NAVIGATION.filter(shown).map((group) => ({
   ...group,
-  items: group.items?.filter(shown),
+  items: group.items
+    ?.filter(shown)
+    .map((entry) => (isSubmenu(entry) ? { ...entry, items: entry.items.filter(shown) } : entry)),
 }));
 
 /** Whether a menu entry opens a page of the site (the Photo Gallery has none yet). */

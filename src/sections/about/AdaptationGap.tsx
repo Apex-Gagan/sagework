@@ -2,15 +2,15 @@ import { ChallengeHeading } from '../../components/shared/ChallengeHeading';
 import { Media } from '../../components/shared/Media';
 import { sectionId } from '../../routing/views';
 
-/** The Human Adaptation Gap: why the approach exists. */
+/** The Human Adaptation Gap, within Our Expertise: it carries straight on from the text above. */
 export function AdaptationGap() {
   return (
-    <section id={sectionId('approach', 'adaptation-gap')} className="anchor sec paper">
+    <section id={sectionId('about', 'adaptation-gap')} className="anchor sec gap-sec">
       <div className="wrap two two-wide">
         <div className="c-l">
           <p className="label">The Human Adaptation Gap</p>
           <ChallengeHeading />
-          <Media id="approach-gap" className="gapimg" />
+          <Media id="adaptation-gap" className="gapimg" />
         </div>
         <div className="c-r gap-copy">
           <p>

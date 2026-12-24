@@ -12,7 +12,7 @@ export function ChallengeSection() {
           <p className="grey">
             When systems overlook human biology, health, resilience and performance suffer
           </p>
-          <Link to="approach" section="adaptation-gap" className="ul">
+          <Link to="about" section="adaptation-gap" className="ul">
             The Human Adaptation Gap <span className="arr">→</span>
           </Link>
         </div>

@@ -2,12 +2,10 @@ import { View } from '../components/layout/View';
 import { Link } from '../components/navigation/Link';
 import { CtaPanel } from '../components/shared/CtaPanel';
 import { PageHero } from '../components/shared/PageHero';
-import { AdaptationGap } from '../sections/approach/AdaptationGap';
-import { FiveSensesSection } from '../sections/approach/FiveSensesSection';
 import { SageOsSection } from '../sections/approach/SageOsSection';
 import { SageTriadSection } from '../sections/approach/SageTriadSection';
 
-/** The methodology: the gap, the triad, the operating system and the senses. */
+/** The methodology: the triad and the operating system. */
 export function ApproachPage() {
   return (
     <View name="approach">
@@ -20,15 +18,13 @@ export function ApproachPage() {
           <Link to="approach" section="sage-triad" className="btn btn-dark">
             The SAGE Triad <span className="arr">↓</span>
           </Link>
-          <Link to="approach" section="five-senses" className="ul">
-            The Five Senses <span className="arr">↓</span>
+          <Link to="approach" section="sage-os" className="ul">
+            SAGE OS <span className="arr">↓</span>
           </Link>
         </div>
       </PageHero>
-      <AdaptationGap />
       <SageTriadSection />
       <SageOsSection />
-      <FiveSensesSection />
       <div className="sec s">
         <div className="wrap">
           <CtaPanel>
