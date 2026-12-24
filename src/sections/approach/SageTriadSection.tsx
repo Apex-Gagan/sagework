@@ -1,5 +1,5 @@
 import { Media } from '../../components/shared/Media';
-import { TriadColumns } from '../../components/shared/TriadColumns';
+import { TriadTree } from '../../components/shared/TriadTree';
 import { sectionId } from '../../routing/views';
 
 /** The SAGE Triad in full: biology, environment, behaviour. */
@@ -14,7 +14,7 @@ export function SageTriadSection() {
           </div>
         </div>
         <Media id="triad-film" className="triad-film" />
-        <TriadColumns variant="long" />
+        <TriadTree variant="long" />
         <p className="d3" style={{ margin: '64px 0 0', maxWidth: '40ch' }}>
           The SAGE Triad identifies where these three domains reinforce one another and where the
           system needs to change.

@@ -1,22 +1,30 @@
 import { Link } from '../../components/navigation/Link';
 import { ENGAGEMENT_MODELS } from '../../data/sectors';
+import { useInView } from '../../lib/useInView';
 import { sectionId } from '../../routing/views';
+import { EngagementShape } from './EngagementShape';
 
-/** Engagement Models: the formats a piece of work can take, and how each one begins. */
+/**
+ * Engagement Models: the formats a piece of work can take, each drawn as its shape over time from
+ * one shared starting point, and how each one begins.
+ */
 export function EngagementSection() {
+  const [ref, seen] = useInView<HTMLUListElement>();
+
   return (
     <section id={sectionId('what-we-do', 'engagement')} className="anchor anchor-bar sec paper">
-      <div className="wrap two">
-        <div className="c-l">
-          <h2 className="label">Engagement models</h2>
-          <ul className="ruled ruled-lg">
-            {ENGAGEMENT_MODELS.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="c-r engage-copy">
-          <p className="lede" style={{ color: 'var(--ink)' }}>
+      <div className="wrap">
+        <h2 className="label">Engagement models</h2>
+        <ul className={seen ? 'courses seen' : 'courses'} ref={ref}>
+          {ENGAGEMENT_MODELS.map(({ name, shape }) => (
+            <li key={name}>
+              <span>{name}</span>
+              <EngagementShape shape={shape} />
+            </li>
+          ))}
+        </ul>
+        <div className="courses-copy">
+          <p className="lede">
             Each engagement begins with a defined challenge and agreed scope, deliverables,
             resources and measures of progress. We collaborate with the client team and relevant
             specialist partners, with operational decisions remaining with the client.

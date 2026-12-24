@@ -4,7 +4,7 @@ import { sectionId } from '../../routing/views';
 /** SAGE OS: the working method, from assessment to action. */
 export function SageOsSection() {
   return (
-    <section id={sectionId('approach', 'sage-os')} className="anchor sec dark">
+    <section id={sectionId('approach', 'sage-os')} className="anchor sec paper">
       <div className="wrap">
         <div className="head">
           <div>
