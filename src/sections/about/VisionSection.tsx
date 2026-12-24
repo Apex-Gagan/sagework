@@ -1,23 +1,36 @@
-import { ContentToCome, Pending } from '../../components/shared/Pending';
 import { sectionId } from '../../routing/views';
 
-/** Vision & Philosophy: awaiting copy. */
+/** Vision & Philosophy: the vision leads, with the mission and the philosophy under it. */
 export function VisionSection() {
   return (
-    <Pending>
-      <section id={sectionId('about', 'vision')} className="anchor sec">
-        <div className="wrap two">
-          <div className="c-l">
-            <p className="label">Vision &amp; Philosophy</p>
-            <h2 className="d2">Vision &amp; Philosophy</h2>
+    <section id={sectionId('about', 'vision')} className="anchor sec paper">
+      <div className="wrap">
+        <p className="label">Vision &amp; Philosophy</p>
+        <div className="vision">
+          <div>
+            <h2 className="h4">Our vision</h2>
+            <p className="d2">
+              A future in which the systems that shape human life support health, resilience and
+              meaningful performance.
+            </p>
           </div>
-          <div className="c-r">
-            <ContentToCome title="Sagework's vision and guiding philosophy" owner="Jyoti">
-              Vision direction from Jyoti; narrative drafted by the content creator.
-            </ContentToCome>
+          <div>
+            <h2 className="h4">Our mission</h2>
+            <p className="lede">
+              To help organisations translate evidence about human needs into environments,
+              strategies and everyday practices that people can use and sustain.
+            </p>
+          </div>
+          <div>
+            <h2 className="h4">Our philosophy</h2>
+            <p className="lede">
+              People and organisations should be able to thrive together. We bring scientific
+              rigour, sensitivity to human experience and accountability for implementation to every
+              engagement.
+            </p>
           </div>
         </div>
-      </section>
-    </Pending>
+      </div>
+    </section>
   );
 }

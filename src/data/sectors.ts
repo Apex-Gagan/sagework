@@ -1,59 +1,78 @@
 export interface Sector {
   name: string;
+  /** Challenges Sagework can help examine there: illustrative, not client outcomes. */
   description: string;
 }
 
-/** Sectors We Serve: names from the 26 Nov 2026 deck, descriptions from the existing site. */
+/** Sectors We Serve: names from the 26 Nov 2026 deck. */
 export const SECTORS: Sector[] = [
   {
     name: 'Healthcare & care settings',
     description:
-      'Supporting patient experience, staff wellbeing, recovery environments and healthier care systems.',
+      'Patient and staff experience, navigation, waiting environments and care delivery conditions.',
   },
   {
     name: 'Schools & universities',
     description:
-      'Designing healthier conditions for attention, learning, movement, nourishment and everyday wellbeing.',
+      'Learning environments, concentration, timetables, movement, access to nourishment and educators’ working conditions.',
   },
   {
     name: 'Workplaces & leadership teams',
     description:
-      'Examining how environments, rhythms and organisational practices influence stress, energy, focus and performance.',
+      'Employee experience, fatigue, recovery opportunities, workplace practices and sustainable performance.',
   },
   {
     name: 'Architecture & built environment',
     description:
-      'Bringing human biology and sensory experience into decisions about light, air, sound, movement, nature and space.',
+      'Human-centred design briefs, sensory experience, accessibility and usability in collaboration with design professionals.',
   },
   {
     name: 'Food, hospitality & community',
     description:
-      'Rethinking the conditions around how people eat, gather, connect and experience care.',
+      'Food environments, service experience, nutrition, accessibility and operational feasibility.',
   },
   {
     name: 'Health founders & research partners',
     description:
-      'Strengthening evidence, strategy and systems thinking around emerging products, services and models of health.',
+      'Evidence assessment, strategic development and practical evaluation of emerging health solutions.',
   },
 ];
 
-export interface EngagementModel {
+/** The formats a piece of work can take. */
+export const ENGAGEMENT_MODELS = [
+  'Focused projects',
+  'Ongoing advisory',
+  'Leadership workshops',
+  'Strategic partnerships',
+];
+
+export interface Application {
   name: string;
-  description: string;
+  challenge: string;
+  response: string;
 }
 
-export const ENGAGEMENT_MODELS: EngagementModel[] = [
+/**
+ * SAGE OS in practice: hypothetical scenarios from the founder interview. Always shown as
+ * "Illustrative applications", never as case studies or achieved results.
+ */
+export const APPLICATIONS: Application[] = [
   {
-    name: 'Focused project',
-    description: 'Addresses a defined question, assessment or design brief.',
+    name: 'Workplace wellbeing',
+    challenge: 'A wellbeing programme is available, but participation is low.',
+    response:
+      'Sagework examines work patterns, break access and facilities, identifies barriers and helps design a feasible trial. Evaluation may consider access, participation, usefulness, workload and service impact.',
   },
-  { name: 'Ongoing advisory', description: 'Supports decisions over time as they evolve.' },
   {
-    name: 'Workshop / leadership session',
-    description: 'Builds shared understanding around a specific need.',
+    name: 'Education',
+    challenge: 'Students struggle to concentrate while educators feel stretched.',
+    response:
+      'Sagework assesses timetables, movement, meals, sensory conditions and staff preparation time; develops changes with educators; and reviews the agreed indicators after a trial.',
   },
   {
-    name: 'Strategic partnership',
-    description: 'Shaped around an agreed purpose and contribution.',
+    name: 'Healthcare',
+    challenge: 'Patients and families find waiting areas uncomfortable or confusing.',
+    response:
+      'Sagework assesses visitor journeys, information, seating and sensory conditions, then works with clinical and design teams on feasible improvements and evaluation.',
   },
 ];

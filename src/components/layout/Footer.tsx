@@ -53,8 +53,9 @@ export function Footer() {
       <div className="wrap">
         <div className="fgrid fgrid-5">
           <div>
-            <p className="d3" style={{ maxWidth: '18ch' }}>
-              Built on Biology. Integrated Through Systems. Scaled for Human Potential.
+            <p className="d3" style={{ maxWidth: '22ch' }}>
+              Sagework: <span className="nobr">Evidence-led</span> advisory and human systems
+              design.
             </p>
             <SocialLinks />
           </div>

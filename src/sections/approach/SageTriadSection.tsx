@@ -12,17 +12,12 @@ export function SageTriadSection() {
             <p className="label">The SAGE Triad</p>
             <h2 className="d2">Three domains. One human system.</h2>
           </div>
-          <p>
-            Biology, environment and behaviour are not separate variables. Sagework examines how
-            these domains interact, identifies where the system is working against people and
-            designs interventions that can be applied in the real world.
-          </p>
         </div>
         <Media id="triad-film" className="triad-film" />
         <TriadColumns variant="long" />
-        <p className="quote" style={{ marginTop: '64px', maxWidth: '26ch' }}>
-          Biology responds to its environment. Behaviour shapes what we repeat. Health emerges from
-          their interaction.
+        <p className="d3" style={{ margin: '64px 0 0', maxWidth: '40ch' }}>
+          The SAGE Triad identifies where these three domains reinforce one another and where the
+          system needs to change.
         </p>
       </div>
     </section>

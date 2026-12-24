@@ -1,50 +1,29 @@
-import { SageOs } from '../../components/shared/SageOs';
+import { Link } from '../../components/navigation/Link';
 import { ENGAGEMENT_MODELS } from '../../data/sectors';
 import { sectionId } from '../../routing/views';
 
-/** Engagement Models: the formats a piece of work can take, and the process behind them. */
+/** Engagement Models: the formats a piece of work can take, and how each one begins. */
 export function EngagementSection() {
   return (
-    <section id={sectionId('what-we-do', 'engagement')} className="anchor anchor-bar">
-      <div className="sec paper">
-        <div className="wrap">
-          <div className="head">
-            <div>
-              <p className="label">Engagement models</p>
-              <h2 className="d2">Formats shaped around your question.</h2>
-            </div>
-            <p>
-              The format, timeline, deliverables and fees are agreed after an initial discussion of
-              the scope.
-            </p>
-          </div>
-          <div className="grid g4">
-            {ENGAGEMENT_MODELS.map(({ name, description }) => (
-              <div className="bord" key={name}>
-                <h3 className="h4">{name}</h3>
-                <p className="grey small" style={{ margin: 0 }}>
-                  {description}
-                </p>
-              </div>
+    <section id={sectionId('what-we-do', 'engagement')} className="anchor anchor-bar sec paper">
+      <div className="wrap two">
+        <div className="c-l">
+          <h2 className="label">Engagement models</h2>
+          <ul className="ruled ruled-lg">
+            {ENGAGEMENT_MODELS.map((name) => (
+              <li key={name}>{name}</li>
             ))}
-          </div>
+          </ul>
         </div>
-      </div>
-      <div className="sec dark">
-        <div className="wrap">
-          <div className="head">
-            <div>
-              <p className="label">Our working process</p>
-              <h2 className="d2">SAGE OS provides the structure.</h2>
-            </div>
-            <p>The SAGE Triad keeps biology, environment and behaviour connected throughout.</p>
-          </div>
-          <SageOs variant="work" />
-          <p className="muted mt" style={{ maxWidth: '66ch' }}>
-            The measures of progress are chosen for the question and setting. They may concern
-            experience, operating practices or implementation, with health and performance outcomes
-            assessed where the evaluation supports them.
+        <div className="c-r engage-copy">
+          <p className="lede" style={{ color: 'var(--ink)' }}>
+            Each engagement begins with a defined challenge and agreed scope, deliverables,
+            resources and measures of progress. We collaborate with the client team and relevant
+            specialist partners, with operational decisions remaining with the client.
           </p>
+          <Link to="approach" section="sage-os" className="ul">
+            How SAGE OS works <span className="arr">→</span>
+          </Link>
         </div>
       </div>
     </section>

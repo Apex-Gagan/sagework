@@ -42,7 +42,7 @@ const NAVIGATION: NavGroup[] = [
     views: ['about'],
     items: [
       { label: 'About Sagework', to: 'about', section: 'sagework' },
-      { label: 'Vision & Philosophy', to: 'about', section: 'vision', pending: true },
+      { label: 'Vision & Philosophy', to: 'about', section: 'vision' },
       { label: 'Founder', to: 'about', section: 'hero' },
       { label: 'Our Expertise', to: 'about', section: 'expertise' },
     ],

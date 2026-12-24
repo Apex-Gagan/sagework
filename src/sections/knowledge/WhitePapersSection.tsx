@@ -9,7 +9,7 @@ export function WhitePapersSection() {
         <div className="head">
           <div>
             <p className="label">White papers</p>
-            <h2 className="d2">Connecting evidence with human systems.</h2>
+            <h2 className="d2">Research perspectives for practical decisions</h2>
           </div>
           <p>
             The collections below define Sagework's white-paper programme. Each paper's availability

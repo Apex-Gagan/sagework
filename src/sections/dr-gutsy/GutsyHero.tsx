@@ -11,7 +11,7 @@ const TAGS = [
   'The gut–hormone connection',
 ];
 
-/** DrGutsy opening, with the hero image (a placeholder until it is supplied) beside the headline. */
+/** What DrGutsy is and the character behind it, beside the hero image (a placeholder until it is supplied). */
 export function GutsyHero() {
   return (
     <>
@@ -23,10 +23,15 @@ export function GutsyHero() {
                 Our initiatives · <span className="keep-case">DrGutsy</span>
               </span>
             </p>
-            <h1 className="d1">Women's health, explained with evidence.</h1>
+            <h1 className="d1">Women’s health, understood through science.</h1>
             <p className="lede">
-              Hormonal health, periods, fertility, perimenopause and menopause. Clear answers to the
-              questions women actually ask, without fear, shame or quick fixes.
+              DrGutsy is Sagework’s women’s health education initiative, created by Dr Shruti Pai to
+              help women understand their biology, ask informed questions and navigate the
+              transitions of life with confidence.
+            </p>
+            <p className="grey">
+              The DrGutsy character brings curiosity, empathy and scientific rigour to conversations
+              about hormonal health, fertility, maternal health, midlife and the gut microbiome.
             </p>
             <div className="row mt">
               <Link to="dr-gutsy" section="questions" className="btn btn-dark">

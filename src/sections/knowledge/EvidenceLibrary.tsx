@@ -23,12 +23,12 @@ export function EvidenceLibrary() {
         <div className="head">
           <div>
             <p className="label">Evidence library</p>
-            <h2 className="d2">Follow the sources behind the ideas.</h2>
+            <h2 className="d2">Evidence, context and responsible application</h2>
           </div>
           <p>
-            Resources identify the type of evidence, the question addressed and relevant
-            limitations. Where a source supports a specific Sagework explanation, that connection is
-            made clear.
+            We distinguish established findings from emerging research, assess the quality and
+            relevance of the evidence, and make uncertainty visible. Associations, mechanisms and
+            demonstrated outcomes are not interchangeable.
           </p>
         </div>
         <div className="ev-topics" role="group" aria-label="Filter sources by topic">

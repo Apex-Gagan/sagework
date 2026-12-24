@@ -27,16 +27,18 @@ function TriadMark({ active }: { active: number }) {
 }
 
 interface TriadColumnsProps {
+  /** The phrase alone, or with what the domain covers. */
   variant: 'short' | 'long';
   /** Show each domain's photograph above it. */
   media?: boolean;
 }
 
+/** The three domains, as three equal cards. */
 export function TriadColumns({ variant, media = false }: TriadColumnsProps) {
   return (
-    <div className="tcols">
+    <div className="tcards">
       {TRIAD.map((domain, i) => (
-        <div className="tcol" key={domain.name}>
+        <div className="bord" key={domain.name}>
           {media && (
             <Media
               id={`triad-${domain.name.toLowerCase()}` as MediaId}
@@ -47,10 +49,8 @@ export function TriadColumns({ variant, media = false }: TriadColumnsProps) {
           <TriadMark active={i} />
           <span className="tn">{`0${i + 1}`}</span>
           <h3 className="d3">{domain.name}</h3>
-          <p className="tq">{domain.question}</p>
-          <p className="grey" style={{ margin: 0 }}>
-            {domain[variant]}
-          </p>
+          <p className="tq">{domain.phrase}</p>
+          {variant === 'long' && <p className="grey">{domain.detail}</p>}
         </div>
       ))}
     </div>

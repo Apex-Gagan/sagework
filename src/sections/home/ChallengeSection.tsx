@@ -1,5 +1,4 @@
 import { Link } from '../../components/navigation/Link';
-import { ChallengeHeading } from '../../components/shared/ChallengeHeading';
 
 /** The challenge, and Sagework's answer to it, in brief. */
 export function ChallengeSection() {
@@ -8,9 +7,12 @@ export function ChallengeSection() {
       <div className="wrap two two-wide">
         <div className="c-l">
           <p className="label">The challenge</p>
-          <ChallengeHeading />
+          <h2 className="d2">
+            When systems work against people, performance becomes harder to sustain.
+          </h2>
           <p className="grey">
-            When systems overlook human biology, health, resilience and performance suffer
+            Sagework identifies the gap between what people need and what their environments and
+            daily practices demand.
           </p>
           <Link to="about" section="adaptation-gap" className="ul">
             The Human Adaptation Gap <span className="arr">→</span>
@@ -18,11 +20,10 @@ export function ChallengeSection() {
         </div>
         <div className="c-r">
           <p className="label">About Sagework</p>
-          <p className="d3">Health is shaped by systems.</p>
+          <h2 className="d3">From evidence to institutional action</h2>
           <p className="lede" style={{ color: 'var(--ink)' }}>
-            Biology does not operate in isolation. Nutrition, the gut microbiome, the built
-            environment and human behaviour interact continuously, influencing health, resilience
-            and performance.
+            We work with leaders to align environments, operating practices and human needs,
+            translating scientific insight into feasible solutions.
           </p>
           <Link to="about" className="ul">
             About Sagework <span className="arr">→</span>

@@ -15,12 +15,10 @@ interface SectionBarProps {
   items: SectionBarItem[];
   label: string;
   className?: string;
-  /** DOM id of a full-screen section among them that the bar steps aside for. */
-  asideFor?: string;
 }
 
 /** Sticky pill bar of a page's sections: jumps to one and highlights the one being read. */
-export function SectionBar({ items, label, className, asideFor }: SectionBarProps) {
+export function SectionBar({ items, label, className }: SectionBarProps) {
   const [current, setCurrent] = useState<string | null>(null);
   const bar = useRef<HTMLElement>(null);
 
@@ -31,12 +29,12 @@ export function SectionBar({ items, label, className, asideFor }: SectionBarProp
       },
       { rootMargin: '-45% 0px -50% 0px' },
     );
-    for (const id of [...items.map((item) => item.id), asideFor]) {
-      const section = id && document.getElementById(id);
+    for (const { id } of items) {
+      const section = document.getElementById(id);
       if (section) observer.observe(section);
     }
     return () => observer.disconnect();
-  }, [items, asideFor]);
+  }, [items]);
 
   // Where the tabs do not all fit, as on phones, the bar slides along to the one being read.
   useEffect(() => {
@@ -46,12 +44,10 @@ export function SectionBar({ items, label, className, asideFor }: SectionBarProp
     bar.current.scrollTo({ left, behavior: scrollBehavior });
   }, [current]);
 
-  const aside = asideFor !== undefined && current === asideFor;
-
   return (
     <nav
       ref={bar}
-      className={['sense-bar glass', className, aside && 'aside'].filter(Boolean).join(' ')}
+      className={className ? `sense-bar glass ${className}` : 'sense-bar glass'}
       aria-label={label}
     >
       {items.map(({ id, label: text, route }) => {

@@ -12,8 +12,8 @@ export function HomeHero() {
           <p className="label">Evidence-led advisory &amp; design practice</p>
           <h1 className="d1">DESIGNING HUMAN SYSTEMS FOR HEALTH, RESILIENCE AND PERFORMANCE</h1>
           <p className="lede">
-            Sagework helps leaders, institutions and organizations identify challenges, design
-            solutions and build systems that shape how people live, work and perform.
+            Sagework helps leaders, institutions and organisations identify Human Adaptation Gaps
+            and design practical systems that support both people and organisational performance.
           </p>
           <div className="row mt">
             <Link to="about" section="sagework" className="btn btn-dark">

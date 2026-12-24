@@ -18,32 +18,17 @@ export function GutsyScientist() {
         </div>
         <div className="c-r">
           <p className="lede" style={{ color: 'var(--ink)' }}>
-            A business leader, clinical nutrition scientist, gut microbiome researcher and human
-            systems designer.
+            DrGutsy draws on Dr Shruti Pai’s clinical nutrition and gut microbiome research. As part
+            of Sagework’s public education work, it connects scientific understanding with the
+            questions women face in everyday life.
           </p>
-          <p className="grey">
-            Her research background includes maternal and infant gut microbiome science, nutrition,
-            growth and body composition, and her professional experience spans food systems,
-            healthcare, education, hospitality and environmental design. Through DrGutsy, she
-            brings this perspective into public education: asking questions, examining assumptions
-            and helping people understand the connections behind health information.
-          </p>
-          <div className="bord" style={{ marginTop: '32px' }}>
-            <p className="label">Part of Sagework</p>
-            <h3 className="h4">Public understanding. Practical application.</h3>
-            <p className="grey">
-              The two share a scientific foundation while serving different purposes: public
-              understanding through DrGutsy, and organisational advisory and design through
-              Sagework.
-            </p>
-            <div className="row">
-              <Link to="about" className="ul">
-                About Sagework <span className="arr">→</span>
-              </Link>
-              <Link to="what-we-do" className="ul">
-                Work with Sagework <span className="arr">→</span>
-              </Link>
-            </div>
+          <div className="row mt">
+            <Link to="about" section="sagework" className="ul">
+              About Sagework <span className="arr">→</span>
+            </Link>
+            <Link to="knowledge" section="white-papers" className="ul">
+              The WISE series <span className="arr">→</span>
+            </Link>
           </div>
         </div>
       </div>

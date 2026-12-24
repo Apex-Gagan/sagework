@@ -1,13 +1,13 @@
 import { View } from '../components/layout/View';
-import { Link } from '../components/navigation/Link';
-import { CtaPanel } from '../components/shared/CtaPanel';
+import { ConversationCta } from '../components/shared/ConversationCta';
 import { AboutSagework } from '../sections/about/AboutSagework';
 import { ExpertiseSection } from '../sections/about/ExpertiseSection';
 import { FounderBanner } from '../sections/about/FounderBanner';
 import { FounderSection } from '../sections/about/FounderSection';
+import { SageworkEdit } from '../sections/about/SageworkEdit';
 import { VisionSection } from '../sections/about/VisionSection';
 
-/** Identity, purpose and credibility. */
+/** Identity, purpose and credibility. The founder's social media comes last, before the close. */
 export function AboutPage() {
   return (
     <View name="about">
@@ -16,24 +16,8 @@ export function AboutPage() {
       <AboutSagework />
       <VisionSection />
       <ExpertiseSection />
-      <div className="sec s">
-        <div className="wrap">
-          <CtaPanel>
-            <p className="label">Start a conversation</p>
-            <h2 className="d2">Build healthier systems with Sagework.</h2>
-            <p>
-              For leaders shaping places, services, institutions or ideas that influence how people
-              live, learn, work, eat, heal or age, Sagework provides the evidence, framework and
-              strategic direction to design what comes next.
-            </p>
-            <div className="row mt">
-              <Link to="contact" className="btn btn-light">
-                Start a Conversation <span className="arr">→</span>
-              </Link>
-            </div>
-          </CtaPanel>
-        </div>
-      </div>
+      <SageworkEdit />
+      <ConversationCta />
     </View>
   );
 }

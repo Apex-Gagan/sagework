@@ -13,13 +13,11 @@ export function CredibilitySection() {
           </figure>
           <div style={{ gridColumn: '7 / span 6' }}>
             <p className="label">Meet Dr Shruti Pai · Founder and Director</p>
-            <p className="quote" style={{ marginBottom: '32px' }}>
-              “How do we build systems that genuinely help people live and work better?”
-            </p>
+            <h2 className="d2">Science. Business. Design. A single perspective.</h2>
             <p style={{ color: 'var(--ink)' }}>
-              Dr Shruti Pai is a business leader, clinical nutrition scientist, gut microbiome
-              researcher and human systems designer, with more than two decades of experience across
-              business, healthcare, education, food systems, research and environmental design.
+              Dr Shruti Pai brings more than two decades of cross-sector experience to Sagework,
+              combining scientific research, entrepreneurship and human systems design to translate
+              unmet human needs into practical solutions.
             </p>
             <div className="row mt">
               <Link to="about" section="hero" className="btn btn-dark">
@@ -63,9 +61,8 @@ export function CredibilitySection() {
                 </p>
                 <h3 className="d3">Curiosity backed by evidence.</h3>
                 <p className="grey">
-                  DrGutsy is Sagework's women's health education platform: hormonal health,
-                  periods, fertility, perimenopause and menopause, explained without trends, fear or
-                  false certainty.
+                  DrGutsy makes women’s health science accessible, helping women ask informed
+                  questions across every life stage.
                 </p>
               </div>
               <span className="ul" style={{ alignSelf: 'flex-start' }}>

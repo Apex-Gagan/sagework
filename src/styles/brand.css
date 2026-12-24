@@ -26,8 +26,8 @@
 /* Small touches */
 .acc-item.open .pm{background:var(--aqua);border-color:var(--aqua)}
 .pill.pre{background:var(--cream);color:#6B4E00}
-.tcols .tcol:nth-child(2) .tq{color:var(--aqua-ink)}
-.tcols .tcol:nth-child(3) .tq{color:var(--amber-ink)}
+.tcards .bord:nth-child(2) .tq{color:var(--aqua-ink)}
+.tcards .bord:nth-child(3) .tq{color:var(--amber-ink)}
 
 /* CTA panels: the brand leaf mark */
 .cta .cta-leaf{position:absolute;right:clamp(24px,5vw,90px);top:50%;transform:translateY(-50%);width:min(30vw,340px);height:104%;pointer-events:none;z-index:0}

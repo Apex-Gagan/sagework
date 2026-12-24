@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from '../../components/navigation/Link';
 import { ReelPlayer } from '../../components/reels/ReelPlayer';
 import { ReelStrip } from '../../components/reels/ReelStrip';
 import {
@@ -42,6 +43,13 @@ export function SageworkEdit() {
             .
           </span>
         </h2>
+        <p className="edit-note">
+          Explore Dr Shruti Pai’s public education and{' '}
+          <Link to="knowledge" section="research" className="edit-link">
+            research perspectives
+          </Link>
+          .
+        </p>
       </div>
       <ReelStrip reels={REELS} onOpen={setOpen} paused={open !== null} />
       <ReelPlayer reel={open} onClose={() => setOpen(null)} />

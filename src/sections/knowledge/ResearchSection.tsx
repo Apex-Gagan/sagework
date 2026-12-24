@@ -13,11 +13,9 @@ export function ResearchSection() {
             <p className="label">Dr Shruti Pai's academic research</p>
             <h2 className="d2">From early-life biology to a connected understanding of health.</h2>
             <p className="grey">
-              Dr Shruti Pai's academic work focuses on clinical nutrition, the maternal and infant
-              gut microbiome, early-life growth and body composition. Her doctoral research examined
-              the relationship between the maternal and infant gut microbiome, infant growth and
-              body composition during the first year of life. This work informs her wider interest
-              in how biological, environmental and behavioural conditions interact.
+              Dr Shruti Pai’s academic research focuses on clinical nutrition, the maternal and
+              infant gut microbiome, growth and body composition. This work informs her wider
+              interest in the connections between biology, environment and behaviour.
             </p>
           </div>
           <div style={{ gridColumn: '8 / span 5' }}>
