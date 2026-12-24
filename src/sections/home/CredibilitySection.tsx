@@ -1,8 +1,7 @@
-import { LatestPublications } from '../../components/home/LatestPublications';
 import { Link } from '../../components/navigation/Link';
 import { Media } from '../../components/shared/Media';
 
-/** Founder, research and DrGutsy: the people and evidence behind Sagework. */
+/** The founder, then DrGutsy. Her publications are in Knowledge, under Research. */
 export function CredibilitySection() {
   return (
     <>
@@ -36,40 +35,26 @@ export function CredibilitySection() {
         </div>
       </div>
       <div className="sec s">
-        <div className="wrap two">
-          <div style={{ gridColumn: '1 / span 7' }}>
-            <div className="head" style={{ marginBottom: '28px' }}>
-              <div>
-                <p className="label">Latest research</p>
-                <h2 className="d3" style={{ margin: 0 }}>
-                  Recent peer-reviewed work.
-                </h2>
-              </div>
-              <Link to="knowledge" section="research" className="ul">
-                All research <span className="arr">→</span>
-              </Link>
+        <div className="wrap">
+          <Link to="dr-gutsy" className="feature paper gutsy-row">
+            <div>
+              <p className="label">
+                <span>
+                  Our initiative · <span className="keep-case">DrGutsy</span>
+                </span>
+              </p>
+              <h2 className="d2">Curiosity backed by evidence.</h2>
             </div>
-            <LatestPublications />
-          </div>
-          <div className="gutsy-card-col" style={{ gridColumn: '9 / span 4' }}>
-            <Link to="dr-gutsy" className="feature paper">
-              <div>
-                <p className="label">
-                  <span>
-                    Our initiative · <span className="keep-case">DrGutsy</span>
-                  </span>
-                </p>
-                <h3 className="d3">Curiosity backed by evidence.</h3>
-                <p className="grey">
-                  DrGutsy makes women’s health science accessible, helping women ask informed
-                  questions across every life stage.
-                </p>
-              </div>
-              <span className="ul" style={{ alignSelf: 'flex-start' }}>
+            <div>
+              <p className="lede">
+                DrGutsy makes women’s health science accessible, helping women ask informed
+                questions across every life stage.
+              </p>
+              <span className="ul">
                 Explore DrGutsy <span className="arr">→</span>
               </span>
-            </Link>
-          </div>
+            </div>
+          </Link>
         </div>
       </div>
     </>

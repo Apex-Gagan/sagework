@@ -151,11 +151,11 @@ button.sheet-row{width:100%}
 .paper .ctc{background:#fff}
 
 /* ---------- footer ---------- */
-.fgrid-5{grid-template-columns:1.5fr repeat(4,minmax(0,1fr))}
-@media (max-width:1060px){.fgrid-5{grid-template-columns:repeat(4,minmax(0,1fr))}.fgrid-5 > :first-child{grid-column:1 / -1}}
-@media (max-width:860px){.fgrid-5{grid-template-columns:1fr 1fr}}
-/* narrow phones: the last column as wide as the email address in it */
-@media (max-width:400px){.fgrid-5{grid-template-columns:minmax(0,1fr) max-content;column-gap:20px}}
+/* the link columns take only the width they need, so the social icons stay on one row */
+.fgrid-6{grid-template-columns:minmax(290px,1fr) repeat(5,max-content);column-gap:clamp(28px,4vw,64px)}
+@media (max-width:1180px){.fgrid-6{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:32px}.fgrid-6 > :first-child{grid-column:1 / -1}}
+@media (max-width:980px){.fgrid-6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.fgrid-6{grid-template-columns:1fr 1fr}.fgrid-6 > :last-child{grid-column:1 / -1}}
 .legal{display:flex;flex-wrap:wrap;gap:6px 18px}
 .legal a:hover{color:var(--forest)}
 
@@ -200,17 +200,80 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 .triad-film{border-radius:28px;margin-bottom:clamp(32px,4vw,56px)}
 @media (max-width:760px){.triad-film{border-radius:22px}}
 
-/* the three domains as equal cards */
-.tcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.tcards .tn{display:block;margin-bottom:22px;font-family:var(--f-display);font-size:.9rem;color:var(--muted)}
-.tcards .tq{margin:0;font-size:1.08rem;line-height:1.45;font-weight:500;color:var(--forest)}
-.tcards .grey{margin:10px 0 0}
-@media (max-width:860px){.tcards{grid-template-columns:1fr}}
+/* ---------- section labels ---------- */
+/* the logo's leaf hangs in the margin, so the label starts level with the heading and text below */
+.label{position:relative}
+.label::before{position:absolute;right:100%;top:-.05em;width:11px;height:23px;margin-right:7px;border-radius:0;-webkit-mask:url('../assets/leaf.svg') center/contain no-repeat;mask:url('../assets/leaf.svg') center/contain no-repeat}
+/* as much room above the heading in a section head as anywhere else */
+.head .label{margin-bottom:22px}
 
-/* ---------- SAGE OS: the four stages, side by side (home and our approach) ---------- */
-ol.os-steps{list-style:none;margin:0;padding:0}
-.os-step .ss{margin:0;max-width:32ch}
-@media (max-width:560px){ol.os-steps{grid-template-columns:1fr}.os-step,.os-step + .os-step{padding:20px 0 28px}}
+/* ---------- drawn plants: the SAGE Triad's tree, and the mission and philosophy on about ---------- */
+.flora{--grown:0;--from:0s}
+.flora.seen{--grown:1}
+.flora .sage{--lit:#A9D046;--shade:#8DBB28;--vein:#64860F}
+.flora .aqua{--lit:#86C9AE;--shade:#5FB295;--vein:#2F7D66}
+.flora .amber{--lit:#E6C95F;--shade:#D2AE3A;--vein:#927016}
+.flora .wood{fill:var(--vein)}
+.flora .lit{fill:var(--lit)}
+.flora .shaded{fill:var(--shade)}
+.flora .veins,.flora .midrib{fill:none;stroke:var(--vein);stroke-linecap:round}
+.flora .veins{stroke-width:.7;opacity:.55}
+.flora .midrib{stroke-width:1.5}
+.flora .pale .lit{fill:color-mix(in srgb,var(--lit) 48%,#fff)}
+.flora .pale .shaded{fill:color-mix(in srgb,var(--shade) 48%,#fff)}
+/* they grow: the wood uncovered from the root up, each leaf opening as the wood reaches it */
+.flora .wood{clip-path:inset(0);transition:clip-path 1.7s cubic-bezier(.45,0,.25,1) var(--from)}
+.flora:not(.seen) .wood{clip-path:inset(100% 0 0 0)}
+.flora .leaf{transform:scale(calc(var(--size) * var(--grown)));transition:transform .9s cubic-bezier(.3,1.35,.5,1) calc(var(--from) + var(--at) * 1.6s)}
+@keyframes leaf-stir{25%{transform:rotate(-5deg) scale(var(--size))}60%{transform:rotate(3.5deg) scale(var(--size))}}
+
+/* ---------- the SAGE Triad: one tree, a branch for each domain (home and our approach) ---------- */
+.tree ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tree li{padding:0 clamp(12px,2.4vw,40px);text-align:center}
+.tree li svg{display:none}
+.tree .d3{margin-bottom:10px;font-size:clamp(1.8rem,3.7vw,3.4rem);letter-spacing:-.04em}
+.tree li p{margin:0 auto;max-width:25ch;font-size:clamp(1rem,1.4vw,1.24rem);line-height:1.4;color:var(--ink);text-wrap:balance}
+.tree li .grey{margin-top:12px;max-width:36ch;font-size:.96rem;line-height:1.5;color:var(--ink-2)}
+.tree > svg{display:block;width:100%;height:auto;overflow:visible}
+.tree-wide{margin-top:clamp(14px,2vw,28px)}
+.tree .tree-narrow{display:none}
+/* pointing at a domain or its branch: the other two step back and its leaves stir */
+.tree .branch{transition:opacity .45s}
+@media (hover:hover){
+  .tree:has(.sage:hover) .branch:not(.sage),.tree:has(.aqua:hover) .branch:not(.aqua),.tree:has(.amber:hover) .branch:not(.amber){opacity:.22}
+  .tree.seen:has(.sage:hover) .branch.sage .leaf,.tree.seen:has(.aqua:hover) .branch.aqua .leaf,.tree.seen:has(.amber:hover) .branch.amber .leaf{animation:leaf-stir 1.5s ease-in-out calc(var(--at) * .35s)}
+}
+@media (max-width:760px){
+  .tree{display:flex;flex-direction:column-reverse}
+  .tree .tree-wide{display:none}
+  .tree .tree-narrow{display:block;max-width:420px;margin:0 auto 28px}
+  .tree ul{grid-template-columns:minmax(0,1fr);gap:26px}
+  .tree li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:18px;align-items:start;padding:0;text-align:left}
+  .tree li svg{display:block;width:58px;margin-top:6px;transform:rotate(-24deg)}
+  .tree .d3{margin-bottom:4px;font-size:1.7rem}
+  .tree li p{margin:0;max-width:none}
+  .tree li .grey{margin-top:6px}
+}
+
+/* ---------- SAGE OS: one set of dots brought into order, stage by stage (home and our approach) ---------- */
+/* --pitch is the distance from one drawing to the next in the drawing's own units, so that before
+   the row is seen every dot waits in the first drawing's scatter; 0 keeps the dots in their own */
+.osf{--pitch:324;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.osf svg{display:block;width:100%;overflow:visible;margin-bottom:clamp(20px,2.4vw,36px)}
+.osf circle{transform:translate(calc(var(--x) * 1px),calc(var(--y) * 1px));transition:transform 1.2s var(--ease),fill .8s;transition-delay:calc(var(--col) * .32s + var(--i) * 9ms)}
+.osf:not(.seen) circle{transform:translate(calc((var(--from-x) - var(--col) * var(--pitch)) * 1px),calc(var(--from-y) * 1px));fill:#C3C8B6}
+.osf .loose{fill:#C3C8B6}
+.osf .biology,.osf .leaf{fill:var(--lime)}
+.osf .environment{fill:var(--aqua)}
+.osf .behaviour{fill:var(--amber)}
+.osf .option{fill:var(--moss)}
+.osf .chosen{fill:var(--forest)}
+.osf .d3{margin-bottom:6px}
+.osf p{margin:0;max-width:30ch;color:var(--ink-2)}
+@media (hover:hover){.osf.seen li:hover circle{animation:osf-gather 1.1s var(--ease) backwards;animation-delay:calc(var(--i) * 6ms)}}
+@keyframes osf-gather{from{transform:translate(calc(var(--from-y) * 1px),calc(var(--from-x) * 1px));fill:#C3C8B6}}
+@media (max-width:900px){.osf{--pitch:0;grid-template-columns:1fr 1fr;gap:48px 32px}}
+@media (max-width:560px){.osf{grid-template-columns:minmax(0,1fr);gap:36px}.osf li{display:grid;grid-template-columns:124px minmax(0,1fr);gap:24px;align-items:center}.osf svg{margin:0}}
 .os-note{margin:clamp(28px,3.4vw,48px) 0 0;max-width:70ch;font-size:1.05rem}
 
 .nobr{white-space:nowrap}
@@ -218,7 +281,7 @@ ol.os-steps{list-style:none;margin:0;padding:0}
 /* ---------- lists set apart by hairlines ---------- */
 .ruled{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .ruled li{padding:20px 0;border-bottom:1px solid var(--line);font-family:var(--f-display);font-weight:500;font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.25;letter-spacing:-.02em}
-.ruled-lg li{font-size:clamp(1.5rem,2.4vw,2.1rem);line-height:1.12;letter-spacing:-.03em}
+
 
 /* phones: the closing panel's buttons may run to two lines, and its heading keeps long words inside */
 @media (max-width:600px){.cta .d2{font-size:clamp(1.55rem,7.6vw,2.1rem)}.cta{padding-inline:28px}}
@@ -231,8 +294,10 @@ ol.os-steps{list-style:none;margin:0;padding:0}
 .svc-list .d3{margin:0;font-size:clamp(1.3rem,2.1vw,1.75rem)}
 .svc-list p{grid-column:2;margin:6px 0 0;color:var(--ink-2)}
 /* the DrGutsy card keeps its own height beside the research list, and stays in view along it */
-.gutsy-card-col{align-self:start;position:sticky;top:110px}
-.gutsy-card-col .feature{min-height:0;justify-content:flex-start;gap:22px}
+.gutsy-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,6vw,100px);align-items:end;min-height:0;padding:clamp(28px,5vw,72px)}
+.gutsy-row .d2{margin:0;max-width:12ch}
+.gutsy-row .lede{color:var(--ink)}
+@media (max-width:760px){.gutsy-row{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- about ---------- */
 /* founder: her credentials come first, straight under the banner */
@@ -254,14 +319,20 @@ ol.os-steps{list-style:none;margin:0;padding:0}
 .fstory .acc-btn .an{display:none}
 .fstory .acc-body{display:block;padding:0 0 24px}
 .fstory .acc-body p + p{margin-top:1rem}
-/* the vision leads, across the width; the mission and the philosophy sit side by side under it */
-.vision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) 24px}
-.vision > :first-child{grid-column:1 / -1}
+/* the vision is the sky, the mission and the philosophy the ground under it. Each drawing ends at
+   ground level and its roots run on into the soil; the soil runs off both edges of the page */
+.vision{padding-bottom:0;overflow-x:clip}
 .vision .h4{margin:0 0 14px;color:var(--forest)}
-.vision p{margin:0}
-.vision .d2{max-width:24ch}
-.vision .lede{color:var(--ink)}
-@media (max-width:760px){.vision{grid-template-columns:minmax(0,1fr)}}
+.vision .d2{max-width:24ch;margin:0}
+.grounds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;margin-top:clamp(24px,3vw,48px)}
+.ground{display:flex;flex-direction:column}
+.ground svg{display:block;position:relative;z-index:1;width:100%;overflow:visible}
+.soil{position:relative;isolation:isolate;flex:1;padding:calc(11% + clamp(16px,2vw,28px)) 0 clamp(64px,8vw,120px)}
+.soil::before{content:"";position:absolute;z-index:-1;inset:0 -50vw;background:color-mix(in srgb,var(--lime) 12%,var(--paper));border-top:1.5px solid var(--forest)}
+.soil .lede{margin:0;color:var(--ink)}
+@media (min-width:761px){.ground:first-child .soil::before{right:-30px}.ground:last-child .soil::before{left:0}}
+@media (max-width:760px){.grounds{grid-template-columns:minmax(0,1fr)}.ground + .ground{padding-top:40px}}
+@media (hover:hover){.ground.seen:hover .leaf{animation:leaf-stir 1.5s ease-in-out calc(var(--at) * .35s)}}
 /* the five senses: what is considered for each, beside the film of the one chosen */
 .lens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:center}
 .lens-senses{border-top:1px solid var(--line)}
@@ -277,8 +348,30 @@ ol.os-steps{list-style:none;margin:0;padding:0}
 .edit-note{margin:18px auto 0;font-size:1.05rem;color:var(--ink-2);text-wrap:balance}
 
 /* ---------- what we do ---------- */
-/* the copy's first line level with the first format, below the label */
-@media (min-width:901px){.engage-copy{margin-top:58px}}
+/* engagement models: each name with its shape over time, run out to the edge of the page */
+#what-we-do-engagement{overflow-x:clip}
+.courses{--names:42%;list-style:none;margin:clamp(20px,2.6vw,40px) 0 0;padding:0}
+.courses li{display:grid;grid-template-columns:var(--names) minmax(0,1fr);align-items:center;min-height:clamp(96px,9vw,132px);font-family:var(--f-display);font-weight:500;font-size:clamp(1.9rem,3.7vw,3.4rem);line-height:1.05;letter-spacing:-.04em}
+.courses svg{display:block;height:96px;width:calc(100% + max(24px,(100vw - 1360px) / 2 + 24px))}
+.courses path{fill:none;stroke:var(--ink);stroke-width:2}
+.courses .second{stroke:var(--forest-2)}
+.courses .fill{fill:var(--ink)}
+.courses .start{fill:var(--lime)}
+.courses g{clip-path:inset(-8px 0 -8px 0)}
+.courses:not(.seen) g{clip-path:inset(-8px 100% -8px 0)}
+.courses g{transition:clip-path 1.8s cubic-bezier(.5,0,.2,1)}
+.courses li:nth-child(2) g{transition-delay:.18s}.courses li:nth-child(3) g{transition-delay:.36s}.courses li:nth-child(4) g{transition-delay:.54s}
+@media (hover:hover){.courses.seen li:hover g{animation:courses-draw 1.6s cubic-bezier(.5,0,.2,1)}}
+@keyframes courses-draw{from{clip-path:inset(-8px 100% -8px 0)}}
+.courses-copy{margin:clamp(32px,3.4vw,52px) 0 0 42%}
+.courses-copy .lede{color:var(--ink)}
+@media (max-width:900px){
+  .courses{margin-top:32px}
+  .courses li{grid-template-columns:minmax(0,1fr);min-height:0}
+  .courses li + li{margin-top:20px}
+  .courses svg{height:64px;width:calc(100% + 24px)}
+  .courses-copy{margin-left:0}
+}
 .apps .d3{margin:0}
 @media (max-width:1060px){.apps{grid-template-columns:minmax(0,1fr)}}
 .svc-card{display:flex;flex-direction:column;gap:14px}
@@ -287,6 +380,7 @@ ol.os-steps{list-style:none;margin:0;padding:0}
 /* ---------- knowledge ---------- */
 .pub-group + .pub-group{margin-top:clamp(48px,6vw,80px)}
 .pub-group-title{margin:0 0 18px;font-family:var(--f-display);font-weight:500;font-size:1.3rem;letter-spacing:-.02em}
+@media (max-width:700px){.lrow .pill{justify-self:start}}
 .lrow .lrow-title{margin:0 0 8px;font-family:var(--f-display);font-weight:500;font-size:clamp(1.15rem,1.8vw,1.45rem);letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
 
 /* explainers: long teaching pieces, folded away under a title and a line of text */

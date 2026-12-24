@@ -145,10 +145,6 @@ body{margin:0}
 /* about: the Human Adaptation Gap picture, under its heading */
 .gapimg{display:block;width:100%;margin-top:24px;border-radius:22px}
 
-/* triad columns */
-.tvid{border-radius:22px;height:clamp(200px,20vw,300px);margin-bottom:28px}
-@media (max-width:860px){.tvid{height:auto;aspect-ratio:4/3}}
-
 /* sense films, full width below each sense's text and panel */
 .svid{border-radius:28px}
 @media (max-width:760px){.svid{border-radius:22px}}

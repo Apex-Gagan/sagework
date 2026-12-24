@@ -10,7 +10,7 @@ interface FooterLink {
   pending?: boolean;
 }
 
-/** Quick links, as set out in the 26 Nov 2026 deck. */
+/** Quick links, as set out in the 26 Nov 2026 deck; DrGutsy under its own heading, as in the menu. */
 const QUICK_LINKS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Sagework',
@@ -33,8 +33,11 @@ const QUICK_LINKS: { title: string; links: FooterLink[] }[] = [
     links: [
       { label: 'Research', to: 'knowledge', section: 'research' },
       { label: 'White Papers', to: 'knowledge', section: 'white-papers' },
-      { label: 'DrGutsy', to: 'dr-gutsy' },
     ],
+  },
+  {
+    title: 'Our initiatives',
+    links: [{ label: 'DrGutsy', to: 'dr-gutsy' }],
   },
 ];
 
@@ -51,7 +54,7 @@ export function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <div className="fgrid fgrid-5">
+        <div className="fgrid fgrid-6">
           <div>
             <p className="d3" style={{ maxWidth: '22ch' }}>
               Sagework: <span className="nobr">Evidence-led</span> advisory and human systems

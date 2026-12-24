@@ -39,11 +39,17 @@ export const SECTORS: Sector[] = [
 ];
 
 /** The formats a piece of work can take. */
-export const ENGAGEMENT_MODELS = [
-  'Focused projects',
-  'Ongoing advisory',
-  'Leadership workshops',
-  'Strategic partnerships',
+export interface EngagementModel {
+  name: string;
+  /** How it runs over time, for the drawing beside it. */
+  shape: 'project' | 'advisory' | 'workshops' | 'partnership';
+}
+
+export const ENGAGEMENT_MODELS: EngagementModel[] = [
+  { name: 'Focused projects', shape: 'project' },
+  { name: 'Ongoing advisory', shape: 'advisory' },
+  { name: 'Leadership workshops', shape: 'workshops' },
+  { name: 'Strategic partnerships', shape: 'partnership' },
 ];
 
 export interface Application {

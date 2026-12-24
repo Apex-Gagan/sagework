@@ -45,14 +45,9 @@ export function FiveSensesSection() {
             We assess sensory conditions in relation to the people, activities and operational
             requirements of each setting.
           </p>
-          <div className="row">
-            <Link to="knowledge" section="white-papers" className="ul">
-              White Paper 02: The Biology of the Five Senses <span className="arr">→</span>
-            </Link>
-            <Link to="knowledge" section="five-senses" className="ul">
-              Supporting evidence <span className="arr">→</span>
-            </Link>
-          </div>
+          <Link to="knowledge" section="five-senses" className="ul">
+            Supporting evidence <span className="arr">→</span>
+          </Link>
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import { Link } from '../../components/navigation/Link';
 import { Media } from '../../components/shared/Media';
 import { SageOs } from '../../components/shared/SageOs';
-import { TriadColumns } from '../../components/shared/TriadColumns';
+import { TriadTree } from '../../components/shared/TriadTree';
 
 /** SAGE Triad and SAGE OS at a glance; Our Approach has the full explanation. */
 export function FrameworksSection() {
@@ -19,10 +19,10 @@ export function FrameworksSection() {
             </Link>
           </div>
           <Media id="triad-film" className="triad-film" />
-          <TriadColumns variant="short" />
+          <TriadTree variant="short" />
         </div>
       </div>
-      <div className="sec dark">
+      <div className="sec">
         <div className="wrap">
           <div className="head">
             <div>

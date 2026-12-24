@@ -23,7 +23,7 @@ const CREDENTIALS = [
   {
     area: 'Design',
     title: 'Human Systems Design Expert',
-    text: 'More than a decade as Creative Director, working across healthcare, education and other institutional environments.',
+    text: 'Creative Director, Manipal Educational and Medical Group.',
   },
   {
     area: 'Science',
