@@ -1,7 +1,6 @@
 import { CopyButton } from '../../components/shared/CopyButton';
+import { RESEARCHGATE_PROFILE, THESIS } from '../../data/thesis';
 import { sectionId } from '../../routing/views';
-
-const THESIS_HANDLE = 'http://hdl.handle.net/10603/677114';
 
 /** Research: Dr Shruti Pai's academic work and doctoral thesis. The Knowledge page puts its tabs below. */
 export function ResearchSection() {
@@ -20,24 +19,16 @@ export function ResearchSection() {
           </div>
           <div style={{ gridColumn: '8 / span 5' }}>
             <div className="bord" style={{ padding: 'clamp(26px,3vw,40px)' }}>
-              <p className="label">Doctoral thesis · Shodhganga</p>
-              <h3 className="d3">PhD in Clinical Nutrition</h3>
-              <p className="grey small">
-                Maternal and infant gut microbiome, infant growth and body composition in the first
-                year of life.
-              </p>
+              <p className="label">Doctoral thesis · {THESIS.archive}</p>
+              <h3 className="d3">{THESIS.title}</h3>
+              <p className="grey small">{THESIS.summary}</p>
               <div className="row" style={{ marginTop: '20px' }}>
-                <a
-                  className="btn btn-dark"
-                  href="https://shodhganga.inflibnet.ac.in/handle/10603/677114"
-                  target="_blank"
-                  rel="noopener"
-                >
+                <a className="btn btn-dark" href={THESIS.url} target="_blank" rel="noopener">
                   Read the PhD thesis ↗
                 </a>
                 <a
                   className="btn btn-line"
-                  href="https://www.researchgate.net/profile/Shruti-Pai-3"
+                  href={RESEARCHGATE_PROFILE}
                   target="_blank"
                   rel="noopener"
                 >
@@ -47,9 +38,9 @@ export function ResearchSection() {
               <div className="cite">
                 <span>
                   {'Cite or link: '}
-                  <strong style={{ fontWeight: '500' }}>{THESIS_HANDLE}</strong>
+                  <strong style={{ fontWeight: '500' }}>{THESIS.handle}</strong>
                 </span>
-                <CopyButton value={THESIS_HANDLE} />
+                <CopyButton value={THESIS.handle} />
               </div>
             </div>
           </div>
