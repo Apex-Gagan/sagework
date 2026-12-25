@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { prefersReducedMotion } from '../../lib/motion';
 import { useInView } from '../../lib/useInView';
 
-export interface Shot {
+interface Shot {
   /** The plant fully grown. */
   still: string;
   /** The same plant growing, ending on the still. */
@@ -11,13 +11,11 @@ export interface Shot {
 
 interface GrowthFilmProps {
   wide: Shot;
-  /** Phones, where the picture has its own shape there. */
-  tall?: Shot;
+  /** Phones. */
+  tall: Shot;
   /** What the picture shows, or empty where the words beside it already say so. */
   alt: string;
   className: string;
-  /** Share of the picture that has to be on screen before it grows. */
-  enough?: number;
   children?: ReactNode;
 }
 
@@ -31,16 +29,9 @@ const PATIENCE = 4000;
  * shows under reduced motion, and wherever the film cannot play. Both are on white, which
  * `.growth` lets the section's background through.
  */
-export function GrowthFilm({
-  wide,
-  tall,
-  alt,
-  className,
-  enough = 0.4,
-  children,
-}: GrowthFilmProps) {
+export function GrowthFilm({ wide, tall, alt, className, children }: GrowthFilmProps) {
   const [frameRef, near] = useInView<HTMLDivElement>(0, '60% 0px');
-  const [stillRef, seen] = useInView<HTMLImageElement>(enough);
+  const [stillRef, seen] = useInView<HTMLImageElement>(0.4);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [grown, setGrown] = useState(prefersReducedMotion);
   const finish = () => setGrown(true);
@@ -65,12 +56,12 @@ export function GrowthFilm({
           tabIndex={-1}
           onEnded={finish}
         >
-          {tall && <source src={tall.film} type="video/mp4" media={PHONE} />}
+          <source src={tall.film} type="video/mp4" media={PHONE} />
           <source src={wide.film} type="video/mp4" onError={finish} />
         </video>
       )}
       <picture>
-        {tall && <source srcSet={tall.still} media={PHONE} />}
+        <source srcSet={tall.still} media={PHONE} />
         <img ref={stillRef} src={wide.still} alt={alt} loading="lazy" decoding="async" />
       </picture>
       {children}

@@ -1,27 +1,40 @@
-import advisoryFilm from '../../assets/plants/advisory.mp4';
-import advisory from '../../assets/plants/advisory.webp';
-import partnershipFilm from '../../assets/plants/partnership.mp4';
-import partnership from '../../assets/plants/partnership.webp';
-import projectFilm from '../../assets/plants/project.mp4';
-import project from '../../assets/plants/project.webp';
-import workshopsFilm from '../../assets/plants/workshops.mp4';
-import workshops from '../../assets/plants/workshops.webp';
+import type { PointerEvent } from 'react';
+import advisory from '../../assets/engagement/advisory.webp';
+import partnership from '../../assets/engagement/partnership.webp';
+import project from '../../assets/engagement/project.webp';
+import workshops from '../../assets/engagement/workshops.webp';
 import { Link } from '../../components/navigation/Link';
-import { GrowthFilm, type Shot } from '../../components/shared/GrowthFilm';
 import { ENGAGEMENT_MODELS, type EngagementModel } from '../../data/sectors';
+import { prefersReducedMotion } from '../../lib/motion';
 import { sectionId } from '../../routing/views';
 
-/** Each model as what grows from the same seed. */
-const PLANTS: Record<EngagementModel['shape'], Shot> = {
-  /** a beginning and an end: one stem, one finished leaf */
-  project: { still: project, film: projectFilm },
-  /** no end, and a steady beat of leaves */
-  advisory: { still: advisory, film: advisoryFilm },
-  /** a circle, on a few occasions */
-  workshops: { still: workshops, film: workshopsFilm },
-  /** two different stems on one course */
-  partnership: { still: partnership, film: partnershipFilm },
+/** The logo's leaf, arranged as each model works. */
+const LEAVES: Record<EngagementModel['shape'], string> = {
+  /** one leaf, complete */
+  project,
+  /** the same leaf, again and again */
+  advisory,
+  /** a circle of leaves */
+  workshops,
+  /** two different leaves, crossed */
+  partnership,
 };
+
+/** Turns a card towards the mouse. The angles are read by `.model` in site.css. */
+function lean(event: PointerEvent<HTMLLIElement>) {
+  if (event.pointerType !== 'mouse' || prefersReducedMotion) return;
+  const card = event.currentTarget;
+  const box = card.getBoundingClientRect();
+  const across = (event.clientX - box.left) / box.width - 0.5;
+  const down = (event.clientY - box.top) / box.height - 0.5;
+  card.style.setProperty('--turn', `${across * 14}deg`);
+  card.style.setProperty('--tip', `${down * -10}deg`);
+}
+
+function settle({ currentTarget: card }: PointerEvent<HTMLLIElement>) {
+  card.style.removeProperty('--turn');
+  card.style.removeProperty('--tip');
+}
 
 /** Engagement Models: the formats a piece of work can take, and how each one begins. */
 export function EngagementSection() {
@@ -29,15 +42,20 @@ export function EngagementSection() {
     <section id={sectionId('what-we-do', 'engagement')} className="anchor anchor-bar sec paper">
       <div className="wrap">
         <h2 className="label">Engagement models</h2>
-        <ul className="courses">
+        <ul className="models">
           {ENGAGEMENT_MODELS.map(({ name, shape }) => (
-            <li key={name}>
-              <span>{name}</span>
-              <GrowthFilm className="course-film" wide={PLANTS[shape]} alt="" enough={0.15} />
+            <li key={name} onPointerMove={lean} onPointerLeave={settle}>
+              <div className="model">
+                <div className="model-face">
+                  <img src={LEAVES[shape]} alt="" loading="lazy" decoding="async" />
+                </div>
+                <img src={LEAVES[shape]} alt="" loading="lazy" decoding="async" />
+                <h3 className="d3">{name}</h3>
+              </div>
             </li>
           ))}
         </ul>
-        <div className="courses-copy">
+        <div className="models-copy">
           <p className="lede">
             Each engagement begins with a defined challenge and agreed scope, deliverables,
             resources and measures of progress. We collaborate with the client team and relevant
