@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { SHOW_PENDING_CONTENT } from '../../config/launch';
 import { SERVICES } from '../../data/services';
+import { fieldError } from '../../lib/fieldError';
 import { useNavigation } from '../../routing/NavigationContext';
 import { Link } from '../navigation/Link';
 
@@ -17,18 +18,10 @@ type Field = keyof typeof EMPTY | 'consent';
 type TextField = keyof typeof EMPTY;
 
 const REQUIRED: TextField[] = ['name', 'email', 'type', 'msg'];
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Business enquiries name a service, so "Discuss …" links elsewhere can preselect one. */
 const BUSINESS_TYPES = SERVICES.map(({ name }) => name);
 const OTHER_TYPES = ['Research', 'Collaboration', 'Speaking', 'Media', 'General enquiry'];
-
-function validate(field: TextField, rawValue: string): string {
-  const value = rawValue.trim();
-  if (!value) return 'Please complete this field.';
-  if (field === 'email' && !EMAIL_PATTERN.test(value)) return 'Please enter a valid email address.';
-  return '';
-}
 
 interface FieldRowProps {
   field: Field;
@@ -103,7 +96,7 @@ export function EnquiryForm() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     const nextErrors: Partial<Record<Field, string>> = Object.fromEntries(
-      REQUIRED.map((field) => [field, validate(field, values[field])]),
+      REQUIRED.map((field) => [field, fieldError(values[field], field === 'email')]),
     );
     nextErrors.consent = consent ? '' : 'Please confirm you have read the Privacy Notice.';
     setErrors(nextErrors);

@@ -53,13 +53,18 @@ export function EvidenceLibrary() {
         <div aria-live="polite">
           {sources.length > 0 ? (
             <ol className="ev-list">
-              {sources.map(({ text, topics }) => (
+              {sources.map(({ text, topics, url }) => (
                 <li key={text}>
                   <p>{text}</p>
-                  <div className="ev-tags">
-                    {topics.map((name) => (
-                      <span key={name}>{name}</span>
-                    ))}
+                  <div className="ev-foot">
+                    <div className="ev-tags">
+                      {topics.map((name) => (
+                        <span key={name}>{name}</span>
+                      ))}
+                    </div>
+                    <a className="ul" href={url} target="_blank" rel="noopener">
+                      View source ↗
+                    </a>
                   </div>
                 </li>
               ))}

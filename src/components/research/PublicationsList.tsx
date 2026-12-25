@@ -17,19 +17,14 @@ export function PublicationsList() {
               {title} <span className="grey">({items.length})</span>
             </h3>
             <div style={{ borderTop: '1px solid var(--line)' }}>
-              {items.map(({ year, title: name, journal, summary }) => (
+              {items.map(({ year, title: name, journal, summary, url }) => (
                 <article className="lrow" key={name}>
-                  <span className="yr">{year ?? 'Preprint'}</span>
+                  <span className="yr">{year}</span>
                   <div>
                     <span className="j">{journal}</span>
                     <h4 className="lrow-title">{name}</h4>
                     <p>{summary}</p>
-                    <a
-                      className="ul"
-                      href="https://www.researchgate.net/profile/Shruti-Pai-3"
-                      target="_blank"
-                      rel="noopener"
-                    >
+                    <a className="ul" href={url} target="_blank" rel="noopener">
                       {link}
                     </a>
                   </div>

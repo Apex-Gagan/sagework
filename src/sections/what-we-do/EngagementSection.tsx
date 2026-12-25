@@ -1,13 +1,21 @@
 import type { PointerEvent } from 'react';
 import { Link } from '../../components/navigation/Link';
-import { ENGAGEMENT_ICONS } from '../../data/engagementIcons';
+import { ENGAGEMENT_ICONS, ICON_LINE } from '../../data/engagementIcons';
 import { ENGAGEMENT_MODELS } from '../../data/sectors';
 import { prefersReducedMotion } from '../../lib/motion';
 import { sectionId } from '../../routing/views';
 
-function Layer({ className, d }: { className: string; d: string }) {
+function Icon({ className, d }: { className: string; d: string }) {
   return (
-    <svg className={className} viewBox="0 0 256 256" aria-hidden="true">
+    <svg
+      className={className}
+      viewBox="0 0 256 256"
+      fill="none"
+      strokeWidth={ICON_LINE}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
       <path d={d} />
     </svg>
   );
@@ -40,10 +48,9 @@ export function EngagementSection() {
             <li key={name} onPointerMove={lean} onPointerLeave={settle}>
               <div className="model">
                 <div className="model-face">
-                  <Layer className="model-shade" d={ENGAGEMENT_ICONS[shape].line} />
+                  <Icon className="model-shade" d={ENGAGEMENT_ICONS[shape]} />
                 </div>
-                <Layer className="model-tint" d={ENGAGEMENT_ICONS[shape].tint} />
-                <Layer className="model-line" d={ENGAGEMENT_ICONS[shape].line} />
+                <Icon className="model-icon" d={ENGAGEMENT_ICONS[shape]} />
                 <h3 className="d3">{name}</h3>
               </div>
             </li>

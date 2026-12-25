@@ -25,16 +25,18 @@ export interface Reel {
 }
 
 /**
- * Reels from @drshrutipai, chosen for production quality (all 720 × 1280). A reel with neither a
- * `file` nor a `poster` shows Instagram's own player, cropped to the reel.
+ * Reels from @drshrutipai, newest first, posted 8 to 18 December 2026. Picked for a cover that shows
+ * Dr Pai, since a plain title card looks empty on the row. A reel with neither a `file` nor a `poster`
+ * shows Instagram's own player, cropped to the reel. That player only plays reels with original audio:
+ * one with licensed music shows "Watch on Instagram" instead, so leave those out.
  */
 export const REELS: Reel[] = [
-  { code: 'DgZ724uDUWU', title: 'Meet Simply Sage', tag: 'Our story', seconds: 36 },
-  { code: 'DgfPZwrm9GJ', title: 'The Space Around You', tag: 'Environment', seconds: 40 },
-  { code: 'DW0rjDmO2cr', title: 'Simpler Than You Think', tag: 'Wellbeing', seconds: 85 },
-  { code: 'DXL2ZeLO2C3', title: 'Learn About IBS-C', tag: 'Gut health', seconds: 74 },
-  { code: 'DWI6T4qPCSW', title: 'Foresting Into Being', tag: 'Nature', seconds: 79 },
-  { code: 'DYO1PLuuA8T', title: 'Carrot Beetroot Soup', tag: 'Recipe', seconds: 81 },
+  { code: 'DhFxgUTimUV', title: 'Understanding IBS-C', tag: 'Gut health', seconds: 71 },
+  { code: 'DhAlnn0jeRP', title: 'Pairing Iron-Rich Foods', tag: 'Nutrition', seconds: 8 },
+  { code: 'Dg4xsHSlE3O', title: 'Making Bone Broth', tag: 'Recipe', seconds: 73 },
+  { code: 'Dg2M0lrDz3l', title: 'What Are Postbiotics?', tag: 'Microbiome', seconds: 53 },
+  { code: 'DgxDnBumWRX', title: 'Your Gut and Liver', tag: 'Digestion', seconds: 68 },
+  { code: 'Dgr2R2VFQPR', title: 'Gut and Eye Health', tag: 'Wellbeing', seconds: 43 },
 ];
 
 export const reelUrl = (code: string) => `https://www.instagram.com/reel/${code}/`;

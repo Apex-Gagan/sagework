@@ -10,3 +10,6 @@ export const SHOW_PENDING_CONTENT = true;
  * so it stays out of the site until this is set to true.
  */
 export const SHOW_FOUNDER_STORY: boolean = false;
+
+/** Books & Publications: its menu entry and its section on Knowledge. Hidden for now. */
+export const SHOW_BOOKS: boolean = false;
