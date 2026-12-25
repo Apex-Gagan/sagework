@@ -328,33 +328,31 @@ ul.soc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0;padd
 .edit-note{margin:18px auto 0;font-size:1.05rem;color:var(--ink-2);text-wrap:balance}
 
 /* ---------- what we do ---------- */
-/* engagement models: thick white cards, edges painted Sage Green, with the logo's leaf standing out of each.
-   The leaf is there twice: once in front of the card, and once dark and blurred on its face as the shadow. */
+/* engagement models: thick white cards standing at a slight angle, and turning to face the mouse. The icon
+   is in layers at different heights over the card: its shadow on the face, its tint, then its lines. */
 #what-we-do-engagement{overflow-x:clip}
-.models{list-style:none;margin:clamp(56px,6vw,88px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.3vw,34px)}
-.models li{perspective:1100px}
-.models li:nth-child(even){margin-top:44px;margin-bottom:-44px}
-.model{position:relative;aspect-ratio:4/5;border-radius:22px;transform-style:preserve-3d;transform:rotateX(var(--tip,0deg)) rotateY(var(--turn,0deg));transition:transform .35s var(--ease);
-  box-shadow:1px 1px 0 #B9D67A,2px 2px 0 #B6D375,3px 3px 0 #B2D06F,4px 4px 0 #AECD69,18px 28px 48px -22px rgba(56,74,10,.2)}
+.models{list-style:none;margin:clamp(36px,3.6vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.3vw,34px)}
+.models li{perspective:1000px}
+.model{--pad:clamp(18px,2.1vw,30px);--icon:40%;position:relative;aspect-ratio:7/8;border-radius:22px;transform-style:preserve-3d;transform:rotateX(var(--tip,5deg)) rotateY(var(--turn,-9deg));transition:transform .45s var(--ease);
+  box-shadow:1px 1px 0 #C6DD93,2px 2px 0 #C2DA8D,3px 3px 0 #BED786,4px 4px 0 #BAD480,20px 30px 48px -22px rgba(56,74,10,.2)}
 .model-face{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:linear-gradient(145deg,#fff 40%,#F6F8EF)}
-.model img{position:absolute;left:8%;top:-8%;width:84%;height:auto;aspect-ratio:1;max-width:none;pointer-events:none}
-.model > img{transform:translateZ(36px)}
-.model-face img{translate:6% 9%;filter:brightness(.3) blur(11px);opacity:.2}
-.model .d3{position:absolute;left:clamp(16px,1.8vw,26px);bottom:clamp(16px,1.7vw,24px);width:min-content;margin:0;font-size:clamp(1.55rem,2.65vw,2.45rem);line-height:1.02}
-.models-copy{margin:clamp(92px,8vw,116px) 0 0 calc(50% + clamp(10px,1.15vw,17px))}
+.model svg{position:absolute;left:calc(var(--pad) - 1%);top:var(--pad);width:var(--icon);height:auto;aspect-ratio:1;overflow:visible;pointer-events:none}
+.model-tint{fill:var(--lime);transform:translateZ(24px)}
+.model-line{fill:var(--ink);transform:translateZ(38px)}
+.model-shade{fill:#2F3D08;translate:7% 11%;filter:blur(5px);opacity:.34}
+.model .d3{position:absolute;left:var(--pad);bottom:var(--pad);width:min-content;margin:0;font-size:clamp(1.55rem,2.65vw,2.45rem);line-height:1.02;transform:translateZ(12px)}
+.models-copy{margin:clamp(48px,4.6vw,72px) 0 0 calc(50% + clamp(10px,1.15vw,17px))}
 .models-copy .lede{color:var(--ink)}
 @media (max-width:900px){
-  .models{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(44px,8vw,64px)}
+  .models{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+  .model{--pad:clamp(16px,3.6vw,30px)}
   .model .d3{font-size:clamp(1rem,5.3vw,2.45rem)}
   .models-copy{margin-left:0}
 }
 @media (max-width:600px){
-  .models{gap:42px 20px}
-  .models li:nth-child(even){margin-top:28px;margin-bottom:-28px}
-  .model{border-radius:18px;box-shadow:1px 1px 0 #B9D67A,2px 2px 0 #B4D172,3px 3px 0 #AECD69,12px 20px 32px -16px rgba(56,74,10,.2)}
-  .model .d3{left:14px;bottom:14px}
-  .model-face img{filter:brightness(.3) blur(8px)}
-  .models-copy{margin-top:76px}
+  .models{gap:22px}
+  .model{border-radius:18px}
+  .model-shade{filter:blur(3px)}
 }
 .apps .d3{margin:0}
 @media (max-width:1060px){.apps{grid-template-columns:minmax(0,1fr)}}
