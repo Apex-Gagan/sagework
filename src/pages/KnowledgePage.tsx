@@ -3,6 +3,7 @@ import { Link } from '../components/navigation/Link';
 import { CtaPanel } from '../components/shared/CtaPanel';
 import { PageHero } from '../components/shared/PageHero';
 import { SectionBar } from '../components/shared/SectionBar';
+import { SHOW_BOOKS } from '../config/launch';
 import { RESEARCH_SECTIONS } from '../data/navigation';
 import { sectionId } from '../routing/views';
 import { ArticlesSection } from '../sections/knowledge/ArticlesSection';
@@ -38,7 +39,7 @@ export function KnowledgePage() {
       </div>
       <ExplainersSection />
       <ArticlesSection />
-      <BooksSection />
+      {SHOW_BOOKS && <BooksSection />}
       <div className="sec s">
         <div className="wrap">
           <CtaPanel>
