@@ -1,4 +1,4 @@
-import { WhitePaperSeries } from '../../components/research/WhitePaperSeries';
+import { WhitePaperTabs } from '../../components/research/WhitePaperTabs';
 import { sectionId } from '../../routing/views';
 
 /** White Papers: Sagework's own programme. */
@@ -16,7 +16,7 @@ export function WhitePapersSection() {
             and publication status will be clearly identified.
           </p>
         </div>
-        <WhitePaperSeries />
+        <WhitePaperTabs />
       </div>
     </section>
   );

@@ -109,4 +109,9 @@ export const EVIDENCE_SOURCES: EvidenceSource[] = [
     topics: ['Gut microbiome and gut–brain communication'],
     url: 'https://pubmed.ncbi.nlm.nih.gov/30638909/',
   },
+  {
+    text: 'Calories Purchased by Hospital Employees After Implementation of a Cafeteria Traffic Light–Labeling and Choice Architecture Program.',
+    topics: ['Clinical nutrition and food systems'],
+    url: 'https://pubmed.ncbi.nlm.nih.gov/31290988/',
+  },
 ];

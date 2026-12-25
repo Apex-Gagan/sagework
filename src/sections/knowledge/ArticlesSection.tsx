@@ -1,7 +1,9 @@
+import { EntryList } from '../../components/shared/EntryList';
 import { ContentToCome, Pending } from '../../components/shared/Pending';
+import { ARTICLES } from '../../data/articles';
 import { sectionId } from '../../routing/views';
 
-/** Articles & Blogs: the format is set, the pieces are still to be written. */
+/** Articles & Blogs, from data/articles.ts, or a placeholder until there are some. */
 export function ArticlesSection() {
   return (
     <Pending>
@@ -16,11 +18,18 @@ export function ArticlesSection() {
               Plain-language research explanations, analysis of health claims, commentary on new
               findings and perspectives on food, environments and human systems.
             </p>
-            <ContentToCome title="First articles and blogs" owner="content creator">
-              Titles, summaries and publication dates for the launch set.
-            </ContentToCome>
+            {ARTICLES.length === 0 && (
+              <ContentToCome title="First articles and blogs" owner="content creator">
+                Titles, summaries and publication dates for the launch set.
+              </ContentToCome>
+            )}
           </div>
         </div>
+        {ARTICLES.length > 0 && (
+          <div className="wrap" style={{ marginTop: 'clamp(40px,5vw,72px)' }}>
+            <EntryList entries={ARTICLES} />
+          </div>
+        )}
       </section>
     </Pending>
   );

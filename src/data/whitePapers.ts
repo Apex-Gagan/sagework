@@ -103,3 +103,29 @@ export const WISE_SERIES: WhitePaper[] = [
     file: 'white-papers/WISE_White_Paper_07_Website_Edition_ES.docx',
   },
 ];
+
+export interface WhitePaperSeries {
+  key: string;
+  title: string;
+  /** What the series examines, beside its papers. */
+  intro: string;
+  papers: WhitePaper[];
+}
+
+/** The series in White Papers, each with a tab of its own. The first is open to begin with. */
+export const WHITE_PAPER_SERIES: WhitePaperSeries[] = [
+  {
+    key: 'ha',
+    title: 'Human Adaptation Series',
+    intro:
+      'Examines the relationship between human biology and contemporary environments, behaviours and demands.',
+    papers: HUMAN_ADAPTATION_SERIES,
+  },
+  {
+    key: 'wise',
+    title: 'WISE: Women’s Health',
+    intro:
+      'Examines biological transitions across the female life course alongside healthcare, environmental and structural conditions.',
+    papers: WISE_SERIES,
+  },
+];
