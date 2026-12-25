@@ -1,24 +1,17 @@
 import type { PointerEvent } from 'react';
-import advisory from '../../assets/engagement/advisory.webp';
-import partnership from '../../assets/engagement/partnership.webp';
-import project from '../../assets/engagement/project.webp';
-import workshops from '../../assets/engagement/workshops.webp';
 import { Link } from '../../components/navigation/Link';
-import { ENGAGEMENT_MODELS, type EngagementModel } from '../../data/sectors';
+import { ENGAGEMENT_ICONS } from '../../data/engagementIcons';
+import { ENGAGEMENT_MODELS } from '../../data/sectors';
 import { prefersReducedMotion } from '../../lib/motion';
 import { sectionId } from '../../routing/views';
 
-/** The logo's leaf, arranged as each model works. */
-const LEAVES: Record<EngagementModel['shape'], string> = {
-  /** one leaf, complete */
-  project,
-  /** the same leaf, again and again */
-  advisory,
-  /** a circle of leaves */
-  workshops,
-  /** two different leaves, crossed */
-  partnership,
-};
+function Layer({ className, d }: { className: string; d: string }) {
+  return (
+    <svg className={className} viewBox="0 0 256 256" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
 
 /** Turns a card towards the mouse. The angles are read by `.model` in site.css. */
 function lean(event: PointerEvent<HTMLLIElement>) {
@@ -47,9 +40,10 @@ export function EngagementSection() {
             <li key={name} onPointerMove={lean} onPointerLeave={settle}>
               <div className="model">
                 <div className="model-face">
-                  <img src={LEAVES[shape]} alt="" loading="lazy" decoding="async" />
+                  <Layer className="model-shade" d={ENGAGEMENT_ICONS[shape].line} />
                 </div>
-                <img src={LEAVES[shape]} alt="" loading="lazy" decoding="async" />
+                <Layer className="model-tint" d={ENGAGEMENT_ICONS[shape].tint} />
+                <Layer className="model-line" d={ENGAGEMENT_ICONS[shape].line} />
                 <h3 className="d3">{name}</h3>
               </div>
             </li>
