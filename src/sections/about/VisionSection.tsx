@@ -1,12 +1,13 @@
-import type { ReactNode } from 'react';
-import { BranchDrawing } from '../../components/shared/Flora';
-import { useInView } from '../../lib/useInView';
+import film from '../../assets/plants/vision.mp4';
+import still from '../../assets/plants/vision.webp';
+import tallFilm from '../../assets/plants/vision-tall.mp4';
+import tallStill from '../../assets/plants/vision-tall.webp';
+import { GrowthFilm } from '../../components/shared/GrowthFilm';
 import { sectionId } from '../../routing/views';
-import { GROUND, MISSION, PHILOSOPHY, WIDTH, type Plant } from './visionPlants';
 
 /**
- * Vision & Philosophy: the vision is the open sky, and the mission and the philosophy are in the
- * ground under it, each with what grows from it.
+ * Vision & Philosophy: one picture over the mission and the philosophy. On the mission's side a
+ * seed becomes a tree; on the philosophy's, the tree's own seeds come up as saplings.
  */
 export function VisionSection() {
   return (
@@ -18,43 +19,30 @@ export function VisionSection() {
           A future in which the systems that shape human life support health, resilience and
           meaningful performance.
         </p>
+        <GrowthFilm
+          className="vision-film"
+          wide={{ still, film }}
+          tall={{ still: tallStill, film: tallFilm }}
+          alt="A seed in the soil, a sprout, a sapling and a grown tree, whose seeds come up as new saplings."
+        />
         <div className="grounds">
-          <Ground title="Our mission" plants={MISSION}>
-            To help organisations translate evidence about human needs into environments, strategies
-            and everyday practices that people can use and sustain.
-          </Ground>
-          <Ground title="Our philosophy" plants={PHILOSOPHY}>
-            People and organisations should be able to thrive together. We bring scientific rigour,
-            sensitivity to human experience and accountability for implementation to every
-            engagement.
-          </Ground>
+          <div>
+            <h2 className="d3">Our mission</h2>
+            <p className="lede">
+              To help organisations translate evidence about human needs into environments,
+              strategies and everyday practices that people can use and sustain.
+            </p>
+          </div>
+          <div>
+            <h2 className="d3">Our philosophy</h2>
+            <p className="lede">
+              People and organisations should be able to thrive together. We bring scientific
+              rigour, sensitivity to human experience and accountability for implementation to every
+              engagement.
+            </p>
+          </div>
         </div>
       </div>
     </section>
-  );
-}
-
-interface GroundProps {
-  title: string;
-  plants: Plant[];
-  children: ReactNode;
-}
-
-/** The drawing ends at ground level; its roots run on into the soil, above the words. */
-function Ground({ title, plants, children }: GroundProps) {
-  const [ref, seen] = useInView<HTMLDivElement>(0.4);
-
-  return (
-    <div className={seen ? 'ground flora seen' : 'ground flora'} ref={ref}>
-      <svg viewBox={`0 0 ${WIDTH} ${GROUND}`} aria-hidden="true">
-        {plants.map((plant, i) => (
-          <BranchDrawing key={i} {...plant} />
-        ))}
-      </svg>
-      <div className="soil">
-        <h2 className="d3">{title}</h2>
-        <p className="lede">{children}</p>
-      </div>
-    </div>
   );
 }

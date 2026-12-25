@@ -41,7 +41,7 @@ export const SECTORS: Sector[] = [
 /** The formats a piece of work can take. */
 export interface EngagementModel {
   name: string;
-  /** How it runs over time, for the drawing beside it. */
+  /** How it runs over time, for the picture beside it. */
   shape: 'project' | 'advisory' | 'workshops' | 'partnership';
 }
 

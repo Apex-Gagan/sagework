@@ -1,55 +1,34 @@
+import leafAqua from '../../assets/plants/leaf-aqua.webp';
+import leafAmber from '../../assets/plants/leaf-amber.webp';
+import leafSage from '../../assets/plants/leaf-sage.webp';
+import maskAmber from '../../assets/plants/triad-amber.webp';
+import maskAqua from '../../assets/plants/triad-aqua.webp';
+import maskSage from '../../assets/plants/triad-sage.webp';
+import film from '../../assets/plants/triad.mp4';
+import still from '../../assets/plants/triad.webp';
+import tallFilm from '../../assets/plants/triad-tall.mp4';
+import tallStill from '../../assets/plants/triad-tall.webp';
 import { TRIAD } from '../../data/triad';
-import { useInView } from '../../lib/useInView';
-import { BranchDrawing, LeafDrawing, type Tone } from './Flora';
-import { growTree, type Tree } from './growTree';
+import { GrowthFilm } from './GrowthFilm';
 
-/** Wide enough for a domain over each branch. */
-const WIDE = growTree({
-  width: 1312,
-  height: 620,
-  tips: [
-    { x: 226, y: 104 },
-    { x: 656, y: 104 },
-    { x: 1086, y: 104 },
-  ],
-  trunk: 150,
-  strand: 15,
-  leaf: 122,
-  spacing: 34,
-});
-
-/** Phones: the tree alone, with the domains listed under it. */
-const NARROW = growTree({
-  width: 360,
-  height: 400,
-  tips: [
-    { x: 62, y: 82 },
-    { x: 180, y: 56 },
-    { x: 298, y: 82 },
-  ],
-  trunk: 104,
-  strand: 7.5,
-  leaf: 58,
-  spacing: 19,
-});
-
-const TONES: Tone[] = ['sage', 'aqua', 'amber'];
+/** Each domain's branch: its colour, one of its leaves, and the part of the picture it covers. */
+const BRANCHES = [
+  { tone: 'sage', leaf: leafSage, mask: maskSage },
+  { tone: 'aqua', leaf: leafAqua, mask: maskAqua },
+  { tone: 'amber', leaf: leafAmber, mask: maskAmber },
+];
 
 /**
- * The three domains as the branches of one tree. It grows from the root when it comes into view;
- * pointing at a domain, or at its branch, brings that branch forward. `long` adds what each covers.
+ * The three domains as one tree: three stems wound into a trunk, each opening into its own branch.
+ * Pointing at a domain fades the other two, stem and all. `long` adds what each domain covers.
  */
 export function TriadTree({ variant }: { variant: 'short' | 'long' }) {
-  const [ref, seen] = useInView<HTMLDivElement>(0.3);
-
   return (
-    <div className={seen ? 'tree flora seen' : 'tree flora'} ref={ref}>
+    <div className="tree">
       <ul>
         {TRIAD.map((domain, i) => (
-          <li key={domain.name} className={TONES[i]}>
-            <svg viewBox="-12 -24 114 48" aria-hidden="true">
-              <LeafDrawing shape={1} />
-            </svg>
+          <li key={domain.name} className={BRANCHES[i].tone}>
+            <img src={BRANCHES[i].leaf} alt="" loading="lazy" />
             <div>
               <h3 className="d3">{domain.name}</h3>
               <p>{domain.phrase}</p>
@@ -58,18 +37,16 @@ export function TriadTree({ variant }: { variant: 'short' | 'long' }) {
           </li>
         ))}
       </ul>
-      <TreeDrawing tree={WIDE} className="tree-wide" />
-      <TreeDrawing tree={NARROW} className="tree-narrow" />
+      <GrowthFilm
+        className="tree-film"
+        wide={{ still, film }}
+        tall={{ still: tallStill, film: tallFilm }}
+        alt=""
+      >
+        {BRANCHES.map(({ tone, mask }) => (
+          <span key={tone} className={`veil ${tone}`} style={{ maskImage: `url("${mask}")` }} />
+        ))}
+      </GrowthFilm>
     </div>
-  );
-}
-
-function TreeDrawing({ tree, className }: { tree: Tree; className: string }) {
-  return (
-    <svg className={className} viewBox={`0 0 ${tree.width} ${tree.height}`} aria-hidden="true">
-      {tree.branches.map((branch, i) => (
-        <BranchDrawing key={i} branch={branch} tone={TONES[i]} />
-      ))}
-    </svg>
   );
 }
