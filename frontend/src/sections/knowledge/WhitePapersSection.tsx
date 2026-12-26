@@ -4,7 +4,7 @@ import { sectionId } from '../../routing/views';
 /** White Papers: Sagework's own programme. */
 export function WhitePapersSection() {
   return (
-    <section id={sectionId('knowledge', 'white-papers')} className="anchor sec paper">
+    <section id={sectionId('knowledge', 'white-papers')} className="anchor sec bg-paper">
       <div className="wrap">
         <div className="head">
           <div>

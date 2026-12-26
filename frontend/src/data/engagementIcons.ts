@@ -1,4 +1,4 @@
-import type { EngagementModel } from './sectors';
+import type { EngagementModel } from './content';
 
 /**
  * How thick every line is. It is the bullseye's own weight, taken like its rings from the SAGE OS
@@ -7,7 +7,7 @@ import type { EngagementModel } from './sectors';
 export const ICON_LINE = 19.7;
 
 /** An icon for each engagement model, drawn the way that bullseye is: one colour, one line weight. */
-export const ENGAGEMENT_ICONS: Record<EngagementModel['shape'], string> = {
+export const ENGAGEMENT_ICONS: Record<EngagementModel['icon'], string> = {
   /** the bullseye itself */
   project:
     'M25.8 128a102.2 102.2 0 1 0 204.4 0a102.2 102.2 0 1 0 -204.4 0zM69.4 128a58.6 58.6 0 1 0 117.2 0a58.6 58.6 0 1 0 -117.2 0zM110.1 128a17.9 17.9 0 1 0 35.8 0a17.9 17.9 0 1 0 -35.8 0z',

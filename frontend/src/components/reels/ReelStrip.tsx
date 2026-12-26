@@ -9,7 +9,8 @@ import {
   type PointerEvent,
   type ReactNode,
 } from 'react';
-import { reelEmbedUrl, reelLength, type Reel } from '../../data/reels';
+import type { Reel } from '../../data/content';
+import { reelEmbedUrl, reelLength } from '../../data/reels';
 import { imageUrl } from '../../lib/imageUrl';
 import { prefersReducedMotion } from '../../lib/motion';
 
@@ -329,7 +330,7 @@ export function ReelStrip({ reels, onOpen, paused = false, children }: ReelStrip
   };
 
   return (
-    <div className="reels">
+    <div className="relative mt-[clamp(28px,3.6vw,52px)]">
       <div
         ref={stageRef}
         className={dragging ? 'reels-track dragging' : 'reels-track'}
@@ -399,9 +400,9 @@ export function ReelStrip({ reels, onOpen, paused = false, children }: ReelStrip
           );
         })}
       </div>
-      <div className="reels-foot">
+      <div className="relative z-2 mt-[clamp(40px,4vw,56px)] flex flex-col items-center gap-4">
         {children}
-        <p className="reels-count">
+        <p className="m-0 text-[.72rem] font-medium tracking-[.2em] text-muted uppercase tabular-nums">
           Reel {pad((front % count) + 1)} / {pad(count)}
         </p>
       </div>

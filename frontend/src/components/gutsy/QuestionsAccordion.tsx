@@ -1,10 +1,10 @@
-import { QUESTIONS } from '../../data/questions';
+import { CONTENT } from '../../data/content';
 import { AccordionItem } from '../shared/Accordion';
 
 export function QuestionsAccordion() {
   return (
     <div className="acc">
-      {QUESTIONS.map(({ topic, question, answer }, i) => (
+      {CONTENT.questions.map(({ topic, question, answer }, i) => (
         <AccordionItem
           key={topic}
           id={`q${i}`}

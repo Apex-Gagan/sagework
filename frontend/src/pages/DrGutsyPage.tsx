@@ -20,7 +20,7 @@ export function DrGutsyPage() {
       <GutHealth />
       <GutsyMethod />
       <GutsyScientist />
-      <div className="sec s">
+      <div className="sec-s">
         <div className="wrap">
           <CtaPanel>
             <p className="label">Keep questioning</p>
@@ -29,8 +29,8 @@ export function DrGutsyPage() {
               Good health education helps people recognise better questions, understand the evidence
               and see where context changes the interpretation.
             </p>
-            <div className="row mt">
-              <Link to="dr-gutsy" section="questions" className="btn btn-light">
+            <div className="flex flex-wrap items-center gap-3 mt-8">
+              <Link to="dr-gutsy" section="questions" className="btn btn-ink">
                 Explore the questions <span className="arr">↑</span>
               </Link>
             </div>

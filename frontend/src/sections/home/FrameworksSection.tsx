@@ -7,7 +7,7 @@ import { TriadTree } from '../../components/shared/TriadTree';
 export function FrameworksSection() {
   return (
     <>
-      <div className="sec paper">
+      <div className="sec bg-paper">
         <div className="wrap">
           <div className="head">
             <div>
@@ -18,7 +18,7 @@ export function FrameworksSection() {
               The SAGE Triad <span className="arr">→</span>
             </Link>
           </div>
-          <Media id="triad-film" className="triad-film" />
+          <Media id="triad-film" className="mt-[clamp(8px,2vw,24px)] mb-[clamp(32px,4vw,56px)] rounded-panel max-md:rounded-card" />
           <TriadTree variant="short" />
         </div>
       </div>

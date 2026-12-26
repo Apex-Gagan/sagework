@@ -1,0 +1,105 @@
+# Sagework website
+
+- `frontend/`: the site itself, in React, TypeScript and Tailwind CSS (built by Vite).
+- `backend/`: Django. It answers every address, puts the content in each page, serves the API and
+  keeps the forms.
+- The content and the form submissions are in a Neon Postgres database, read and written with plain
+  SQL. Django's ORM is not used, so there are no models, migrations or Django admin.
+
+## Setting up
+
+You need Python 3.13 and Node 22 or later. Copy `.env.example` to `.env` and fill it in, then:
+
+```powershell
+python -m venv backend/.venv
+```
+
+```powershell
+backend/.venv/Scripts/python -m pip install -r backend/requirements.txt
+```
+
+```powershell
+npm --prefix frontend ci
+```
+
+```powershell
+python backend/manage.py setup_database
+```
+
+The last one creates the tables that are missing and fills only those, from
+`backend/database/starting_content.json`. It never touches a table that is already there.
+
+## Working on it
+
+Run both, each in its own terminal, and open http://localhost:5173. Edits to React show at once.
+
+```powershell
+python backend/manage.py runserver 8000
+```
+
+```powershell
+npm --prefix frontend run dev
+```
+
+`manage.py` finds `backend/.venv` by itself, so nothing has to be activated first.
+
+Django alone, on any port, shows the last build, as the live site would. From cmd, for example:
+
+```bat
+cd backend
+python manage.py runserver 7002
+```
+
+Then open http://localhost:7002. (Live editing on 5173 expects Django on 8000.) To make a new build:
+
+```powershell
+npm --prefix frontend run build
+```
+
+(The `overrides` in `frontend/package.json` only work around an npm bug: without them `npm ci` rejects
+the lock file. Nothing in the site uses those two packages.)
+
+Tests, which need no database:
+
+```powershell
+python backend/manage.py test api config content enquiries pages
+```
+
+## Changing the content
+
+Edit the rows in Neon's own table editor (console.neon.tech, Tables). The site shows a change within
+about a minute. `backend/database/schema.sql` says what each table and column is for.
+
+| Table | What it holds |
+| --- | --- |
+| `publications`, `thesis` | Academic research |
+| `white_paper_series`, `white_papers` | White papers |
+| `evidence_topics`, `evidence_sources` | Evidence library |
+| `articles`, `news`, `podcasts`, `reels` | Articles and blogs, news, podcast, Instagram reels |
+| `services`, `sectors`, `engagement_models`, `applications` | What we do |
+| `questions` | DrGutsy's questions |
+| `social_links`, `site_settings` | Social accounts; which unfinished parts are shown |
+| `enquiries`, `article_requests` | What visitors sent: the contact form and "Read full article" |
+
+## Security
+
+- Every address under `/api/` answers only a request with the header
+  `Authorization: Bearer <API_TOKEN>`; anything else gets 401.
+- The token stays on the server. Whatever a browser loads, anyone can read, so the pages never
+  hold it: Django puts the content in the page itself, and the forms are posted to `/forms/…`, where
+  Django adds the token and passes them on (`backend/api/access.py`). That address accepts only
+  forms sent from the site's own pages.
+- Never use the token in React, in a phone app or in any page: only from another server.
+- Vite does not read `.env` at all, and `backend/api/tests.py` fails if a secret ever turns up in a
+  page, an answer, an error or the built app.
+- To change the token, change it in `.env` and in the hosting project, and restart.
+
+## Going live on Vercel
+
+`vercel.json` holds the settings, so leave **Root Directory** empty. Give the project `DATABASE_URL`,
+`API_TOKEN` and `VITE_MEDIA_BASE_URL`. `DEBUG` is not needed there, and has no effect if it is set:
+a live server always runs with it off (`backend/config/wsgi.py`).
+
+Before launch, add a rate limit for `POST /forms/*` in the host's firewall: the forms are open to
+every visitor, so a script could otherwise fill the tables. The Privacy Notice also has to say that
+what is sent is kept.

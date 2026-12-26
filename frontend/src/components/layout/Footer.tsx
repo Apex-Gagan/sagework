@@ -48,27 +48,32 @@ const LEGAL: FooterLink[] = [
   { label: 'Sitemap', to: 'sitemap' },
 ];
 
+const TITLE = 'mb-3.5 text-[.78rem] font-medium tracking-[.08em] text-muted uppercase';
+const LIST = 'grid gap-2.5 text-[.94rem]';
+const LINK = 'hover:text-forest';
+
 const shown = (link: FooterLink) => SHOW_PENDING_CONTENT || !link.pending;
 
 export function Footer() {
   return (
-    <footer>
+    <footer className="border-t border-line pt-20">
       <div className="wrap">
-        <div className="fgrid fgrid-6">
-          <div>
-            <p className="d3" style={{ maxWidth: '22ch' }}>
-              Sagework: <span className="nobr">Evidence-led</span> advisory and human systems
+        {/* the link columns take only the width they need, so the social icons stay on one row */}
+        <div className="grid grid-cols-[minmax(290px,1fr)_repeat(5,max-content)] gap-8 gap-x-[clamp(28px,4vw,64px)] max-[1181px]:grid-cols-5 max-[1181px]:gap-x-8 max-[981px]:grid-cols-3 max-sm:grid-cols-2">
+          <div className="min-w-0 max-[1181px]:col-span-full">
+            <p className="d3 max-w-[22ch]">
+              Sagework: <span className="whitespace-nowrap">Evidence-led</span> advisory and human systems
               design.
             </p>
             <SocialLinks />
           </div>
           {QUICK_LINKS.map(({ title, links }) => (
-            <div key={title}>
-              <h5>{title}</h5>
-              <ul>
+            <div key={title} className="min-w-0">
+              <h5 className={TITLE}>{title}</h5>
+              <ul className={LIST}>
                 {links.map(({ label, to, section }) => (
                   <li key={label}>
-                    <Link to={to} section={section}>
+                    <Link to={to} section={section} className={LINK}>
                       {label}
                     </Link>
                   </li>
@@ -76,33 +81,36 @@ export function Footer() {
               </ul>
             </div>
           ))}
-          <div>
-            <h5>Connect</h5>
-            <ul>
+          <div className="min-w-0 max-sm:col-span-full">
+            <h5 className={TITLE}>Connect</h5>
+            <ul className={LIST}>
               <li>
-                <a href="mailto:connect@sagework.in">connect@sagework.in</a>
+                <a href="mailto:connect@sagework.in" className={LINK}>connect@sagework.in</a>
               </li>
               <li>
                 <a
                   href="https://www.researchgate.net/profile/Shruti-Pai-3"
                   target="_blank"
                   rel="noopener"
+                  className={LINK}
                 >
                   ResearchGate ↗
                 </a>
               </li>
               <li>
-                <Link to="contact">Contact Us</Link>
+                <Link to="contact" className={LINK}>
+                  Contact Us
+                </Link>
               </li>
             </ul>
           </div>
         </div>
-        <div className="bigmark brand-logo" role="img" aria-label="sagework"></div>
-        <div className="copy">
+        <div className="brand-logo mt-14 mb-3 w-full" role="img" aria-label="sagework"></div>
+        <div className="mt-6 flex flex-wrap justify-between gap-4 border-t border-line py-6 text-[.82rem] text-muted">
           <span>© 2026 Sagework. All rights reserved.</span>
-          <nav className="legal" aria-label="Legal">
+          <nav className="flex flex-wrap gap-x-4.5 gap-y-1.5" aria-label="Legal">
             {LEGAL.filter(shown).map(({ label, to }) => (
-              <Link key={label} to={to}>
+              <Link key={label} to={to} className={LINK}>
                 {label}
               </Link>
             ))}

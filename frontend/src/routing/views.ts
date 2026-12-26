@@ -1,21 +1,19 @@
-import { SHOW_PENDING_CONTENT } from '../config/launch';
+import { ADDRESSES } from '../data/content';
 
-export const VIEWS = [
-  'home',
-  'about',
-  'approach',
-  'what-we-do',
-  'knowledge',
-  'dr-gutsy',
-  'news',
-  'contact',
-  'privacy',
-  'terms',
-  'disclaimer',
-  'sitemap',
-] as const;
-
-export type ViewName = (typeof VIEWS)[number];
+/** The site's pages, by the names Django gives them (backend/pages/site.py). */
+export type ViewName =
+  | 'home'
+  | 'about'
+  | 'approach'
+  | 'what-we-do'
+  | 'knowledge'
+  | 'dr-gutsy'
+  | 'news'
+  | 'contact'
+  | 'privacy'
+  | 'terms'
+  | 'disclaimer'
+  | 'sitemap';
 
 export interface Route {
   view: ViewName;
@@ -23,31 +21,22 @@ export interface Route {
   section?: string;
 }
 
-/** Addresses from the earlier site structure, so old links still land in the right place. */
-const MOVED: Record<string, Route> = {
-  discover: { view: 'about' },
-  founder: { view: 'about', section: 'hero' },
-  senses: { view: 'about', section: 'five-senses' },
-  gutsy: { view: 'dr-gutsy' },
-  research: { view: 'knowledge' },
-  work: { view: 'what-we-do' },
-  initiatives: { view: 'dr-gutsy' },
-};
+/**
+ * Every address on the site, as Django serves them. Moving from page to page happens in the browser
+ * and has to follow the same tables.
+ */
+export interface Addresses {
+  /** The pages that can be opened: unreleased ones are missing while pending content is hidden. */
+  pages: Partial<Record<ViewName, { path: string; title: string }>>;
+  /** Pages of the earlier site, and what took their place. */
+  moved: Record<string, Required<Route>>;
+  /** Sections that have moved to another page, by their old address, `page#section`. */
+  movedSections: Record<string, Required<Route>>;
+}
 
-/** Sections that have moved to another page, by their old address, `page#section`. */
-const MOVED_SECTIONS: Record<string, Route> = {
-  'approach#adaptation-gap': { view: 'about', section: 'adaptation-gap' },
-  'approach#five-senses': { view: 'about', section: 'five-senses' },
-};
+const isViewName = (value: string): value is ViewName => value in ADDRESSES.pages;
 
-/** Pages with no approved content yet. With pending content hidden, they lead home. */
-export const UNRELEASED: readonly ViewName[] = ['news', 'privacy', 'terms', 'disclaimer'];
-
-const isViewName = (value: string): value is ViewName =>
-  (VIEWS as readonly string[]).includes(value) &&
-  (SHOW_PENDING_CONTENT || !UNRELEASED.includes(value as ViewName));
-
-const pagePath = (view: ViewName) => (view === 'home' ? '/' : `/${view}`);
+const pagePath = (view: ViewName) => ADDRESSES.pages[view]?.path ?? '/';
 
 /** The address of a page or of a section in it: `/about`, `/about#founder`; home is `/`. */
 export const routePath = ({ view, section }: Route) =>
@@ -56,41 +45,27 @@ export const routePath = ({ view, section }: Route) =>
 /** The DOM id of a section, e.g. `about-founder`. */
 export const sectionId = (view: ViewName, section: string) => `${view}-${section}`;
 
-const TITLES: Record<ViewName, string> = {
-  home: '',
-  about: 'About',
-  approach: 'Our Approach',
-  'what-we-do': 'What We Do',
-  knowledge: 'Knowledge',
-  'dr-gutsy': 'DrGutsy',
-  news: 'News & Media',
-  contact: 'Contact',
-  privacy: 'Privacy Notice',
-  terms: 'Terms of Use',
-  disclaimer: 'Disclaimer',
-  sitemap: 'Sitemap',
-};
-
 /** The browser tab title of a page. */
-export const pageTitle = (view: ViewName) =>
-  TITLES[view] ? `${TITLES[view]} · Sagework` : 'Sagework';
+export const pageTitle = (view: ViewName) => ADDRESSES.pages[view]?.title ?? 'Sagework';
 
+/** Where a page and section named in the address bar are now, or null if they never were. */
 function resolve(page: string, section: string | undefined): Route | null {
   if (!page) return { view: 'home' };
-  if (isViewName(page)) return MOVED_SECTIONS[`${page}#${section}`] ?? { view: page, section };
-  const moved = MOVED[page];
-  if (!moved) return null;
-  return section ? { ...moved, section } : moved;
+  if (isViewName(page)) {
+    return ADDRESSES.movedSections[`${page}#${section}`] ?? { view: page, section };
+  }
+  const moved = ADDRESSES.moved[page];
+  return moved ? { view: moved.view, section: section || moved.section || undefined } : null;
 }
 
 /**
- * Reads the address bar: `/about` is a page, `/about#founder` a section within it. Addresses of
- * the old hash router (`/#about/founder`), old page names and `/about/founder` are rewritten in
- * place to the current form; anything unknown is home.
+ * Reads the address bar: `/about` is a page, `/about#founder` a section within it. Django has
+ * already led old pages to where they are now; what follows a `#` never reaches it, so sections that
+ * have moved and addresses of the old hash router (`/#about/founder`) are rewritten here.
  */
 export function routeFromLocation(): Route {
   const { pathname, search, hash } = window.location;
-  const [page = '', inner] = pathname.split('/').filter(Boolean);
+  const page = pathname.slice(1);
   const fragment = hash.slice(1);
   let route: Route;
   if (!page && fragment) {
@@ -98,7 +73,7 @@ export function routeFromLocation(): Route {
     const [oldPage = '', oldSection] = fragment.split('/');
     route = resolve(oldPage, oldSection || undefined) ?? { view: 'home' };
   } else {
-    route = resolve(page, inner || fragment || undefined) ?? { view: 'home' };
+    route = resolve(page, fragment || undefined) ?? { view: 'home' };
   }
   const path = pagePath(route.view);
   const section = route.section ? `#${route.section}` : '';

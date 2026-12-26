@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { SOCIAL_LINKS, type SocialNetwork } from '../../data/social';
+import { CONTENT, type SocialNetwork } from '../../data/content';
 import { prefersReducedMotion } from '../../lib/motion';
 
 /** Brand marks on a 24 × 24 grid, drawn in the current colour. */
@@ -90,7 +90,7 @@ export function SocialLinks() {
 
   return (
     <ul ref={listRef} className={waiting ? 'soc waiting' : 'soc'} aria-label="Follow us">
-      {SOCIAL_LINKS.map(({ network, name, account, url }, index) => (
+      {CONTENT.socialLinks.map(({ network, name, account, url }, index) => (
         <li key={network} style={{ '--i': index } as CSSProperties}>
           <a
             className={`soc-link soc-${network}`}

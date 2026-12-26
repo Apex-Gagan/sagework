@@ -1,6 +1,6 @@
-import { PUBLICATIONS, type PublicationKind } from '../../data/publications';
+import { CONTENT, type Publication } from '../../data/content';
 
-const GROUPS: { kind: PublicationKind; title: string; link: string }[] = [
+const GROUPS: { kind: Publication['kind']; title: string; link: string }[] = [
   { kind: 'peer', title: 'Peer-reviewed publications', link: 'Read the publication ↗' },
   { kind: 'pre', title: 'Preprint manuscripts', link: 'View the manuscript ↗' },
 ];
@@ -8,21 +8,21 @@ const GROUPS: { kind: PublicationKind; title: string; link: string }[] = [
 /** Journal publications, with preprints listed apart from peer-reviewed work. */
 export function PublicationsList() {
   return (
-    <div className="pub-groups">
+    <div>
       {GROUPS.map(({ kind, title, link }) => {
-        const items = PUBLICATIONS.filter((publication) => publication.kind === kind);
+        const items = CONTENT.publications.filter((publication) => publication.kind === kind);
         return (
-          <div className="pub-group" key={kind}>
-            <h3 className="pub-group-title">
-              {title} <span className="grey">({items.length})</span>
+          <div className="not-first:mt-[clamp(48px,6vw,80px)]" key={kind}>
+            <h3 className="mb-4.5 font-display text-[1.3rem] font-medium tracking-[-.02em]">
+              {title} <span className="text-muted">({items.length})</span>
             </h3>
-            <div style={{ borderTop: '1px solid var(--line)' }}>
+            <div className="border-t border-line">
               {items.map(({ year, title: name, journal, summary, url }) => (
                 <article className="lrow" key={name}>
                   <span className="yr">{year}</span>
                   <div>
                     <span className="j">{journal}</span>
-                    <h4 className="lrow-title">{name}</h4>
+                    <h4>{name}</h4>
                     <p>{summary}</p>
                     <a className="ul" href={url} target="_blank" rel="noopener">
                       {link}

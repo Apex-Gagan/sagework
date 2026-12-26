@@ -48,7 +48,7 @@ function measureShown<T>(page: HTMLElement, measure: () => T): T {
  * banner stacks the name above the portrait, the logo keeps its own size.
  *
  * This measures them all and sets --fb-logo-x, --fb-logo-s and --fb-nav-x on the root, with the
- * class fb-logo; media.css moves and scales the logo and the menu, and puts them back once the page
+ * class fb-logo; founder-banner.css moves and scales the logo and the menu, and puts them back once the page
  * scrolls. Positions are taken in the header's own coordinates, from offsetLeft, which transforms
  * do not change.
  */

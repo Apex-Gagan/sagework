@@ -15,25 +15,25 @@ const TAGS = [
 export function GutsyHero() {
   return (
     <>
-      <div className="hero">
-        <div className="wrap two" style={{ alignItems: 'center' }}>
-          <div style={{ gridColumn: '1 / span 7' }}>
+      <div className="pt-[clamp(40px,5vw,72px)] pb-[clamp(56px,7vw,100px)]">
+        <div className="wrap two items-center">
+          <div className="col-[1/span_7]">
             <p className="label">
               <span>
-                Our initiatives · <span className="keep-case">DrGutsy</span>
+                Our initiatives · <span className="normal-case">DrGutsy</span>
               </span>
             </p>
             <h1 className="d1">Women’s health, understood through science.</h1>
-            <p className="lede">
+            <p className="lede mt-7">
               DrGutsy is Sagework’s women’s health education initiative, created by Dr Shruti Pai to
               help women understand their biology, ask informed questions and navigate the
               transitions of life with confidence.
             </p>
-            <p className="grey">
+            <p className="text-muted">
               The DrGutsy character brings curiosity, empathy and scientific rigour to conversations
               about hormonal health, fertility, maternal health, midlife and the gut microbiome.
             </p>
-            <div className="row mt">
+            <div className="flex flex-wrap items-center gap-3 mt-8">
               <Link to="dr-gutsy" section="questions" className="btn btn-dark">
                 Explore the questions <span className="arr">↓</span>
               </Link>
@@ -42,15 +42,21 @@ export function GutsyHero() {
               </Link>
             </div>
           </div>
-          <div className="gutsy-art" style={{ gridColumn: '8 / span 5' }}>
-            <Media id="gutsy-character" placeholder />
+          <div className="col-[8/span_5]">
+            <Media
+              id="gutsy-character"
+              placeholder
+              className="h-auto w-full rounded-panel bg-paper max-lg:mt-7"
+            />
           </div>
         </div>
       </div>
-      <div className="wrap" style={{ paddingBottom: 'clamp(48px,6vw,80px)' }}>
-        <div className="tags" style={{ margin: 0 }}>
+      <div className="wrap pb-[clamp(48px,6vw,80px)]">
+        <div className="flex flex-wrap gap-2">
           {TAGS.map((tag) => (
-            <span key={tag}>{tag}</span>
+            <span key={tag} className="rounded-full bg-paper px-3.5 py-2 text-[.9rem]">
+              {tag}
+            </span>
           ))}
         </div>
       </div>

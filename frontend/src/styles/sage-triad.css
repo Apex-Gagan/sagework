@@ -1,0 +1,29 @@
+/* ---------- plants that grow when seen: the SAGE Triad's tree, and the vision's on about ---------- */
+/* film and still are both on white; multiplied, the white takes on the section's background */
+.growth{position:relative;mix-blend-mode:multiply}
+.growth video,.growth img,.veil{position:absolute;inset:0;width:100%;height:100%;display:block}
+.growth img{opacity:0;transition:opacity .7s}
+.growth.grown img{opacity:1}
+
+/* ---------- the SAGE Triad: one tree, a branch for each domain (home and our approach) ---------- */
+.tree ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tree li{padding:0 clamp(12px,2.4vw,40px);text-align:center}
+.tree li img{display:none}
+.tree .d3{margin-bottom:10px;font-size:clamp(1.8rem,3.7vw,3.4rem);letter-spacing:-.04em}
+.tree li p{margin:0 auto;max-width:25ch;font-size:clamp(1rem,1.4vw,1.24rem);line-height:1.4;color:var(--color-ink);text-wrap:balance}
+.tree li .detail{margin-top:12px;max-width:36ch;font-size:.96rem;line-height:1.5;color:var(--color-ink-2)}
+.tree-film{aspect-ratio:1312/700;margin-top:clamp(8px,1.4vw,20px)}
+/* pointing at a domain: the other two fade, each under a veil cut to its branch and its stem */
+.veil{background:#fff;opacity:0;transition:opacity .45s;mask-size:100% 100%;pointer-events:none}
+@media (hover:hover){.tree:has(li.sage:hover) .veil:not(.sage),.tree:has(li.aqua:hover) .veil:not(.aqua),.tree:has(li.amber:hover) .veil:not(.amber){opacity:.76}}
+@media (max-width:760px){
+  .tree{display:flex;flex-direction:column-reverse}
+  .tree-film{aspect-ratio:740/760;width:100%;max-width:460px;margin:0 auto 24px}
+  .veil{display:none}
+  .tree ul{grid-template-columns:minmax(0,1fr);gap:26px}
+  .tree li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:18px;align-items:start;padding:0;text-align:left}
+  .tree li img{display:block;width:58px;height:auto}
+  .tree .d3{margin-bottom:4px;font-size:1.7rem}
+  .tree li p{margin:0;max-width:none}
+  .tree li .detail{margin-top:6px}
+}

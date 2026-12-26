@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@import './components.css' layer(components);
+@import './films.css' layer(components);
+@import './founder-banner.css' layer(components);
+@import './sage-triad.css' layer(components);
+@import './sage-os.css' layer(components);
+@import './engagement-models.css' layer(components);
+@import './reels.css' layer(components);
+@import './gut-journey.css' layer(components);
+@import './social-links.css' layer(components);
+@import './placeholders.css' layer(components);
+
+/* Sagework's colours (Brand guidelines, pp. 12–13) and type. Tailwind's own colours and screen sizes
+   are left out, so that only the brand's can be used. */
+@theme {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-paper: #f3f3ef;
+  --color-paper-2: #e9eae4;
+  --color-line: #e3e4de;
+  --color-ink: #0c0d0b;
+  --color-ink-2: #45473f;
+  --color-muted: #76786f;
+  --color-lime: #9aca28; /* Sage Green: the main colour */
+  --color-forest: #59750b;
+  --color-moss: #c7d99e;
+  --color-aqua: #40b49d; /* Aqua Balance: accent */
+  --color-amber: #edaa1f; /* Golden Amber: accent */
+  --color-cream: #ffeeb3;
+  --color-sand: #ede6d6;
+
+  --font-display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Sizes are set where they are used, with the line height of the text around them. */
+  --text-*: initial;
+  --text-base: 1rem;
+  --spacing: 4px;
+  --radius-card: 22px;
+  --radius-panel: 28px;
+  --default-transition-duration: 0.3s;
+  --default-transition-timing-function: ease;
+
+  /* `max-md:` is up to 760px wide, `lg:` from 901px. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 761px;
+  --breakpoint-lg: 901px;
+  --breakpoint-xl: 1101px; /* the header's full menu */
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: initial;
+  }
+  body {
+    overflow-x: hidden;
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* white behind a phone's status bar */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: env(safe-area-inset-top, 0px);
+    background: #fff;
+  }
+  p {
+    margin-bottom: 1rem;
+    max-width: 64ch;
+  }
+  sup {
+    position: static;
+    top: auto;
+    vertical-align: super;
+    line-height: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  dialog {
+    margin: auto;
+  }
+  /* as browsers show them */
+  ::placeholder {
+    color: #757575;
+  }
+  option,
+  optgroup {
+    padding: revert;
+    font-weight: revert;
+  }
+  ::selection {
+    background: var(--color-moss);
+  }
+  :focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

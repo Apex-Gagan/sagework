@@ -1,0 +1,40 @@
+/* Knowledge: the journey through the gut, told as the page scrolls. --navh is the header's height, set by
+   Header.tsx; --f is how far each step has been read, set by GutJourney.tsx. With reduced motion
+   (is-static) every step is shown at once. */
+
+.gut{position:relative;height:460vh;border-top:1px solid var(--color-line)}
+.gut-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--navh,73px));height:calc(100vh - var(--navh,73px) - env(safe-area-inset-top,0px));display:flex;align-items:center;overflow:hidden}
+.gut-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;width:100%}
+.gut-grid > *{min-width:0}
+.gut-steps{display:grid;margin-top:8px}
+.gstep{grid-area:1 / 1;opacity:0;transform:translateY(14px);transition:opacity .55s var(--ease-soft),transform .55s var(--ease-soft);pointer-events:none}
+.gstep.on{opacity:1;transform:none;pointer-events:auto}
+.gstep .gn{display:block;font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-forest);margin-bottom:12px}
+.gut-prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:36px}
+.gtick{font-size:.78rem;color:var(--color-muted);transition:color .3s}
+.gtick i{display:block;height:2px;background:var(--color-line);margin-bottom:8px;position:relative;overflow:hidden}
+.gtick i::after{content:"";position:absolute;inset:0;background:var(--color-ink);transform:scaleX(var(--f,0));transform-origin:left}
+.gtick.on{color:var(--color-ink)}
+
+.gut.is-static{height:auto}
+.gut.is-static .gut-sticky{position:static;height:auto;padding-block:80px}
+.gut.is-static .gut-steps{gap:28px}
+.gut.is-static .gstep{grid-area:auto;opacity:1;transform:none}
+.gut.is-static .gut-prog{display:none}
+@media (max-width:860px){.gut-grid{grid-template-columns:1fr;gap:8px}.gut-vis{order:-1}.gut-copy .d2{font-size:1.7rem;margin-bottom:6px}.gut-copy .label{margin-bottom:10px}.gut-copy .d3{font-size:1.3rem}.gut-copy p{font-size:.92rem}.gut-prog{margin-top:14px}.gtick{font-size:.7rem}}
+
+/* gut journey: 3D anatomy */
+.ganat{position:relative;height:calc(100vh - var(--navh,73px) - 108px)}
+.ganat-still{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ganat canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;opacity:0;transition:opacity .8s var(--ease-soft)}
+.ganat.ready canvas{opacity:1}
+/* organs fade out at the edges instead of being cut by the canvas */
+.ganat canvas{-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(transparent,#000 7%,#000 92%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ganat-label{position:absolute;z-index:1;transform:translate(10px,-50%);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:500;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
+.ganat.ready .ganat-label.on{opacity:1}
+.ganat-credit{margin:8px 0 0;font-size:.72rem;color:var(--color-muted);text-align:right;max-width:none}
+.ganat-credit a{text-decoration:underline;text-underline-offset:2px}
+.gut.is-static .ganat{height:min(88vh,900px)}
+@media (max-width:860px){.ganat{height:46vh}.gut.is-static .ganat{height:70vh}.ganat-credit{margin-top:4px;font-size:.62rem}.ganat-label{font-size:.72rem;padding:5px 10px}}
+
+@media (max-width:600px){.ganat{height:35vh}.gut.is-static .ganat{height:70vh}}

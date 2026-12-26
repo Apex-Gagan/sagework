@@ -3,13 +3,14 @@ import { GutJourney } from '../../components/home/GutJourney';
 import { useNavigation } from '../../routing/NavigationContext';
 import { sectionId } from '../../routing/views';
 import { SensesExplainer } from './SensesExplainer';
+import { cx } from '../../lib/classes';
 
 /** Visual explainers: long teaching pieces, kept folded away below the research itself. */
 export function ExplainersSection() {
   return (
-    <div className="explainers">
+    <div className="bg-paper pt-[clamp(56px,6vw,90px)]">
       <div className="wrap">
-        <p className="label">Explainers</p>
+        <p className="label m-0 pb-7">Explainers</p>
       </div>
       <Explainer
         section="explainers"
@@ -50,11 +51,11 @@ function Explainer({ section, title, text, children }: ExplainerProps) {
   return (
     <section
       id={id}
-      className={open ? 'explainer acc-item open anchor' : 'explainer acc-item anchor'}
+      className={cx('anchor acc-item border-t border-b-0 border-line', open && 'open')}
     >
-      <div className="wrap">
+      <div className="wrap pt-7 pb-7.5">
         <button
-          className="acc-btn explainer-btn"
+          className="acc-btn grid-cols-[minmax(0,1fr)_40px] p-0"
           aria-expanded={open}
           aria-controls={`${id}-body`}
           aria-describedby={`${id}-text`}
@@ -63,9 +64,13 @@ function Explainer({ section, title, text, children }: ExplainerProps) {
           <span className="at">{title}</span>
           <span className="pm" aria-hidden="true"></span>
         </button>
-        <p id={`${id}-text`}>{text}</p>
+        <p className="mt-1.5 mb-0 max-w-[78ch] pr-14 text-ink-2" id={`${id}-text`}>
+          {text}
+        </p>
       </div>
-      <div id={`${id}-body`}>{open && children}</div>
+      <div className="bg-white" id={`${id}-body`}>
+        {open && children}
+      </div>
     </section>
   );
 }

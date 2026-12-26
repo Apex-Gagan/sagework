@@ -1,0 +1,9 @@
+/* ---------- media placeholders, until Jyoti supplies each section's files ---------- */
+.ph{display:grid;place-content:center;justify-items:center;gap:6px;min-height:120px;padding:20px;text-align:center;border-radius:22px;border:1px dashed #C9CBC2;color:var(--color-muted);background-color:var(--color-paper);background-image:repeating-linear-gradient(135deg,transparent 0 14px,rgba(12,13,11,.035) 14px 15px);overflow:hidden}
+.ph svg{opacity:.8}
+.ph-kind{font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.ph-label{font-size:.84rem;line-height:1.4;color:var(--color-ink-2);max-width:30ch}
+.bg-paper .ph{background-color:#FAFAF7}
+.ph-dark{border:0;color:rgba(255,255,255,.55);background-color:#23261c;background-image:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.035) 14px 15px)}
+.ph-dark .ph-label{color:rgba(255,255,255,.82)}
+.fphoto > .ph{width:100%;height:100%;border:0;border-radius:0}

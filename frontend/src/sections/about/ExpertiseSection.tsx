@@ -20,17 +20,22 @@ export function ExpertiseSection() {
     <section id={sectionId('about', 'expertise')} className="anchor">
       <div className="sec">
         <div className="wrap two">
-          <div className="c-l">
+          <div className="col-[1/span_5]">
             <p className="label">Our expertise</p>
             <h2 className="d2">Multidisciplinary expertise. Practical application.</h2>
             <Link to="knowledge" className="ul">
               The research behind the practice <span className="arr">→</span>
             </Link>
           </div>
-          <div className="c-r">
-            <ul className="ruled">
+          <div className="col-[7/span_6]">
+            <ul className="border-t border-line">
               {DOMAINS.map((domain) => (
-                <li key={domain}>{domain}</li>
+                <li
+                  key={domain}
+                  className="border-b border-line py-5 font-display text-[clamp(1.15rem,1.6vw,1.4rem)] leading-[1.25] font-medium tracking-[-.02em]"
+                >
+                  {domain}
+                </li>
               ))}
             </ul>
           </div>

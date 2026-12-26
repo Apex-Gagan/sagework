@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
-import { reelEmbedUrl, reelUrl, type Reel } from '../../data/reels';
+import type { Reel } from '../../data/content';
+import { reelEmbedUrl, reelUrl } from '../../data/reels';
 import { imageUrl } from '../../lib/imageUrl';
+import { cx } from '../../lib/classes';
 
 interface ReelPlayerProps {
   /** The reel to show; null keeps the player closed. */
@@ -24,7 +26,7 @@ export function ReelPlayer({ reel, onClose }: ReelPlayerProps) {
   return (
     <dialog
       ref={dialogRef}
-      className="reel-player"
+      className="max-h-none max-w-none overflow-visible bg-transparent text-white backdrop:bg-[rgba(8,10,6,.84)] backdrop:backdrop-blur-[6px]"
       aria-label={reel ? `Reel: ${reel.title}` : undefined}
       onClose={onClose}
       onClick={(event) => {
@@ -33,12 +35,30 @@ export function ReelPlayer({ reel, onClose }: ReelPlayerProps) {
       }}
     >
       {reel && (
-        <div className={reel.file ? 'reel-player-box has-video' : 'reel-player-box'}>
-          <div className="reel-player-frame">
+        <div className={cx(
+            'w-(--w)',
+            reel.file
+              ? '[--w:min(420px,92vw,calc((100dvh-120px)*9/16))]'
+              : '[--w:min(400px,92vw,calc((100dvh-330px)/1.25))]',
+          )}
+        >
+          <div 
+            className={cx(
+              'overflow-hidden rounded-[18px]',
+              reel.file ? 'aspect-9/16 bg-[#000]' : 'h-[calc(var(--w)*1.25+208px)] bg-white',
+            )}
+          >
             {reel.file ? (
-              <video src={imageUrl(reel.file)} controls autoPlay playsInline />
+              <video
+                className="size-full"
+                src={imageUrl(reel.file)}
+                controls
+                autoPlay
+                playsInline
+              />
             ) : (
               <iframe
+                className="size-full"
                 src={reelEmbedUrl(reel.code)}
                 title={`Instagram reel: ${reel.title}`}
                 scrolling="no"
@@ -47,13 +67,13 @@ export function ReelPlayer({ reel, onClose }: ReelPlayerProps) {
               />
             )}
           </div>
-          <div className="reel-player-bar">
+          <div className="mt-3.5 flex items-center justify-between gap-4">
             <a className="ul" href={reelUrl(reel.code)} target="_blank" rel="noopener">
               Open on Instagram <span className="arr">↗</span>
             </a>
             <button
               type="button"
-              className="reel-player-close"
+              className="grid size-11 place-items-center rounded-full bg-white/14 text-[1.5rem] leading-none transition-[background,color] hover:bg-lime hover:text-ink"
               aria-label="Close"
               onClick={() => dialogRef.current?.close()}
             >

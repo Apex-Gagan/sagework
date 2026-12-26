@@ -1,4 +1,4 @@
-import type { Entry } from '../../data/entry';
+import type { Entry } from '../../data/content';
 
 const DATE = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -10,7 +10,7 @@ const DATE = new Intl.DateTimeFormat('en-GB', {
 /** Dated links in rows: articles, blog posts, news. */
 export function EntryList({ entries }: { entries: Entry[] }) {
   return (
-    <div style={{ borderTop: '1px solid var(--line)' }}>
+    <div className="border-t border-line">
       {entries.map(({ date, title, source, summary, url }) => (
         <article className="lrow" key={url}>
           <time className="yr" dateTime={date}>

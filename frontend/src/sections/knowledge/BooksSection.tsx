@@ -7,12 +7,12 @@ export function BooksSection() {
     <Pending>
       <section id={sectionId('knowledge', 'books')} className="anchor sec">
         <div className="wrap two">
-          <div className="c-l">
+          <div className="col-[1/span_5]">
             <p className="label">Books &amp; long-form work</p>
             <h2 className="d2">Space to explore the connections.</h2>
           </div>
-          <div className="c-r">
-            <p className="lede" style={{ color: 'var(--ink)' }}>
+          <div className="col-[7/span_6]">
+            <p className="lede text-ink">
               Books and extended writing offer room for deeper explanation, narrative and
               illustration, with clearly identified projects in development.
             </p>

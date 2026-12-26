@@ -32,7 +32,7 @@ export function TriadTree({ variant }: { variant: 'short' | 'long' }) {
             <div>
               <h3 className="d3">{domain.name}</h3>
               <p>{domain.phrase}</p>
-              {variant === 'long' && <p className="grey">{domain.detail}</p>}
+              {variant === 'long' && <p className="detail">{domain.detail}</p>}
             </div>
           </li>
         ))}

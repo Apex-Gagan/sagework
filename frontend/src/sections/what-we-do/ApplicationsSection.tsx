@@ -1,4 +1,4 @@
-import { APPLICATIONS } from '../../data/sectors';
+import { CONTENT } from '../../data/content';
 
 /** SAGE OS in practice: three hypothetical scenarios, labelled as illustrative. */
 export function ApplicationsSection() {
@@ -12,12 +12,12 @@ export function ApplicationsSection() {
           </div>
           <span className="pill pre">Illustrative applications</span>
         </div>
-        <div className="grid g3 apps">
-          {APPLICATIONS.map(({ name, challenge, response }) => (
-            <div className="tile" key={name}>
-              <span className="k">{name}</span>
-              <h3 className="d3">{challenge}</h3>
-              <p>{response}</p>
+        <div className="grid grid-cols-3 gap-4 max-[1061px]:grid-cols-1">
+          {CONTENT.applications.map(({ name, challenge, response }) => (
+            <div className="flex min-w-0 flex-col gap-3.5 rounded-card bg-paper p-7.5 transition-[background] duration-350 hover:bg-paper-2" key={name}>
+              <span className="text-[.78rem] font-medium tracking-[.08em] text-muted uppercase">{name}</span>
+              <h3 className="d3 m-0">{challenge}</h3>
+              <p className="m-0 text-[.95rem] text-ink-2">{response}</p>
             </div>
           ))}
         </div>

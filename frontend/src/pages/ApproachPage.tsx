@@ -14,7 +14,7 @@ export function ApproachPage() {
         title="Identify the gap. Design the response."
         lede="Sagework connects human needs with organisational conditions through the SAGE Triad and SAGE OS."
       >
-        <div className="row mt">
+        <div className="flex flex-wrap items-center gap-3 mt-8">
           <Link to="approach" section="sage-triad" className="btn btn-dark">
             The SAGE Triad <span className="arr">↓</span>
           </Link>
@@ -25,7 +25,7 @@ export function ApproachPage() {
       </PageHero>
       <SageTriadSection />
       <SageOsSection />
-      <div className="sec s">
+      <div className="sec-s">
         <div className="wrap">
           <CtaPanel>
             <p className="label">Work with Sagework</p>
@@ -36,11 +36,11 @@ export function ApproachPage() {
               Explore how sensory conditions can be assessed within your workplace, healthcare
               setting, educational institution or hospitality environment.
             </p>
-            <div className="row mt">
-              <Link to="contact" className="btn btn-light">
+            <div className="flex flex-wrap items-center gap-3 mt-8">
+              <Link to="contact" className="btn btn-ink">
                 Start a Conversation <span className="arr">→</span>
               </Link>
-              <Link to="what-we-do" className="btn btn-ghost-w">
+              <Link to="what-we-do" className="btn btn-ink-line">
                 What we do
               </Link>
             </div>

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { cx } from '../../lib/classes';
 
 interface PageHeroProps {
   label: string;
@@ -19,25 +20,27 @@ interface PageHeroProps {
 export function PageHero({ label, title, lede, children, compact = false, wide = false }: PageHeroProps) {
   return (
     <div
-      className={wide ? 'hero hero-wide' : 'hero'}
-      style={compact ? { paddingBottom: '40px' } : undefined}
+      className={cx(
+        'pt-[clamp(40px,5vw,72px)] [&_.lede+.lede]:mt-[1em]',
+        compact ? 'pb-10' : 'pb-[clamp(56px,7vw,100px)]',
+        // a longer statement: the headline on the left, the introduction level with it on the right
+        wide ? '[&_.lede]:mt-0 [&_.lede]:max-w-none' : '[&_.lede]:mt-7',
+      )}
     >
-      <div className="wrap two" style={{ alignItems: wide ? 'start' : 'end', rowGap: 0 }}>
+      <div className={cx('wrap two gap-y-0', wide ? 'items-start' : 'items-end')}>
         {wide ? (
           <>
-            <p className="label" style={{ gridColumn: '1 / -1' }}>
-              {label}
-            </p>
-            <h1 className="d2 c-l">{title}</h1>
+            <p className="label col-span-full">{label}</p>
+            <h1 className="d2 col-[1/span_5] m-0">{title}</h1>
           </>
         ) : (
-          <div style={{ gridColumn: '1 / span 9' }}>
+          <div className="col-[1/span_9]">
             <p className="label">{label}</p>
             <h1 className="d1">{title}</h1>
           </div>
         )}
         {(lede || children) && (
-          <div className={wide ? 'c-r' : undefined} style={wide ? undefined : { gridColumn: '1 / span 6' }}>
+          <div className={wide ? 'col-[7/span_6] max-lg:mt-7' : 'col-[1/span_6]'}>
             {lede && <p className="lede">{lede}</p>}
             {children}
           </div>

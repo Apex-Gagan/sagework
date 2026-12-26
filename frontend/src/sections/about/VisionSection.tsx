@@ -11,31 +11,32 @@ import { sectionId } from '../../routing/views';
  */
 export function VisionSection() {
   return (
-    <section id={sectionId('about', 'vision')} className="anchor sec paper vision">
+    <section id={sectionId('about', 'vision')} className="anchor sec overflow-x-clip bg-paper">
       <div className="wrap">
         <p className="label">Vision &amp; Philosophy</p>
-        <h2 className="h4">Our vision</h2>
-        <p className="d2">
+        <h2 className="h4 mb-3.5 text-forest">Our vision</h2>
+        <p className="d2 m-0 max-w-[24ch]">
           A future in which the systems that shape human life support health, resilience and
           meaningful performance.
         </p>
+        {/* wider than the column, so that the plants span the column and the soil runs on past it */}
         <GrowthFilm
-          className="vision-film"
+          className="mt-[clamp(8px,2vw,32px)] -ml-[23%] aspect-[2000/710] w-[146%] max-md:mt-2 max-md:-ml-6 max-md:aspect-square max-md:w-[calc(100%+48px)]"
           wide={{ still, film }}
           tall={{ still: tallStill, film: tallFilm }}
           alt="A seed in the soil, a sprout, a sapling and a grown tree, whose seeds come up as new saplings."
         />
-        <div className="grounds">
+        <div className="mt-[clamp(4px,1vw,16px)] grid grid-cols-2 gap-x-[clamp(32px,6vw,96px)] max-md:mt-0 max-md:grid-cols-1 max-md:gap-9">
           <div>
             <h2 className="d3">Our mission</h2>
-            <p className="lede">
+            <p className="lede m-0 text-ink">
               To help organisations translate evidence about human needs into environments,
               strategies and everyday practices that people can use and sustain.
             </p>
           </div>
           <div>
             <h2 className="d3">Our philosophy</h2>
-            <p className="lede">
+            <p className="lede m-0 text-ink">
               People and organisations should be able to thrive together. We bring scientific
               rigour, sensitivity to human experience and accountability for implementation to every
               engagement.

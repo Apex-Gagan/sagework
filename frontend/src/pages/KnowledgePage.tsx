@@ -32,7 +32,7 @@ export function KnowledgePage() {
       <ResearchSection />
       {/* The tabs stay in view for as long as the sections they open are being read. */}
       <div>
-        <SectionBar items={RESEARCH_TABS} label="Research" className="under" />
+        <SectionBar items={RESEARCH_TABS} label="Research" className="mt-7 [&+*]:pt-[clamp(72px,6vw,90px)]" />
         <PublicationsSection />
         <WhitePapersSection />
         <EvidenceLibrary />
@@ -40,7 +40,7 @@ export function KnowledgePage() {
       <ExplainersSection />
       <ArticlesSection />
       {SHOW_BOOKS && <BooksSection />}
-      <div className="sec s">
+      <div className="sec-s">
         <div className="wrap">
           <CtaPanel>
             <p className="label">From research to application</p>
@@ -48,11 +48,11 @@ export function KnowledgePage() {
               Research informs our recommendations; contextual assessment and evaluation guide their
               application.
             </h2>
-            <div className="row mt">
-              <Link to="what-we-do" className="btn btn-light">
+            <div className="flex flex-wrap items-center gap-3 mt-8">
+              <Link to="what-we-do" className="btn btn-ink">
                 Work with Sagework <span className="arr">→</span>
               </Link>
-              <Link to="about" section="five-senses" className="btn btn-ghost-w">
+              <Link to="about" section="five-senses" className="btn btn-ink-line">
                 Explore the Five Senses
               </Link>
             </div>

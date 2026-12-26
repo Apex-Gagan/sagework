@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "django",
+  "buildCommand": "npm --prefix frontend ci --include=dev && npm --prefix frontend run build",
+  "regions": ["iad1"],
+  "functions": {
+    "backend/config/wsgi.py": {
+      "excludeFiles": "{frontend/**,.idea/**,.claude/**,sample-2.html,**/tests.py}"
+    }
+  },
+  "headers": [
+    {
+      "source": "/static/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    }
+  ]
+}

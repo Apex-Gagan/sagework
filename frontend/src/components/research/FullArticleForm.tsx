@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { NOT_SENT, send, SendError } from '../../lib/api';
 import { fieldError } from '../../lib/fieldError';
+import { cx } from '../../lib/classes';
+
+const TITLE =
+  'mb-2 font-display text-[clamp(1.4rem,2.6vw,1.75rem)] font-medium tracking-[-.03em]';
+const TEXT = 'text-[1.05rem] leading-[1.7] text-ink-2';
 
 const FIELDS = [
   { name: 'name', label: 'Name', type: 'text', autoComplete: 'name', required: true },
@@ -8,13 +14,12 @@ const FIELDS = [
   { name: 'mobile', label: 'Mobile (optional)', type: 'tel', autoComplete: 'tel', required: false },
 ];
 
-/**
- * Who is asking for the full article. Frontend only for now: it validates and shows the
- * confirmation, but nothing is sent anywhere until a submission service is connected in `submit`.
- */
+/** Who is asking for the full article. What is sent is kept in the database's `article_requests`. */
 export function FullArticleForm({ title }: { title: string }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [notSent, setNotSent] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -25,39 +30,55 @@ export function FullArticleForm({ title }: { title: string }) {
     else formRef.current?.querySelector('input')?.focus({ preventScroll: true });
   }, [sent]);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  /** Marks what is wrong and goes to the first of it. Returns whether there was anything. */
+  const showErrors = (found: Record<string, string>) => {
+    setErrors(found);
+    const firstInvalid = FIELDS.find(({ name }) => found[name]);
+    if (firstInvalid) {
+      formRef.current?.querySelector<HTMLElement>(`[name=${firstInvalid.name}]`)?.focus();
+    }
+    return firstInvalid !== undefined;
+  };
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const values = new FormData(event.currentTarget);
+    if (sending) return;
+    const values = Object.fromEntries(new FormData(event.currentTarget));
     const nextErrors = Object.fromEntries(
       FIELDS.filter(({ required }) => required).map(({ name, type }) => [
         name,
-        fieldError(String(values.get(name)), type === 'email'),
+        fieldError(String(values[name]), type === 'email'),
       ]),
     );
-    setErrors(nextErrors);
-    const firstInvalid = FIELDS.find(({ name }) => nextErrors[name]);
-    if (firstInvalid)
-      event.currentTarget.querySelector<HTMLElement>(`[name=${firstInvalid.name}]`)?.focus();
-    // Connect the submission service here. Until then the details stay in the browser.
-    else setSent(true);
+    setNotSent(false);
+    if (showErrors(nextErrors)) return;
+    setSending(true);
+    try {
+      await send('article-requests', { ...values, article: title });
+      setSent(true);
+    } catch (error) {
+      if (!(error instanceof SendError && showErrors(error.fields))) setNotSent(true);
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
-    <div className="reader-form" ref={boxRef} tabIndex={-1}>
+    <div className="mt-9 scroll-m-5 rounded-card bg-paper p-[clamp(22px,4vw,36px)] outline-none" ref={boxRef} tabIndex={-1}>
       {sent ? (
         <>
-          <h3>Thank you for your interest.</h3>
-          <p>Your request for the full article has been received.</p>
+          <h3 className={TITLE}>Thank you for your interest.</h3>
+          <p className={cx(TEXT, 'mb-0')}>Your request for the full article has been received.</p>
         </>
       ) : (
         <form noValidate onSubmit={submit} ref={formRef}>
-          <h3>Read the full article</h3>
-          <p>{`Share your details to request the full version of “${title}”.`}</p>
-          <div className="fg">
+          <h3 className={TITLE}>Read the full article</h3>
+          <p className={cx(TEXT, 'mb-6')}>{`Share your details to request the full version of “${title}”.`}</p>
+          <div className="grid grid-cols-2 gap-4.5 max-[601px]:grid-cols-1">
             {FIELDS.map(({ name, label, type, autoComplete, required }) => (
-              <div className="fw" key={name}>
-                <label htmlFor={`article-${name}`}>
-                  {label} {required && <span className="req">*</span>}
+              <div className="grid min-w-0 content-start gap-1.5" key={name}>
+                <label htmlFor={`article-${name}`} className="text-[.88rem] font-medium">
+                  {label} {required && <span className="text-forest">*</span>}
                 </label>
                 <input
                   className="inp"
@@ -78,9 +99,12 @@ export function FullArticleForm({ title }: { title: string }) {
               </div>
             ))}
           </div>
-          <button type="submit" className="btn btn-dark">
+          <button type="submit" className="btn btn-dark mt-6.5" aria-disabled={sending || undefined}>
             Request the full article
           </button>
+          <p className="err mt-4 mb-0" role="alert">
+            {notSent && NOT_SENT}
+          </p>
         </form>
       )}
     </div>

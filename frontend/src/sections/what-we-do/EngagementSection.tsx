@@ -1,7 +1,7 @@
 import type { PointerEvent } from 'react';
 import { Link } from '../../components/navigation/Link';
+import { CONTENT } from '../../data/content';
 import { ENGAGEMENT_ICONS, ICON_LINE } from '../../data/engagementIcons';
-import { ENGAGEMENT_MODELS } from '../../data/sectors';
 import { prefersReducedMotion } from '../../lib/motion';
 import { sectionId } from '../../routing/views';
 
@@ -21,7 +21,7 @@ function Icon({ className, d }: { className: string; d: string }) {
   );
 }
 
-/** Turns a card towards the mouse. The angles are read by `.model` in site.css. */
+/** Turns a card towards the mouse. The angles are read by `.model` in engagement-models.css. */
 function lean(event: PointerEvent<HTMLLIElement>) {
   if (event.pointerType !== 'mouse' || prefersReducedMotion) return;
   const card = event.currentTarget;
@@ -40,24 +40,29 @@ function settle({ currentTarget: card }: PointerEvent<HTMLLIElement>) {
 /** Engagement Models: the formats a piece of work can take, and how each one begins. */
 export function EngagementSection() {
   return (
-    <section id={sectionId('what-we-do', 'engagement')} className="anchor anchor-bar sec paper">
+    <section id={sectionId('what-we-do', 'engagement')} className="anchor sec overflow-x-clip bg-paper">
       <div className="wrap">
         <h2 className="label">Engagement models</h2>
-        <ul className="models">
-          {ENGAGEMENT_MODELS.map(({ name, shape }) => (
-            <li key={name} onPointerMove={lean} onPointerLeave={settle}>
+        <ul className="mt-[clamp(36px,3.6vw,56px)] grid grid-cols-4 gap-[clamp(20px,2.3vw,34px)] max-lg:grid-cols-2 max-lg:gap-7.5 max-[601px]:gap-5.5">
+          {CONTENT.engagementModels.map(({ name, icon }) => (
+            <li
+              key={name}
+              className="perspective-[1000px]"
+              onPointerMove={lean}
+              onPointerLeave={settle}
+            >
               <div className="model">
                 <div className="model-face">
-                  <Icon className="model-shade" d={ENGAGEMENT_ICONS[shape]} />
+                  <Icon className="model-shade" d={ENGAGEMENT_ICONS[icon]} />
                 </div>
-                <Icon className="model-icon" d={ENGAGEMENT_ICONS[shape]} />
+                <Icon className="model-icon" d={ENGAGEMENT_ICONS[icon]} />
                 <h3 className="d3">{name}</h3>
               </div>
             </li>
           ))}
         </ul>
-        <div className="models-copy">
-          <p className="lede">
+        <div className="mt-[clamp(48px,4.6vw,72px)] ml-[calc(50%+clamp(10px,1.15vw,17px))] max-lg:ml-0">
+          <p className="lede text-ink">
             Each engagement begins with a defined challenge and agreed scope, deliverables,
             resources and measures of progress. We collaborate with the client team and relevant
             specialist partners, with operational decisions remaining with the client.

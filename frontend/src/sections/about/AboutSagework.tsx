@@ -11,7 +11,7 @@ export function AboutSagework() {
         label="About Sagework"
         title={
           <>
-            Sagework is an <span style={{ whiteSpace: 'nowrap' }}>evidence-led</span> advisory and
+            Sagework is an <span className="whitespace-nowrap">evidence-led</span> advisory and
             human systems design practice.
           </>
         }
@@ -21,7 +21,7 @@ export function AboutSagework() {
           By integrating biology, environment and behaviour, we identify Human Adaptation Gaps and
           design feasible responses, from assessment through implementation and evaluation.
         </p>
-        <div className="row mt">
+        <div className="flex flex-wrap items-center gap-3 mt-8">
           <Link to="contact" className="btn btn-dark">
             Start a Conversation <span className="arr">→</span>
           </Link>

@@ -1,0 +1,628 @@
+{
+  "site_settings": [
+    {
+      "show_pending": true,
+      "show_books": false
+    }
+  ],
+  "thesis": [
+    {
+      "archive": "Shodhganga",
+      "title": "PhD in Clinical Nutrition",
+      "summary": "Maternal and infant gut microbiome, infant growth and body composition in the first year of life.",
+      "url": "https://shodhganga.inflibnet.ac.in/handle/10603/677114",
+      "handle": "http://hdl.handle.net/10603/677114",
+      "profile_url": "https://www.researchgate.net/profile/Shruti-Pai-3"
+    }
+  ],
+  "publications": [
+    {
+      "kind": "peer",
+      "year": 2025,
+      "title": "Temporal burden of WHO Critical-priority Enterobacteriaceae in the infant gut during early life influenced by maternal postpartum antibiotic exposure",
+      "journal": "Indian Journal of Medical Microbiology",
+      "summary": "Research examining the burden of critical-priority Enterobacteriaceae in the infant gut in relation to maternal postpartum antibiotic exposure.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41067705/",
+      "position": 1
+    },
+    {
+      "kind": "peer",
+      "year": 2025,
+      "title": "Exclusive Breastfeeding and Body Composition in Indian Infants: A Prospective Study",
+      "journal": "Indian Pediatrics",
+      "summary": "A prospective study examining exclusive breastfeeding and body composition in Indian infants.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40627317/",
+      "position": 2
+    },
+    {
+      "kind": "peer",
+      "year": 2024,
+      "title": "Comparison of growth patterns in the first year of life between term small for gestational age and appropriate for gestational age South Indian infants",
+      "journal": "BMJ Paediatrics Open",
+      "summary": "Research comparing growth patterns during the first year of life in term infants born small or appropriate for gestational age.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38719565/",
+      "position": 3
+    },
+    {
+      "kind": "peer",
+      "year": 2023,
+      "title": "Comparison of Anthropometry and Body Composition Using Air Displacement Plethysmography in Term Small for Gestational Age and Appropriate for Gestational Age Neonates",
+      "journal": "Indian Pediatrics",
+      "summary": "A study comparing anthropometry and body composition in term newborns using air displacement plethysmography.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37700583/",
+      "position": 4
+    },
+    {
+      "kind": "peer",
+      "year": 2022,
+      "title": "Intraindividual double burden of malnutrition: The contribution of the infant gut microbiome",
+      "journal": "Asia Pacific Journal of Clinical Nutrition",
+      "summary": "A review examining the infant gut microbiome's potential contribution to the coexistence of different forms of malnutrition within an individual.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35766551/",
+      "position": 5
+    },
+    {
+      "kind": "pre",
+      "year": 2026,
+      "title": "The Gut Microbiome as a Metabolic Signalling Organ in Obesity: From Energy Harvest to Immune Regulation",
+      "journal": "Preprints.org",
+      "summary": "A manuscript exploring the gut microbiome as a metabolic signalling organ in obesity.",
+      "url": "https://doi.org/10.20944/preprints202608.0523.v1",
+      "position": 1
+    },
+    {
+      "kind": "pre",
+      "year": 2026,
+      "title": "Modulating the Gut Microbiome in Obesity",
+      "journal": "Preprints.org",
+      "summary": "A narrative review examining microbiome-targeted interventions for obesity prevention and treatment.",
+      "url": "https://doi.org/10.20944/preprints202604.0999.v1",
+      "position": 2
+    },
+    {
+      "kind": "pre",
+      "year": 2025,
+      "title": "The Gut Microbiome and Ocular Health",
+      "journal": "Preprints.org",
+      "summary": "A manuscript exploring the relationship between the gut microbiome and ocular health through the gut–eye axis.",
+      "url": "https://doi.org/10.20944/preprints202512.1043.v1",
+      "position": 3
+    }
+  ],
+  "white_paper_series": [
+    {
+      "key": "ha",
+      "title": "Human Adaptation Series",
+      "intro": "Examines the relationship between human biology and contemporary environments, behaviours and demands.",
+      "position": 1
+    },
+    {
+      "key": "wise",
+      "title": "WISE: Women’s Health",
+      "intro": "Examines biological transitions across the female life course alongside healthcare, environmental and structural conditions.",
+      "position": 2
+    }
+  ],
+  "white_papers": [
+    {
+      "series": "ha",
+      "number": "01",
+      "title": "The Human Adaptation Gap",
+      "summary": "An introduction to the mismatch between modern conditions and human biological needs, establishing the wider Sagework systems perspective.",
+      "file": "white-papers/Sagework_Human_Adaptation_White_Paper_01_Website_Edition_ES.docx"
+    },
+    {
+      "series": "ha",
+      "number": "02",
+      "title": "The Biology of the Five Senses",
+      "summary": "An examination of sensory inputs and the relationships between environmental conditions, biological responses and lived experience.",
+      "file": "white-papers/Sagework_Human_Adaptation_White_Paper_02_Website_Edition_ES.docx"
+    },
+    {
+      "series": "ha",
+      "number": "03",
+      "title": "The Gut–Brain Axis",
+      "summary": "An exploration of communication between the gut and brain, distinguishing biological mechanisms from claims about practical benefits.",
+      "file": "white-papers/Sagework_Human_Adaptation_White_Paper_03_Website_Edition_ES.docx"
+    },
+    {
+      "series": "ha",
+      "number": "04",
+      "title": "Circadian Biology",
+      "summary": "An examination of biological timing and its relationship with environmental inputs, daily routines and contemporary schedules.",
+      "file": "white-papers/Sagework_Human_Adaptation_White_Paper_04_Website_Edition_ES.docx"
+    },
+    {
+      "series": "ha",
+      "number": "05",
+      "title": "Sleep by Design",
+      "summary": "A focus on the environments, routines and demands surrounding sleep, and the questions they raise when designing for recovery.",
+      "file": "white-papers/Sagework_Human_Adaptation_White_Paper_05_Website_Edition_ES.docx"
+    },
+    {
+      "series": "ha",
+      "number": "06",
+      "title": "Stress, Safety & Human Regulation",
+      "summary": "A synthesis of repeated demand, recovery opportunities, adaptive capacity and resilience within the wider human system.",
+      "file": "white-papers/Sagework_Human_Adaptation_White_Paper_06_Website_Edition_ES.docx"
+    },
+    {
+      "series": "wise",
+      "number": "01",
+      "title": "The Perimenopause Gap",
+      "summary": "Understanding the transition and the gaps between women’s experiences, available information and appropriate support.",
+      "file": "white-papers/WISE_White_Paper_01_Website_Edition_ES.docx"
+    },
+    {
+      "series": "wise",
+      "number": "02",
+      "title": "Puberty, Periods & PCOS",
+      "summary": "Examining the questions facing girls and young women, with attention to development, menstrual health and the distinctions between different conditions and experiences.",
+      "file": "white-papers/WISE_White_Paper_02_Website_Edition_ES.docx"
+    },
+    {
+      "series": "wise",
+      "number": "03",
+      "title": "Fertility, Choice & the Reproductive Years",
+      "summary": "Exploring reproductive agency, fertility and infertility within the realities of individual lives and healthcare systems.",
+      "file": "white-papers/WISE_White_Paper_03_Website_Edition_ES.docx"
+    },
+    {
+      "series": "wise",
+      "number": "04",
+      "title": "Mother to Child",
+      "summary": "Considering maternal biology and the first human environment, connecting maternal health with the conditions surrounding early development.",
+      "file": "white-papers/WISE_White_Paper_04_Website_Edition_ES.docx"
+    },
+    {
+      "series": "wise",
+      "number": "05",
+      "title": "The First 1,000 Days",
+      "summary": "Examining early human development and the biological, nutritional and environmental conditions surrounding the beginning of life.",
+      "file": "white-papers/WISE_White_Paper_05_Website_Edition_ES.docx"
+    },
+    {
+      "series": "wise",
+      "number": "06",
+      "title": "Menopause & The Years Beyond",
+      "summary": "Examining what women can meaningfully act on: what works, what may work and what remains unsupported or overstated.",
+      "file": "white-papers/WISE_White_Paper_06_Website_Edition_ES.docx"
+    },
+    {
+      "series": "wise",
+      "number": "07",
+      "title": "Designing the Future of Women’s Health",
+      "summary": "Considering what science, healthcare systems, technology and capital should address next, and how evidence can inform those priorities.",
+      "file": "white-papers/WISE_White_Paper_07_Website_Edition_ES.docx"
+    }
+  ],
+  "evidence_topics": [
+    {
+      "name": "Clinical nutrition and food systems",
+      "position": 1
+    },
+    {
+      "name": "Gut microbiome and gut–brain communication",
+      "position": 2
+    },
+    {
+      "name": "Maternal, infant and early-life biology",
+      "position": 3
+    },
+    {
+      "name": "Women's health across the life course",
+      "position": 4
+    },
+    {
+      "name": "Sensory biology and environmental conditions",
+      "position": 5
+    },
+    {
+      "name": "Circadian rhythms and sleep",
+      "position": 6
+    },
+    {
+      "name": "Stress, recovery and human regulation",
+      "position": 7
+    },
+    {
+      "name": "Behaviour and everyday practices",
+      "position": 8
+    }
+  ],
+  "evidence_sources": [
+    {
+      "text": "Recommendations for daytime, evening, and nighttime indoor light exposure to best support physiology, sleep, and wakefulness in healthy adults.",
+      "topics": [
+        "Sensory biology and environmental conditions",
+        "Circadian rhythms and sleep"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35298459/",
+      "position": 1
+    },
+    {
+      "text": "WHO Environmental Noise Guidelines for the European Region: A Systematic Review on Environmental Noise and Cardiovascular and Metabolic Effects: A Summary.",
+      "topics": [
+        "Sensory biology and environmental conditions",
+        "Stress, recovery and human regulation"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29470452/",
+      "position": 2
+    },
+    {
+      "text": "The Nobel Prize in Physiology or Medicine 2004, Richard Axel and Linda Buck: odorant receptors and the organization of the olfactory system (landmark science).",
+      "topics": [
+        "Sensory biology and environmental conditions"
+      ],
+      "url": "https://www.nobelprize.org/prizes/medicine/2004/press-release/",
+      "position": 3
+    },
+    {
+      "text": "Impact of decreasing the proportion of higher energy foods and reducing portion sizes on food purchased in worksite cafeterias: a stepped-wedge randomised controlled trial in 19 cafeterias (Reynolds et al., PLOS Medicine, 2021).",
+      "topics": [
+        "Clinical nutrition and food systems",
+        "Behaviour and everyday practices"
+      ],
+      "url": "https://doi.org/10.1371/journal.pmed.1003743",
+      "position": 4
+    },
+    {
+      "text": "The Nobel Prize in Physiology or Medicine 2021, David Julius and Ardem Patapoutian: receptors for temperature and touch (landmark science).",
+      "topics": [
+        "Sensory biology and environmental conditions"
+      ],
+      "url": "https://www.nobelprize.org/prizes/medicine/2021/press-release/",
+      "position": 5
+    },
+    {
+      "text": "A systematic review and multivariate meta-analysis of the physical and mental health benefits of touch interventions.",
+      "topics": [
+        "Sensory biology and environmental conditions",
+        "Stress, recovery and human regulation"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38589702/",
+      "position": 6
+    },
+    {
+      "text": "A systematic review and meta-analysis on light therapy for sleep disorders in shift workers.",
+      "topics": [
+        "Sensory biology and environmental conditions"
+      ],
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11696139/",
+      "position": 7
+    },
+    {
+      "text": "The Prevalence of Olfactory Dysfunction in the General Population: A Systematic Review and Meta-analysis.",
+      "topics": [
+        "Sensory biology and environmental conditions"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32746612/",
+      "position": 8
+    },
+    {
+      "text": "Which Healthy Eating Nudges Work Best? A Meta-Analysis of Field Experiments.",
+      "topics": [
+        "Behaviour and everyday practices"
+      ],
+      "url": "https://doi.org/10.1287/mksc.2018.1128",
+      "position": 9
+    },
+    {
+      "text": "Efficacy of Ergonomic Interventions on Work-Related Musculoskeletal Pain: A Systematic Review and Meta-Analysis.",
+      "topics": [
+        "Sensory biology and environmental conditions"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40364066/",
+      "position": 10
+    },
+    {
+      "text": "A systematic review and meta-analysis of randomized controlled trials examining the effect of ultra-processed food on energy intake and weight gain.",
+      "topics": [
+        "Clinical nutrition and food systems"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42746678/",
+      "position": 11
+    },
+    {
+      "text": "Gut-microbiota-targeted diets modulate human immune status, Wastyk et al., Cell 2021.",
+      "topics": [
+        "Gut microbiome and gut–brain communication"
+      ],
+      "url": "https://doi.org/10.1016/j.cell.2021.06.019",
+      "position": 12
+    },
+    {
+      "text": "Immediate or early skin-to-skin contact for mothers and healthy newborns, Cochrane 2025.",
+      "topics": [
+        "Maternal, infant and early-life biology"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41120189/",
+      "position": 13
+    },
+    {
+      "text": "Investigating the effects of probiotics during the menopause transition: A systematic review & meta-analysis.",
+      "topics": [
+        "Women's health across the life course"
+      ],
+      "url": "https://doi.org/10.1016/j.clnesp.2025.07.009",
+      "position": 14
+    },
+    {
+      "text": "A systematic overview and second-order meta-analysis of nature-based interventions for stress, anxiety and depression.",
+      "topics": [
+        "Stress, recovery and human regulation"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42209746/",
+      "position": 15
+    },
+    {
+      "text": "Carbohydrate quality and human health: a series of systematic reviews and meta-analyses (Reynolds et al., The Lancet, 2019; foundational).",
+      "topics": [
+        "Gut microbiome and gut–brain communication"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30638909/",
+      "position": 16
+    },
+    {
+      "text": "Calories Purchased by Hospital Employees After Implementation of a Cafeteria Traffic Light–Labeling and Choice Architecture Program.",
+      "topics": [
+        "Clinical nutrition and food systems"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31290988/",
+      "position": 17
+    }
+  ],
+  "podcasts": [
+    {
+      "video_id": "Ep8o_8JPGUI",
+      "title": "Gut, Growth and Guidance",
+      "guest": "Dr Shruti Pai",
+      "show": "Expressions Podcast",
+      "channel": "The New Indian Express",
+      "description": "Dr Shruti Pai joins The New Indian Express’s Expressions Podcast to talk about the gut, growth and guidance.",
+      "position": 1
+    }
+  ],
+  "reels": [
+    {
+      "code": "DhFxgUTimUV",
+      "title": "Understanding IBS-C",
+      "tag": "Gut health",
+      "seconds": 71,
+      "file": "",
+      "poster": "",
+      "position": 1
+    },
+    {
+      "code": "DhAlnn0jeRP",
+      "title": "Pairing Iron-Rich Foods",
+      "tag": "Nutrition",
+      "seconds": 8,
+      "file": "",
+      "poster": "",
+      "position": 2
+    },
+    {
+      "code": "Dg4xsHSlE3O",
+      "title": "Making Bone Broth",
+      "tag": "Recipe",
+      "seconds": 73,
+      "file": "",
+      "poster": "",
+      "position": 3
+    },
+    {
+      "code": "Dg2M0lrDz3l",
+      "title": "What Are Postbiotics?",
+      "tag": "Microbiome",
+      "seconds": 53,
+      "file": "",
+      "poster": "",
+      "position": 4
+    },
+    {
+      "code": "DgxDnBumWRX",
+      "title": "Your Gut and Liver",
+      "tag": "Digestion",
+      "seconds": 68,
+      "file": "",
+      "poster": "",
+      "position": 5
+    },
+    {
+      "code": "Dgr2R2VFQPR",
+      "title": "Gut and Eye Health",
+      "tag": "Wellbeing",
+      "seconds": 43,
+      "file": "",
+      "poster": "",
+      "position": 6
+    }
+  ],
+  "services": [
+    {
+      "name": "Consulting & Systems Design",
+      "summary": "Design better environments, programmes and operating practices.",
+      "detail": "Design environments, programmes and operating practices that respond to the needs of the people they serve.",
+      "deliverables": "Design brief, recommendations, implementation roadmap.",
+      "position": 1
+    },
+    {
+      "name": "Strategic & Board Advisory",
+      "summary": "Inform leadership decisions on health, resilience and organisational performance.",
+      "detail": "Bring evidence and human systems thinking into strategic decisions, resource allocation and long-term organisational priorities.",
+      "deliverables": "Decision briefs, evidence reviews, strategic advisory.",
+      "position": 2
+    },
+    {
+      "name": "Assessment, Evaluation & Audit",
+      "summary": "Identify gaps, risks and priorities for measurable improvement.",
+      "detail": "Assess existing systems through biology, environment and behaviour; identify gaps and prioritise action.",
+      "deliverables": "Baseline assessment, gap analysis, evaluation framework.",
+      "position": 3
+    },
+    {
+      "name": "Education & Knowledge Translation",
+      "summary": "Turn scientific evidence into usable knowledge and decisions.",
+      "detail": "Translate scientific research into practical learning and informed decisions for leaders and teams.",
+      "deliverables": "Briefings, workshops, evidence resources.",
+      "position": 4
+    },
+    {
+      "name": "Strategic Partnerships & Innovation",
+      "summary": "Collaborate on evidence-led solutions to human challenges.",
+      "detail": "Explore shared opportunities with researchers, founders and organisations developing evidence-led solutions.",
+      "deliverables": "Strategic fit assessment, advisory or research collaboration.",
+      "position": 5
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Healthcare & care settings",
+      "description": "Patient and staff experience, navigation, waiting environments and care delivery conditions.",
+      "position": 1
+    },
+    {
+      "name": "Schools & universities",
+      "description": "Learning environments, concentration, timetables, movement, access to nourishment and educators’ working conditions.",
+      "position": 2
+    },
+    {
+      "name": "Workplaces & leadership teams",
+      "description": "Employee experience, fatigue, recovery opportunities, workplace practices and sustainable performance.",
+      "position": 3
+    },
+    {
+      "name": "Architecture & built environment",
+      "description": "Human-centred design briefs, sensory experience, accessibility and usability in collaboration with design professionals.",
+      "position": 4
+    },
+    {
+      "name": "Food, hospitality & community",
+      "description": "Food environments, service experience, nutrition, accessibility and operational feasibility.",
+      "position": 5
+    },
+    {
+      "name": "Health founders & research partners",
+      "description": "Evidence assessment, strategic development and practical evaluation of emerging health solutions.",
+      "position": 6
+    }
+  ],
+  "engagement_models": [
+    {
+      "name": "Focused projects",
+      "icon": "project",
+      "position": 1
+    },
+    {
+      "name": "Ongoing advisory",
+      "icon": "advisory",
+      "position": 2
+    },
+    {
+      "name": "Leadership workshops",
+      "icon": "workshops",
+      "position": 3
+    },
+    {
+      "name": "Strategic partnerships",
+      "icon": "partnership",
+      "position": 4
+    }
+  ],
+  "applications": [
+    {
+      "name": "Workplace wellbeing",
+      "challenge": "A wellbeing programme is available, but participation is low.",
+      "response": "Sagework examines work patterns, break access and facilities, identifies barriers and helps design a feasible trial. Evaluation may consider access, participation, usefulness, workload and service impact.",
+      "position": 1
+    },
+    {
+      "name": "Education",
+      "challenge": "Students struggle to concentrate while educators feel stretched.",
+      "response": "Sagework assesses timetables, movement, meals, sensory conditions and staff preparation time; develops changes with educators; and reviews the agreed indicators after a trial.",
+      "position": 2
+    },
+    {
+      "name": "Healthcare",
+      "challenge": "Patients and families find waiting areas uncomfortable or confusing.",
+      "response": "Sagework assesses visitor journeys, information, seating and sensory conditions, then works with clinical and design teams on feasible improvements and evaluation.",
+      "position": 3
+    }
+  ],
+  "questions": [
+    {
+      "topic": "Hormonal health",
+      "question": "What do hormones actually do across a month, and across a lifetime?",
+      "answer": "Explore how hormones relate to energy, mood, sleep, appetite and metabolism, and why individual experiences can differ so much.",
+      "position": 1
+    },
+    {
+      "topic": "Periods, puberty & PCOS",
+      "question": "What is typical, and when is a pattern worth asking about?",
+      "answer": "Explore menstrual health and development, with attention to the distinctions between different conditions and experiences.",
+      "position": 2
+    },
+    {
+      "topic": "Fertility & the reproductive years",
+      "question": "What shapes fertility, and what remains uncertain?",
+      "answer": "Explore reproductive health, choice and infertility within the realities of individual lives and healthcare systems.",
+      "position": 3
+    },
+    {
+      "topic": "Perimenopause",
+      "question": "Why can the transition begin years before periods stop?",
+      "answer": "Explore the changes of perimenopause, the gap between what women experience and the information available, and when to seek support.",
+      "position": 4
+    },
+    {
+      "topic": "Menopause & beyond",
+      "question": "What can women meaningfully act on?",
+      "answer": "Explore what the evidence supports, what may help and what remains unsupported or overstated.",
+      "position": 5
+    },
+    {
+      "topic": "The gut–hormone connection",
+      "question": "How do nutrition, the gut microbiome and hormones interact?",
+      "answer": "Explore emerging research, with established findings clearly separated from hypotheses.",
+      "position": 6
+    }
+  ],
+  "social_links": [
+    {
+      "network": "instagram",
+      "name": "Instagram",
+      "account": "@drshrutipai",
+      "url": "https://www.instagram.com/drshrutipai/",
+      "position": 1
+    },
+    {
+      "network": "facebook",
+      "name": "Facebook",
+      "account": "Simply Sage",
+      "url": "https://www.facebook.com/thesimplysage",
+      "position": 2
+    },
+    {
+      "network": "tiktok",
+      "name": "TikTok",
+      "account": "@simplysage22",
+      "url": "https://www.tiktok.com/@simplysage22",
+      "position": 3
+    },
+    {
+      "network": "youtube",
+      "name": "YouTube",
+      "account": "@thesimplysage",
+      "url": "https://www.youtube.com/@thesimplysage",
+      "position": 4
+    },
+    {
+      "network": "linkedin",
+      "name": "LinkedIn",
+      "account": "Dr Shruti Pai",
+      "url": "https://www.linkedin.com/in/dr-shruti-pai-ph-d-50b10625a/",
+      "position": 5
+    }
+  ]
+}

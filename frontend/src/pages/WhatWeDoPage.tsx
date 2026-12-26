@@ -25,29 +25,29 @@ export function WhatWeDoPage() {
         lede="From identifying adaptation gaps to designing and evaluating practical responses, our work is shaped around your organisation’s priorities."
         compact
       >
-        <div className="row mt">
+        <div className="flex flex-wrap items-center gap-3 mt-8">
           <Link to="contact" className="btn btn-dark">
             Start a Conversation <span className="arr">→</span>
           </Link>
         </div>
       </PageHero>
-      <div className="barred">
+      <div>
         <SectionBar items={SECTIONS} label="What we do" />
         <ServicesSection />
         <SectorsSection />
         <EngagementSection />
       </div>
       <ApplicationsSection />
-      <div className="sec s">
+      <div className="sec-s">
         <div className="wrap">
           <CtaPanel>
             <h2 className="d2">Discuss your organisation’s priorities.</h2>
             <p>Tell us what you want to improve. We will explore whether Sagework can help.</p>
-            <div className="row mt">
-              <Link to="contact" className="btn btn-light">
+            <div className="flex flex-wrap items-center gap-3 mt-8">
+              <Link to="contact" className="btn btn-ink">
                 Start a Conversation <span className="arr">→</span>
               </Link>
-              <Link to="knowledge" className="btn btn-ghost-w">
+              <Link to="knowledge" className="btn btn-ink-line">
                 Knowledge
               </Link>
             </div>

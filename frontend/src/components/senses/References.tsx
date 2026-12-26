@@ -15,11 +15,16 @@ export function References({ ids, onSelect }: ReferencesProps) {
   };
 
   return (
-    <sup className="fn">
+    <sup className="ml-px text-[.62em] font-semibold">
       {ids.map((id, i) => (
         <Fragment key={id}>
           {i > 0 && ','}
-          <a href="#" aria-label={`Reference ${id}`} onClick={(event) => handleClick(event, id)}>
+          <a
+            href="#"
+            className="px-px text-forest"
+            aria-label={`Reference ${id}`}
+            onClick={(event) => handleClick(event, id)}
+          >
             {id}
           </a>
         </Fragment>

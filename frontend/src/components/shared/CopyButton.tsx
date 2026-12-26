@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { cx } from '../../lib/classes';
 
 const LABELS = { idle: 'Copy', copied: 'Copied', failed: 'Select the text to copy' };
 
@@ -23,7 +24,13 @@ export function CopyButton({ value }: { value: string }) {
   };
 
   return (
-    <button className={status === 'copied' ? 'copyb ok' : 'copyb'} onClick={copy}>
+    <button 
+      className={cx(
+        'rounded-full border px-3.5 py-1.5 text-[.82rem]',
+        status === 'copied' ? 'border-lime bg-lime' : 'border-line bg-white',
+      )}
+      onClick={copy}
+    >
       {LABELS[status]}
     </button>
   );

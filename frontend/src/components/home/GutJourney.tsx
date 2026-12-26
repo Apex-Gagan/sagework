@@ -167,7 +167,7 @@ export function GutJourney() {
 
   return (
     <section
-      className={prefersReducedMotion ? 'gut static' : 'gut'}
+      className={prefersReducedMotion ? 'gut is-static' : 'gut'}
       id="gutJourney"
       data-stage={stage}
       aria-label="A journey through the gut"
@@ -183,7 +183,7 @@ export function GutJourney() {
                 <div key={marker} className={i === activeStep ? 'gstep on' : 'gstep'}>
                   <span className="gn">{marker}</span>
                   <h3 className="d3">{title}</h3>
-                  <p className="grey">{body}</p>
+                  <p className="text-muted">{body}</p>
                   {link && (
                     <Link to="knowledge" section="white-papers" className="ul">
                       {`${link} `}

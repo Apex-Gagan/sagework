@@ -1,5 +1,4 @@
-/** Base URL of the Cloudflare R2 bucket, from VITE_MEDIA_BASE_URL (see .env.example). */
-const MEDIA_BASE_URL = import.meta.env.VITE_MEDIA_BASE_URL.replace(/\/+$/, '');
+import { MEDIA_BASE_URL } from '../data/content';
 
 /**
  * Full URL of a photo or video in the R2 bucket, from its path in the bucket (usually just the
