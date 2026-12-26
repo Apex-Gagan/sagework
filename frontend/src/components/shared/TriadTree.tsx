@@ -20,7 +20,9 @@ const BRANCHES = [
 
 /**
  * The three domains as one tree: three stems wound into a trunk, each opening into its own branch.
- * Pointing at a domain fades the other two, stem and all. `long` adds what each domain covers.
+ * It stands in soil cut open at the front, each stem's roots spreading under its own branch.
+ * Pointing at a domain fades the other two, stem and roots and all. `long` adds what each domain
+ * covers.
  */
 export function TriadTree({ variant }: { variant: 'short' | 'long' }) {
   return (

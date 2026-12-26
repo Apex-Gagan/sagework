@@ -10,8 +10,6 @@ export interface Thesis {
   title: string;
   summary: string;
   url: string;
-  /** Its permanent address, for citing. */
-  handle: string;
   /** Dr Shruti Pai's ResearchGate profile. */
   profileUrl: string;
 }

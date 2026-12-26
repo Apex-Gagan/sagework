@@ -1,4 +1,5 @@
 import { SHOW_BOOKS, SHOW_PENDING_CONTENT } from '../config/launch';
+import { CONTENT } from './content';
 import type { ViewName } from '../routing/views';
 
 export interface NavItem {
@@ -72,7 +73,12 @@ const NAVIGATION: NavGroup[] = [
     views: ['knowledge'],
     items: [
       { label: 'Research', to: 'knowledge', section: 'research', items: RESEARCH_SECTIONS },
-      { label: 'Articles & Blogs', to: 'knowledge', section: 'articles', pending: true },
+      {
+        label: 'Articles & Blogs',
+        to: 'knowledge',
+        section: 'articles',
+        pending: CONTENT.articles.length === 0,
+      },
       ...(SHOW_BOOKS
         ? [
             {

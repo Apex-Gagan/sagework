@@ -8,7 +8,7 @@ select json_build_object(
   ),
   'thesis', (
     select row_to_json(t) from (
-      select archive, title, summary, url, handle, profile_url as "profileUrl" from thesis
+      select archive, title, summary, url, profile_url as "profileUrl" from thesis
     ) t
   ),
   'publications', array(
