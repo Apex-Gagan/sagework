@@ -23,7 +23,8 @@ create table if not exists thesis (
   title text not null,
   summary text not null,
   url text not null,
-  handle text not null, -- its permanent address, for citing
+  -- Its permanent address, for citing. Not shown on the site: it opens the same page as `url`.
+  handle text not null,
   profile_url text not null -- ResearchGate
 );
 

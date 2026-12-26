@@ -1,4 +1,3 @@
-import { CopyButton } from '../../components/shared/CopyButton';
 import { CONTENT } from '../../data/content';
 import { sectionId } from '../../routing/views';
 
@@ -36,13 +35,6 @@ export function ResearchSection() {
                 >
                   ResearchGate ↗
                 </a>
-              </div>
-              <div className="mt-4.5 flex flex-wrap items-center gap-3 rounded-xl bg-paper px-4 py-3.5 text-[.86rem] break-all">
-                <span>
-                  {'Cite or link: '}
-                  <strong className="font-medium">{thesis.handle}</strong>
-                </span>
-                <CopyButton value={thesis.handle} />
               </div>
             </div>
           </div>
