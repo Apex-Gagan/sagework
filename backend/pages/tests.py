@@ -89,8 +89,19 @@ class AddressTests(SiteTestCase):
         self.assertLeads('/nothing-here', '/', status=302)
         self.assertLeads('/sample-2', '/', status=302)
 
+    def test_the_icon_is_found(self):
+        self.assertLeads('/favicon.ico', '/static/favicon.ico', status=302)
+        public = Path(__file__).resolve().parents[2] / 'frontend' / 'public'
+        icons = re.findall(
+            r'<link rel="(?:apple-touch-)?icon" href="/static/([^"]+)"',
+            self.client.get('/').content.decode(),
+        )
+        self.assertEqual(len(icons), 3)
+        for icon in icons:
+            self.assertTrue((public / icon).is_file(), icon)
+
     def test_missing_files_are_missing(self):
-        for address in ('/favicon.ico', '/static/assets/gone.js', '/api/nothing', '/forms/nothing', '/robots.txt'):
+        for address in ('/favicon.png', '/static/assets/gone.js', '/api/nothing', '/forms/nothing', '/robots.txt'):
             with self.subTest(address):
                 self.assertEqual(self.client.get(address).status_code, 404)
 
