@@ -7,7 +7,9 @@ import { sectionId } from '../../routing/views';
 
 /**
  * Vision & Philosophy: one picture over the mission and the philosophy. On the mission's side a
- * seed becomes a tree; on the philosophy's, the tree's own seeds come up as saplings.
+ * seed becomes a tree; on the philosophy's, the tree's own seeds come up as saplings. Someone has
+ * been caring for them, though nobody is shown: a watering can stands by the sapling, the tree's
+ * fruit is picked into a basket at its foot, and one apple on the grass has a bite out of it.
  */
 export function VisionSection() {
   return (
@@ -24,7 +26,7 @@ export function VisionSection() {
           className="mt-[clamp(8px,2vw,32px)] -ml-[23%] aspect-[2000/710] w-[146%] max-md:mt-2 max-md:-ml-6 max-md:aspect-square max-md:w-[calc(100%+48px)]"
           wide={{ still, film }}
           tall={{ still: tallStill, film: tallFilm }}
-          alt="A seed in the soil, a sprout, a sapling and a grown tree, whose seeds come up as new saplings."
+          alt="A seed in the soil, a sprout, a sapling with a watering can beside it, and a grown apple tree with a basket of picked apples at its foot; new saplings come up from its seeds."
         />
         <div className="mt-[clamp(4px,1vw,16px)] grid grid-cols-2 gap-x-[clamp(32px,6vw,96px)] max-md:mt-0 max-md:grid-cols-1 max-md:gap-9">
           <div>
