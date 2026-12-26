@@ -1,8 +1,16 @@
+# secrets
+.env*
+!.env.example
+
+# made by npm, Python and the builds
 node_modules
 dist
+staticfiles
+.venv
+__pycache__
+
 .vercel
 .DS_Store
 Thumbs.db
-.env*
-!.env.example
+CLAUDE.md
 Sagework-Website-Content.docx

@@ -1,0 +1,61 @@
+from django.conf import settings
+from django.http import Http404
+from django.shortcuts import redirect, render
+from django.utils.cache import patch_cache_control
+from django.views.decorators.http import require_safe
+
+from content.store import site_content
+
+from .frontend import built_files, through_vite
+from .site import PAGES, addresses, released, resolve
+
+
+@require_safe
+def page(request, name):
+    """A page of the site: the React app, with all the content it shows."""
+    content = site_content()
+    show_pending = content['settings']['showPending']
+    if not released(name, show_pending):
+        return redirect('/')
+    response = render(
+        request,
+        'pages/site.html',
+        {
+            'title': PAGES[name].title,
+            'media_base_url': settings.MEDIA_BASE_URL,
+            'built': None if through_vite(request) else built_files(),
+            'data': {
+                'addresses': addresses(show_pending),
+                'content': content,
+                'mediaBaseUrl': settings.MEDIA_BASE_URL,
+            },
+        },
+    )
+    # The same for everyone: a CDN in front can keep it for a minute, and longer while it asks for
+    # the next one. Browsers always ask.
+    patch_cache_control(
+        response, public=True, max_age=0, s_maxage=60, stale_while_revalidate=86400
+    )
+    return response
+
+
+@require_safe
+def elsewhere(request, path):
+    """
+    Any other address. One from the earlier site, a section written as /page/section and a page with
+    a slash at the end all lead to their place now; the rest lead home. Files, the API and
+    the forms are not pages: what is missing there is missing.
+    """
+    parts = [part for part in path.split('/') if part]
+    if path.startswith(('api/', 'forms/', 'static/')) or (parts and '.' in parts[-1]):
+        raise Http404
+    page_name, section = (*parts, '', '')[:2]
+    target = resolve(page_name, section, site_content()['settings']['showPending'])
+    if not target:
+        return redirect('/')
+    to, section = target
+    query = request.META.get('QUERY_STRING')
+    return redirect(
+        PAGES[to].path + (f'?{query}' if query else '') + (f'#{section}' if section else ''),
+        permanent=True,
+    )

@@ -1,0 +1,19 @@
+/* ---------- SAGE OS: one set of dots brought into order, stage by stage (home and our approach) ---------- */
+/* --pitch is the distance from one drawing to the next in the drawing's own units, so that before
+   the row is seen every dot waits in the first drawing's scatter; 0 keeps the dots in their own */
+.osf{--pitch:324;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.osf svg{display:block;width:100%;overflow:visible;margin-bottom:clamp(20px,2.4vw,36px)}
+.osf circle{transform:translate(calc(var(--x) * 1px),calc(var(--y) * 1px));transition:transform 1.2s var(--ease-soft),fill .8s;transition-delay:calc(var(--col) * .32s + var(--i) * 9ms)}
+.osf:not(.seen) circle{transform:translate(calc((var(--from-x) - var(--col) * var(--pitch)) * 1px),calc(var(--from-y) * 1px));fill:#C3C8B6}
+.osf .loose{fill:#C3C8B6}
+.osf .biology,.osf .leaf{fill:var(--color-lime)}
+.osf .environment{fill:var(--color-aqua)}
+.osf .behaviour{fill:var(--color-amber)}
+.osf .option{fill:var(--color-moss)}
+.osf .chosen{fill:var(--color-forest)}
+.osf .d3{margin-bottom:6px}
+.osf p{margin:0;max-width:30ch;color:var(--color-ink-2)}
+@media (hover:hover){.osf.seen li:hover circle{animation:osf-gather 1.1s var(--ease-soft) backwards;animation-delay:calc(var(--i) * 6ms)}}
+@keyframes osf-gather{from{transform:translate(calc(var(--from-y) * 1px),calc(var(--from-x) * 1px));fill:#C3C8B6}}
+@media (max-width:900px){.osf{--pitch:0;grid-template-columns:1fr 1fr;gap:48px 32px}}
+@media (max-width:560px){.osf{grid-template-columns:minmax(0,1fr);gap:36px}.osf li{display:grid;grid-template-columns:124px minmax(0,1fr);gap:24px;align-items:center}.osf svg{margin:0}}

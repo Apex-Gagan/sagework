@@ -1,0 +1,38 @@
+/* Films that loop by themselves (LoopVideo.tsx), and where they are used. */
+
+/* looping video */
+.lvid{position:relative;overflow:hidden;background:var(--color-paper)}
+.lvid img,.lvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lvid video{opacity:0;transition:opacity .6s var(--ease-soft)}
+.lvid video.on{opacity:1}
+.lvid-toggle{position:absolute;right:14px;bottom:14px;z-index:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--color-ink);opacity:0;transition:opacity .3s}
+.lvid:hover .lvid-toggle,.lvid-toggle:focus-visible{opacity:1}
+@media (hover:none){.lvid-toggle{opacity:1}}
+
+/* sound switch */
+.lvid-sound{position:absolute;left:16px;bottom:16px;z-index:1;display:flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--color-ink);font-size:.86rem;font-weight:500;box-shadow:0 10px 24px -12px rgba(12,13,11,.5);transition:background .3s}
+.lvid-sound:hover{background:#fff}
+.lvid-sound.on{background:var(--color-amber)}
+
+/* the home page's opening film, behind its copy */
+.vhero-video{position:absolute;inset:0;z-index:-2;background:#23261c}
+/* the copy covers the bottom edge, so hero controls sit top right */
+.vhero-video .lvid-toggle{top:18px;bottom:auto;right:max(18px,env(safe-area-inset-right,0px));opacity:1}
+.vhero-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(12,13,11,.74) 0%,rgba(12,13,11,.5) 42%,rgba(12,13,11,0) 76%),linear-gradient(0deg,rgba(12,13,11,.5) 0%,rgba(12,13,11,0) 46%)}
+@media (max-width:860px){
+  .vhero-scrim{background:linear-gradient(0deg,rgba(12,13,11,.86) 0%,rgba(12,13,11,.58) 55%,rgba(12,13,11,.12) 100%)}
+}
+/* portrait screens crop the film hard: follow the subjects, which sit right of centre */
+@media (max-aspect-ratio:1/1){.vhero-video img,.vhero-video video{object-position:76% 50%}}
+
+/* sense films, full width below each sense's text and panel */
+.svid{border-radius:28px}
+@media (max-width:900px){.svid{order:-1}}
+@media (max-width:760px){.svid{border-radius:22px}}
+/* soft white fade in from each corner; sits under the sound and pause buttons */
+.lvid.svid::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at top left,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 12%,rgba(255,255,255,0) 26%),
+    radial-gradient(ellipse at top right,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 12%,rgba(255,255,255,0) 26%),
+    radial-gradient(ellipse at bottom left,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 12%,rgba(255,255,255,0) 26%),
+    radial-gradient(ellipse at bottom right,rgba(255,255,255,.85) 0%,rgba(255,255,255,.35) 12%,rgba(255,255,255,0) 26%)}

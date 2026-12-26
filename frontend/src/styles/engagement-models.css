@@ -1,0 +1,22 @@
+/* engagement models: thick white cards standing at a slight angle, and turning to face the mouse. The icon
+   floats over the card, with its shadow on the face. */
+
+.model{--pad:clamp(18px,2.1vw,30px);--icon:40%;position:relative;aspect-ratio:7/8;border-radius:22px;transform-style:preserve-3d;transform:rotateX(var(--tip,5deg)) rotateY(var(--turn,-9deg));transition:transform .45s var(--ease-soft);
+  box-shadow:1px 1px 0 #C6DD93,2px 2px 0 #C2DA8D,3px 3px 0 #BED786,4px 4px 0 #BAD480,20px 30px 48px -22px rgba(56,74,10,.2)}
+.model-face{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:linear-gradient(145deg,#fff 40%,#F6F8EF)}
+.model svg{position:absolute;left:var(--pad);top:var(--pad);width:var(--icon);height:auto;aspect-ratio:1;overflow:visible;pointer-events:none}
+.model-icon{stroke:var(--color-lime);transform:translateZ(38px)}
+.model-shade{stroke:#2F3D08;translate:8% 13%;filter:blur(6px);opacity:.17}
+.model .d3{position:absolute;left:var(--pad);bottom:var(--pad);width:min-content;margin:0;font-size:clamp(1.55rem,2.65vw,2.45rem);line-height:1.02;transform:translateZ(12px)}
+
+@media (max-width:900px){
+
+  .model{--pad:clamp(16px,3.6vw,30px)}
+  .model .d3{font-size:clamp(1rem,5.3vw,2.45rem)}
+
+}
+@media (max-width:600px){
+
+  .model{border-radius:18px}
+  .model-shade{filter:blur(3px)}
+}
