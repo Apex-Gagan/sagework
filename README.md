@@ -56,8 +56,14 @@ Then open http://localhost:7002. (Live editing on 5173 expects Django on 8000.) 
 npm --prefix frontend run build
 ```
 
-(The `overrides` in `frontend/package.json` only work around an npm bug: without them `npm ci` rejects
-the lock file. Nothing in the site uses those two packages.)
+After adding or updating a package, check that Vercel will accept the lock file. Old versions of npm
+(11.6 for one) write it incomplete, and the deployment then stops at `npm ci`:
+
+```powershell
+cd frontend; npx npm@11 ci --dry-run
+```
+
+If that reports something missing, run `npx npm@11 install --package-lock-only` there.
 
 Tests, which need no database:
 
