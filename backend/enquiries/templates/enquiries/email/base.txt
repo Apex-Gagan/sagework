@@ -1,0 +1,14 @@
+{% autoescape off %}{{ kind|upper }}
+{{ heading }}
+Received {{ received }}
+{% for label, value, link in rows %}
+{{ label }}: {{ value|default:"—" }}{% endfor %}
+{% if message %}
+Message:
+{{ message }}
+{% endif %}
+{{ follow_up }}
+
+--
+Sent by the Sagework website.
+{% endautoescape %}

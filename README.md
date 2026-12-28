@@ -136,6 +136,20 @@ within about a minute. Neon's own table editor (console.neon.tech, Tables) works
 `API_TOKEN` and `VITE_MEDIA_BASE_URL`. `DEBUG` is not needed there, and has no effect if it is set:
 a live server always runs with it off (`backend/config/wsgi.py`).
 
+### Emails from the forms
+
+Each contact enquiry and full paper request is also emailed, once it is kept, from `FROM_EMAIL` to
+`TO_EMAIL` through Google Workspace's SMTP (`smtp.gmail.com`, port 587, TLS), with the account's app
+password in `APP_PASSWORD`. Give the hosting project the same three. Without them the forms still
+work; only the emails are not sent.
+
+- The email goes only to `TO_EMAIL`, never to an address a visitor typed; replying answers the
+  visitor (Reply-To). What they typed is escaped, and kept on one line in the subject and headers.
+- A failed email never loses a form: it is in the CMS either way, and the log names only the kind
+  of failure (such as `SMTPAuthenticationError 535`, a wrong or revoked app password).
+- At most 5 emails from one address, and 60 in all, in 10 minutes; forms past that are kept but not
+  emailed. The templates are in `backend/enquiries/templates/enquiries/email/`.
+
 Before launch, add a rate limit for `POST /forms/*` in the host's firewall: the forms are open to
 every visitor, so a script could otherwise fill the tables. The Privacy Notice also has to say that
 what is sent is kept.

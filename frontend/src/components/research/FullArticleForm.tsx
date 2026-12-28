@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { NOT_SENT, send, SendError } from '../../lib/api';
 import { fieldError } from '../../lib/fieldError';
 import { cx } from '../../lib/classes';
+import { SendButton } from '../shared/SendButton';
 
 const TITLE =
   'mb-2 font-display text-[clamp(1.4rem,2.6vw,1.75rem)] font-medium tracking-[-.03em]';
@@ -99,9 +100,9 @@ export function FullArticleForm({ title }: { title: string }) {
               </div>
             ))}
           </div>
-          <button type="submit" className="btn btn-dark mt-6.5" aria-disabled={sending || undefined}>
+          <SendButton className="btn-dark mt-6.5" sending={sending}>
             Request the full article
-          </button>
+          </SendButton>
           <p className="err mt-4 mb-0" role="alert">
             {notSent && NOT_SENT}
           </p>

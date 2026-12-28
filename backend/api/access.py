@@ -46,6 +46,12 @@ def for_browsers(view):
     return passed_on
 
 
+def client_address(request):
+    """The visitor's address, as the host in front (Vercel) gives it, for counting their tries."""
+    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
+    return forwarded.split(',')[0].strip() or request.META.get('REMOTE_ADDR', '')
+
+
 def _authorization():
     return f'Bearer {settings.API_TOKEN}'
 

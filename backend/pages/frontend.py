@@ -28,6 +28,15 @@ def built_asset(source):
         return None
 
 
+def built_path(source):
+    """The file the last build made of one of the app's files, on this server's disk; None if there
+    is no build yet."""
+    try:
+        return settings.FRONTEND_DIST / _manifest()[source]['file']
+    except (FileNotFoundError, KeyError):
+        return None
+
+
 def built_files():
     """The script to start, the scripts it will import and the stylesheets, from the last build."""
     try:
