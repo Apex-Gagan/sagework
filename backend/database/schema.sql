@@ -201,9 +201,22 @@ create table if not exists gutsy_personalities (
   aura text not null,
   perception text not null, -- how women see her, in their own words
   image text not null, -- her portrait in the bucket, drgutsy/LISTENER.png: shown at 9:16
+  -- Where her face is in the portrait, so that the cards can line the five faces up: the middle of
+  -- her glasses across and down (percent of the portrait's width and height), and how wide her
+  -- glasses are (percent of its width). face_width = 0 shows the portrait as it is.
+  face_x integer not null default 50,
+  face_y integer not null default 25,
+  face_width integer not null default 0,
+  -- Her place in the hero's fan, left to right: the middle one is in front. `position` orders the cards.
+  hero_position integer not null default 0,
   position integer not null default 0,
   published boolean not null default true
 );
+
+alter table gutsy_personalities add column if not exists face_x integer not null default 50;
+alter table gutsy_personalities add column if not exists face_y integer not null default 25;
+alter table gutsy_personalities add column if not exists face_width integer not null default 0;
+alter table gutsy_personalities add column if not exists hero_position integer not null default 0;
 
 -- DrGutsy's own accounts, beside her reels. The footer's icons are Sagework's (social_links).
 create table if not exists gutsy_social_links (

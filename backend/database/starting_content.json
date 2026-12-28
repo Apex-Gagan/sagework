@@ -692,16 +692,6 @@
   ],
   "gutsy_personalities": [
     {
-      "name": "The Listener",
-      "also_called": "",
-      "driven_by": "Empathy and compassion",
-      "personality": "Compassionate, patient, observant and emotionally intelligent.",
-      "aura": "Calm, warm, non-judgemental and fully present.",
-      "perception": "She understands what I am experiencing, and I can speak honestly with her.",
-      "image": "drgutsy/LISTENER.png",
-      "position": 1
-    },
-    {
       "name": "The Scientist",
       "also_called": "",
       "driven_by": "Evidence-based science",
@@ -709,7 +699,11 @@
       "aura": "Composed, credible, focused and intellectually confident.",
       "perception": "I can trust her facts because she understands the science and communicates it responsibly.",
       "image": "drgutsy/SCIENTIST.png",
-      "position": 2
+      "face_x": 49,
+      "face_y": 26,
+      "face_width": 20,
+      "hero_position": 3,
+      "position": 1
     },
     {
       "name": "The Investigator",
@@ -719,6 +713,24 @@
       "aura": "Energetic, independent, sharp and intellectually restless.",
       "perception": "She will look deeper, challenge assumptions and investigate what others may have overlooked.",
       "image": "drgutsy/INVESTIGATOR.jpeg",
+      "face_x": 50,
+      "face_y": 26,
+      "face_width": 17,
+      "hero_position": 2,
+      "position": 2
+    },
+    {
+      "name": "The Happy Solution Provider",
+      "also_called": "",
+      "driven_by": "Happiness",
+      "personality": "Optimistic, practical, decisive, resourceful and encouraging.",
+      "aura": "Bright, confident, energetic and reassuring.",
+      "perception": "She understands the problem and can help me take the next practical step.",
+      "image": "drgutsy/Happiness_solution_provider.png",
+      "face_x": 56,
+      "face_y": 24,
+      "face_width": 31,
+      "hero_position": 4,
       "position": 3
     },
     {
@@ -729,16 +741,24 @@
       "aura": "Peaceful, centred, joyful and internally stable.",
       "perception": "She helps me pause, understand myself and see the deeper connection between my body, mind and life.",
       "image": "drgutsy/SAGE-1.png",
+      "face_x": 46,
+      "face_y": 18,
+      "face_width": 20,
+      "hero_position": 5,
       "position": 4
     },
     {
-      "name": "The Happy Solution Provider",
+      "name": "The Listener",
       "also_called": "",
-      "driven_by": "Happiness",
-      "personality": "Optimistic, practical, decisive, resourceful and encouraging.",
-      "aura": "Bright, confident, energetic and reassuring.",
-      "perception": "She understands the problem and can help me take the next practical step.",
-      "image": "drgutsy/Happiness_solution_provider.png",
+      "driven_by": "Empathy and compassion",
+      "personality": "Compassionate, patient, observant and emotionally intelligent.",
+      "aura": "Calm, warm, non-judgemental and fully present.",
+      "perception": "She understands what I am experiencing, and I can speak honestly with her.",
+      "image": "drgutsy/LISTENER.png",
+      "face_x": 53,
+      "face_y": 19,
+      "face_width": 27,
+      "hero_position": 1,
       "position": 5
     }
   ],

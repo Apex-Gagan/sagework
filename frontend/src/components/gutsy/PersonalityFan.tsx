@@ -18,25 +18,29 @@ const place = (fromMiddle: number) => {
 };
 
 /**
- * DrGutsy's five personalities as a hand of cards. They fan out when the page opens; a card lifts on
- * hover or focus, and picking one opens her below.
+ * DrGutsy's five personalities as a hand of cards, in their own order: the middle one is in front,
+ * with her name showing. They fan out when the page opens; a card lifts on hover or focus, and
+ * picking one opens her below.
  */
 export function PersonalityFan({ onPick }: { onPick: (index: number) => void }) {
-  const people = CONTENT.gutsyPersonalities;
+  // In the fan's own order (heroPosition), each keeping her place among the cards for onPick.
+  const people = CONTENT.gutsyPersonalities
+    .map((person, card) => ({ ...person, card }))
+    .sort((a, b) => a.heroPosition - b.heroPosition || a.card - b.card);
   const middle = (people.length - 1) / 2;
 
   return (
     <div className="gfan">
-      {people.map(({ name, image }, index) => {
+      {people.map(({ name, image, card }, index) => {
         const fromMiddle = index - middle;
         return (
           <button
             key={name}
             type="button"
-            className="gfan-card"
+            className={fromMiddle === 0 ? 'gfan-card mid' : 'gfan-card'}
             style={{ ...place(fromMiddle), '--i': index } as CSSProperties}
             aria-label={`Meet ${name}`}
-            onClick={() => onPick(index)}
+            onClick={() => onPick(card)}
           >
             <img src={imageUrl(image)} alt="" decoding="async" />
             <span className="gfan-name" aria-hidden="true">

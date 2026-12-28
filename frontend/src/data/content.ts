@@ -147,6 +147,13 @@ export interface GutsyPersonality {
   perception: string;
   /** Her portrait in the R2 bucket, shown at 9:16. */
   image: string;
+  /** The middle of her glasses, in percent of the portrait's width and height. */
+  faceX: number;
+  faceY: number;
+  /** How wide her glasses are, in percent of the portrait's width; 0: shown as it is. */
+  faceWidth: number;
+  /** Her place in the hero's fan, left to right. The list itself is in the cards' order. */
+  heroPosition: number;
 }
 
 export interface Question {
