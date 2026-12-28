@@ -372,6 +372,43 @@
       "position": 17
     }
   ],
+  "sense_stats": [
+    {
+      "sense": "sight",
+      "focus": "Design for cognition",
+      "figure": "26%",
+      "finding": "Faster reading progress among students in classrooms with the most daylight.",
+      "imperative": "Design light for learning and performance."
+    },
+    {
+      "sense": "sound",
+      "focus": "Design for health",
+      "figure": "8%",
+      "finding": "Higher ischaemic heart disease risk for every 10 dB increase in road traffic noise exposure.",
+      "imperative": "Design acoustics for concentration and cardiovascular health."
+    },
+    {
+      "sense": "smell",
+      "focus": "Design for sensory wellbeing",
+      "figure": "22.2%",
+      "finding": "Of the population experiences impaired smell, with implications for safety and wellbeing.",
+      "imperative": "Design olfactory environments for safety and emotional wellbeing."
+    },
+    {
+      "sense": "taste",
+      "focus": "Design for metabolic health",
+      "figure": "23%",
+      "finding": "Fewer calories purchased from the least healthy foods following workplace cafeteria redesign and food labelling.",
+      "imperative": "Design food systems that enable healthier choices."
+    },
+    {
+      "sense": "touch",
+      "focus": "Design for physical resilience",
+      "figure": "47%",
+      "finding": "Lower odds of lower-back pain following workplace ergonomic interventions, across pooled research.",
+      "imperative": "Design physical environments around human biology."
+    }
+  ],
   "articles": [
     {
       "date": "2026-11-27",

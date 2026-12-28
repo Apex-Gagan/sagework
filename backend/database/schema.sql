@@ -76,6 +76,21 @@ create table if not exists evidence_sources (
   published boolean not null default true
 );
 
+-- ---------- About: the Five Senses ----------
+
+-- One figure for each sense, shown beside its film (from the Five Senses website brief). The brief
+-- asks for every source to be confirmed and linked before the site goes live, so a figure without a
+-- `source_url` is shown only while site_settings.show_pending is on.
+create table if not exists sense_stats (
+  sense text primary key check (sense in ('sight', 'sound', 'smell', 'taste', 'touch')),
+  focus text not null, -- such as 'Design for cognition'
+  figure text not null, -- as it is shown, such as '26%' or '22.2%'
+  finding text not null, -- the evidence, in one line, read on from the figure
+  imperative text not null, -- the design imperative, in bold
+  source_url text not null default '', -- the confirmed primary reference
+  published boolean not null default true
+);
+
 -- ---------- articles, news, podcast, reels ----------
 
 -- Articles & Blogs, and News & Media: the latest date first. While a table is empty, its part of the

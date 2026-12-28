@@ -140,6 +140,23 @@ COLLECTIONS = [
         intro='Sent with “Read full article” under a white paper’s summary.',
         can_add=False, inbox=True, on_site=False,
     ),
+    # ---------- about ----------
+    Collection(
+        'sense-stats', 'sense_stats', 'Five Senses figures', 'figure', 'About',
+        fields=(
+            Field('sense', 'Sense', 'choice', fixed=True, options=(('sight', 'Sight'), ('sound', 'Sound'), ('smell', 'Smell'), ('taste', 'Taste'), ('touch', 'Touch'))),
+            Field('focus', 'Focus', help='Such as “Design for cognition”.'),
+            Field('figure', 'Figure', pattern=r'[\d.,]+\s*%?', pattern_message='A number, with % if it is a share, such as 26% or 22.2%.', help='Shown large, counting up to it, such as 26% or 22.2%.'),
+            Field('finding', 'Finding', 'long', help='The evidence in one line, read on from the figure.'),
+            Field('imperative', 'Design imperative', help='Shown in bold.'),
+            Field('source_url', 'Source', 'url', required=False, help='The confirmed primary reference, behind a small “Source” link. Until a figure has one, it shows only while “Show unfinished parts” is on in Site settings.'),
+            PUBLISHED,
+        ),
+        columns=('sense', 'figure', 'focus', 'source_url', 'published'),
+        order="array_position(array['sight', 'sound', 'smell', 'taste', 'touch'], sense)", pk='sense',
+        search=('focus', 'finding', 'imperative'), can_add=False,
+        intro='One figure for each sense, beside its film in The Five Senses on About.',
+    ),
     # ---------- knowledge ----------
     Collection(
         'articles', 'articles', 'LinkedIn articles', 'article', 'Knowledge',
@@ -347,7 +364,7 @@ COLLECTIONS = [
 
 BY_KEY = {collection.key: collection for collection in COLLECTIONS}
 
-GROUPS = ('Inbox', 'Knowledge', 'Media', 'What we do', 'DrGutsy', 'Site')
+GROUPS = ('Inbox', 'About', 'Knowledge', 'Media', 'What we do', 'DrGutsy', 'Site')
 NAVIGATION = [
     (group, [(c.key, c.title) for c in COLLECTIONS if c.group == group]) for group in GROUPS
 ]
