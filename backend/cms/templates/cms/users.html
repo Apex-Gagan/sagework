@@ -1,0 +1,23 @@
+{% extends 'cms/base.html' %}
+{% block title %}Users{% endblock %}
+{% block main %}
+<p class="crumb"><a href="/admin/cms">CMS</a> · Account</p>
+<div class="top">
+  <div><h1>Users</h1><p class="intro" style="margin:0">Who can sign in to the CMS. Accounts are never deleted: untick “Can sign in” to take access away.</p></div>
+  <a class="btn" href="/admin/cms/users/new">New user</a>
+</div>
+<table>
+  <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Access</th><th scope="col">Last signed in</th></tr></thead>
+  <tbody>
+  {% for person in people %}
+    <tr{% if not person.active %} class="hidden"{% endif %}>
+      <td><a href="/admin/cms/users/{{ person.id }}">{{ person.name }}</a>{% if person.id == user.id %} <span class="muted">(you)</span>{% endif %}</td>
+      <td>{{ person.email }}</td>
+      <td>{{ person.role_name }}</td>
+      <td>{% if not person.active %}<span class="tag off">No access</span>{% elif person.locked %}<span class="tag new">Locked for now</span>{% else %}<span class="tag done">Can sign in</span>{% endif %}</td>
+      <td>{{ person.last_login }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

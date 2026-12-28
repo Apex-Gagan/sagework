@@ -1,0 +1,17 @@
+{% extends 'cms/base.html' %}
+{% block title %}Activity{% endblock %}
+{% block main %}
+<p class="crumb"><a href="/admin/cms">CMS</a> · Account</p>
+<h1>Activity</h1>
+<p class="intro">The latest 300 changes and sign-ins, newest first.</p>
+<table>
+  <thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th><th scope="col">Where</th><th scope="col">Fields</th></tr></thead>
+  <tbody>
+  {% for entry in entries %}
+    <tr><td>{{ entry.when }}</td><td>{{ entry.name|default:'—' }}</td><td>{{ entry.action|capfirst }}</td><td>{{ entry.where }}{% if entry.item %} · <span class="muted">{{ entry.item|truncatechars:50 }}</span>{% endif %}</td><td class="muted">{{ entry.fields }}</td></tr>
+  {% empty %}
+    <tr><td class="empty" colspan="5">Nothing yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

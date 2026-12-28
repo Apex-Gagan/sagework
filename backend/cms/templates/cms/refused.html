@@ -1,0 +1,8 @@
+{% extends 'cms/base.html' %}
+{% block title %}Not possible{% endblock %}
+{% block body %}
+{% if user %}{{ block.super }}{% else %}
+<div class="login"><div class="panel"><h1>Not possible</h1><p class="intro">{{ message }}</p><a class="btn line" href="/admin/cms/login">Go to sign in</a></div></div>
+{% endif %}
+{% endblock %}
+{% block main %}<h1>Not possible</h1><p class="intro">{{ message }}</p><a class="btn line" href="/admin/cms">Back to the CMS</a>{% endblock %}

@@ -38,7 +38,7 @@ def for_browsers(view):
 
     @wraps(view)
     def passed_on(request):
-        if not _from_this_site(request):
+        if not from_this_site(request):
             return JsonResponse({'errors': {}}, status=403)
         request.META['HTTP_AUTHORIZATION'] = _authorization()
         return view(request)
@@ -50,7 +50,7 @@ def _authorization():
     return f'Bearer {settings.API_TOKEN}'
 
 
-def _from_this_site(request):
+def from_this_site(request):
     """Whether a page of this site sent it. Browsers say so themselves; pages cannot change it."""
     sent_by = request.META.get('HTTP_SEC_FETCH_SITE')
     if sent_by:

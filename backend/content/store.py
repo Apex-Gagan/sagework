@@ -30,3 +30,10 @@ def site_content():
             logger.exception('The content could not be read again; showing the last read.')
         _read_at = now
     return _content
+
+
+def forget():
+    """Has the next page read the content again, after a change in the CMS. Until then, and if the
+    database cannot be reached, the content last read stays."""
+    global _read_at
+    _read_at = float('-inf')

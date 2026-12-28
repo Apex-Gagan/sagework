@@ -43,11 +43,11 @@ def page(request, name):
 def elsewhere(request, path):
     """
     Any other address. One from the earlier site, a section written as /page/section and a page with
-    a slash at the end all lead to their place now; the rest lead home. Files, the API and
-    the forms are not pages: what is missing there is missing.
+    a slash at the end all lead to their place now; the rest lead home. Files, the API, the
+    forms and the CMS are not pages: what is missing there is missing.
     """
     parts = [part for part in path.split('/') if part]
-    if path.startswith(('api/', 'forms/', 'static/')) or (parts and '.' in parts[-1]):
+    if path.startswith(('api/', 'forms/', 'static/', 'admin/')) or (parts and '.' in parts[-1]):
         raise Http404
     page_name, section = (*parts, '', '')[:2]
     target = resolve(page_name, section, site_content()['settings']['showPending'])

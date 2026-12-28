@@ -13,11 +13,25 @@ def through_vite(request):
     return settings.DEVELOPMENT and 'X-Vite-Dev' in request.headers
 
 
+def _manifest():
+    """What the last build made of each file of the app."""
+    manifest_file = settings.FRONTEND_DIST / '.vite' / 'manifest.json'
+    return json.loads(manifest_file.read_text(encoding='utf-8'))
+
+
+def built_asset(source):
+    """Where the last build put one of the app's files, such as src/assets/brand-logo.png; None if
+    there is no build yet."""
+    try:
+        return f'{settings.STATIC_URL}{_manifest()[source]["file"]}'
+    except (FileNotFoundError, KeyError):
+        return None
+
+
 def built_files():
     """The script to start, the scripts it will import and the stylesheets, from the last build."""
-    manifest_file = settings.FRONTEND_DIST / '.vite' / 'manifest.json'
     try:
-        manifest = json.loads(manifest_file.read_text(encoding='utf-8'))
+        manifest = _manifest()
     except FileNotFoundError as error:
         raise ImproperlyConfigured(
             'The React app has not been built. Run `npm run build` in frontend/, or open the site '

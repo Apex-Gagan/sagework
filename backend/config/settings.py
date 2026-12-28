@@ -3,7 +3,8 @@ Settings for the Sagework site. What differs between machines comes from the .en
 the project, or from the hosting project's own environment variables; .env.example lists them.
 
 The data lives in Neon and is reached with plain SQL (see database/neon.py), so Django's ORM, and
-with it the admin, sessions and logins, are not part of this project.
+with it the admin, sessions and logins, are not part of this project. The CMS at /admin/cms has its
+own sign-in and users, in Neon too (see cms/).
 """
 
 import os
@@ -52,6 +53,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'database',
     'pages',
+    'cms',
 ]
 
 MIDDLEWARE = [

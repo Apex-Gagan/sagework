@@ -1,0 +1,30 @@
+{% extends 'cms/base.html' %}
+{% block title %}{{ collection.title }}{% endblock %}
+{% block main %}
+<p class="crumb"><a href="/admin/cms">CMS</a> · {{ collection.group }}</p>
+<div class="top">
+  <div><h1>{{ collection.title }}</h1>{% if collection.intro %}<p class="intro" style="margin:0">{{ collection.intro }}</p>{% endif %}</div>
+  {% if collection.can_add %}<a class="btn" href="/admin/cms/{{ collection.key }}/new">New {{ collection.one }}</a>{% endif %}
+</div>
+<form class="tools" method="get">
+  {% if collection.search %}<input type="search" name="q" value="{{ search }}" placeholder="Search" aria-label="Search {{ collection.title }}">{% endif %}
+  {% if statuses %}<select name="status" aria-label="Status"><option value="">Any status</option>{% for value, label in statuses %}<option value="{{ value }}"{% if status == value %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>{% endif %}
+  {% if collection.search or statuses %}<button class="btn line small" type="submit">Show</button>{% if search or status %}<a class="linkish" href="/admin/cms/{{ collection.key }}">Clear</a>{% endif %}{% endif %}
+  <span class="count">{{ total }} {% if total == 1 %}{{ collection.one }}{% else %}in all{% endif %}</span>
+</form>
+<table>
+  <thead><tr>{% for column in columns %}<th scope="col">{{ column.label }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for row in table %}
+    <tr{% if row.hidden %} class="hidden"{% endif %}>
+      {% for cell in row.cells %}
+      <td{% if cell.path %} class="path"{% endif %}>{% if forloop.first %}<a href="{{ row.href }}">{{ cell.text }}</a>{% elif cell.text == 'Shown' %}<span class="tag done">Shown</span>{% elif cell.text == 'Hidden' %}<span class="tag off">Hidden</span>{% elif forloop.last and row.status %}<span class="tag {% if row.status == 'new' %}new{% elif row.status == 'done' %}done{% else %}prog{% endif %}">{{ cell.text }}</span>{% else %}{{ cell.text }}{% endif %}</td>
+      {% endfor %}
+    </tr>
+  {% empty %}
+    <tr><td class="empty" colspan="{{ columns|length }}">{% if search or status %}Nothing matches.{% else %}Nothing here yet.{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if last > 1 %}<div class="pages">{% if previous %}<a class="btn line small" href="{{ previous }}">Previous</a>{% endif %}Page {{ number }} of {{ last }}{% if next %}<a class="btn line small" href="{{ next }}">Next</a>{% endif %}</div>{% endif %}
+{% endblock %}
