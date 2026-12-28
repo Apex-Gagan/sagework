@@ -1,0 +1,18 @@
+{% extends 'cms/base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block body %}
+<div class="login">
+  <div class="panel">
+    <p class="brand" style="padding:0;margin:0 0 22px">{% include 'cms/logo.html' %}<span>CMS</span></p>
+    <h1>Sign in</h1>
+    <p class="intro">For the Sagework team. Ask an admin for an account.</p>
+    {% if error %}<div class="notice bad" role="alert">{{ error }}</div>{% endif %}
+    <form class="edit" method="post" action="/admin/cms/login" novalidate>
+      <input type="hidden" name="next" value="{{ next }}">
+      <div class="field"><label for="id_email">Email</label><input type="email" name="email" id="id_email" value="{{ form.email.value|default:'' }}" autocomplete="username" required autofocus></div>
+      <div class="field"><label for="id_password">Password</label><input type="password" name="password" id="id_password" autocomplete="current-password" required></div>
+      <div><button class="btn" type="submit">Sign in</button></div>
+    </form>
+  </div>
+</div>
+{% endblock %}

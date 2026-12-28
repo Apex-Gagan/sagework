@@ -11,7 +11,8 @@ DATABASE_DIR = Path(__file__).resolve().parents[2]
 class Command(BaseCommand):
     help = (
         'Creates the tables that are missing in the Neon database, and puts the starting content in '
-        'the ones it has just created. Tables that were already there are left as they are.'
+        'the ones it has just created. Tables that were already there keep their rows; columns added '
+        'to them since (alter table … add column if not exists) are added.'
     )
 
     def handle(self, **options):
@@ -23,7 +24,11 @@ class Command(BaseCommand):
             (DATABASE_DIR / 'starting_content.json').read_text(encoding='utf-8')
         )
         schema = (DATABASE_DIR / 'schema.sql').read_text(encoding='utf-8')
-        statements = [(statement, []) for statement in schema.split(';\n') if 'create' in statement]
+        statements = [
+            (statement, [])
+            for statement in schema.split(';\n')
+            if 'create table' in statement or 'alter table' in statement
+        ]
         filled = {table: rows for table, rows in content.items() if table not in existing}
         for table, rows in filled.items():
             # Postgres takes the rows apart itself, with each column's own type.
@@ -38,4 +43,4 @@ class Command(BaseCommand):
         for table, rows in filled.items():
             self.stdout.write(f'{table}: created with {len(rows)} rows')
         if not filled:
-            self.stdout.write('The content is already there; nothing was changed.')
+            self.stdout.write('Every table already had its content; any missing tables or columns were added.')

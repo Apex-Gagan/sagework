@@ -201,7 +201,10 @@ create table if not exists enquiries (
   role text not null default '',
   country text not null default '',
   enquiry_type text not null,
-  message text not null
+  message text not null,
+  -- the team's own follow-up, set in the CMS
+  status text not null default 'new' check (status in ('new', 'in progress', 'done')),
+  notes text not null default ''
 );
 
 -- "Read full article", under a white paper's summary.
@@ -212,5 +215,66 @@ create table if not exists article_requests (
   name text not null,
   company text not null,
   email text not null,
-  mobile text not null default ''
+  mobile text not null default '',
+  status text not null default 'new' check (status in ('new', 'in progress', 'done')),
+  notes text not null default ''
+);
+
+-- Added after the two tables above were first made: setup_database adds them where they are missing.
+alter table enquiries add column if not exists status text not null default 'new'
+  check (status in ('new', 'in progress', 'done'));
+alter table enquiries add column if not exists notes text not null default '';
+alter table article_requests add column if not exists status text not null default 'new'
+  check (status in ('new', 'in progress', 'done'));
+alter table article_requests add column if not exists notes text not null default '';
+
+-- ---------- the CMS at /admin/cms ----------
+-- Nothing is ever deleted through it: content is taken off the site with `published`, and people
+-- lose access with `active`.
+
+-- Who may sign in. The password is kept only as a hash (Django's PBKDF2), which never leaves the
+-- server. The first admin is made with `python backend/manage.py create_cms_user`.
+create table if not exists cms_users (
+  id integer primary key generated always as identity,
+  email text not null unique check (email = lower(email)),
+  name text not null,
+  -- an admin also manages the CMS's users and sees its activity
+  role text not null default 'editor' check (role in ('admin', 'editor')),
+  -- only ever a hash: a password typed in here as it is would never sign in
+  password_hash text not null constraint cms_users_password_hashed
+    check (password_hash ~ '^(pbkdf2_sha256|argon2|scrypt|bcrypt_sha256)[$]'),
+  active boolean not null default true,
+  -- after 5 wrong passwords in a row the account is locked for 15 minutes
+  failed_logins integer not null default 0,
+  locked_until timestamptz,
+  last_login_at timestamptz,
+  created_at timestamptz not null default now(),
+  created_by integer references cms_users (id)
+);
+
+-- The same rule, for a table made before it: in Neon's table editor a password typed in as it is
+-- would otherwise be kept as it is. Use `create_cms_user`, or Users in the CMS, instead.
+alter table cms_users drop constraint if exists cms_users_password_hashed,
+  add constraint cms_users_password_hashed
+  check (password_hash ~ '^(pbkdf2_sha256|argon2|scrypt|bcrypt_sha256)[$]');
+
+-- A signed-in browser. Its cookie holds a random token; only the token's SHA-256 is kept here.
+create table if not exists cms_sessions (
+  token_hash text primary key,
+  user_id integer not null references cms_users (id),
+  csrf text not null, -- what each of its forms must send back
+  created_at timestamptz not null default now(),
+  expires_at timestamptz not null,
+  ended_at timestamptz -- signed out, or its password changed
+);
+
+-- Every change made in the CMS, and every sign-in.
+create table if not exists cms_log (
+  id integer primary key generated always as identity,
+  at timestamptz not null default now(),
+  user_id integer references cms_users (id),
+  action text not null, -- 'create', 'update', 'sign in', 'sign out', 'password'
+  collection text not null default '',
+  item text not null default '',
+  changes jsonb not null default '{}'
 );

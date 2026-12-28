@@ -1,0 +1,30 @@
+{% extends 'cms/base.html' %}
+{% block title %}{% if creating %}New {{ collection.one }}{% else %}{{ collection.title }}{% endif %}{% endblock %}
+{% block main %}
+<p class="crumb"><a href="/admin/cms">CMS</a> · {% if collection.single %}{{ collection.group }}{% else %}<a href="/admin/cms/{{ collection.key }}">{{ collection.title }}</a>{% endif %}</p>
+<h1>{% if creating %}New {{ collection.one }}{% elif collection.single %}{{ collection.title }}{% else %}{{ heading|default:collection.one|capfirst }}{% endif %}</h1>
+{% if collection.intro and collection.single %}<p class="intro">{{ collection.intro }}</p>{% endif %}
+{% if saved %}<div class="notice good" role="status">Saved.{% if collection.on_site %} The site shows it within about a minute.{% endif %}</div>{% endif %}
+{% if unchanged %}<div class="notice quiet" role="status">Nothing had changed, so nothing was saved.</div>{% endif %}
+{% for error in form.non_field_errors %}<div class="notice bad" role="alert">{{ error }}</div>{% endfor %}
+<div class="{% if collection.inbox %}row{% endif %}">
+  {% if fixed %}
+  <div class="panel" style="margin-bottom:18px">
+    {% if collection.inbox %}<h2>What they sent</h2>{% endif %}
+    <dl class="sent">{% for label, value in fixed %}<dt>{{ label }}</dt><dd>{{ value|default:'—' }}</dd>{% endfor %}</dl>
+    {% if reply_to %}<p style="margin:18px 0 0"><a class="btn line small" href="mailto:{{ reply_to }}">Reply by email</a></p>{% endif %}
+  </div>
+  {% endif %}
+  <div class="panel">
+    {% if collection.inbox %}<h2>Follow-up</h2>{% endif %}
+    <form class="edit" method="post" novalidate>
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% include 'cms/fields.html' %}
+      <div class="actions">
+        <button class="btn" type="submit">{% if creating %}Add {{ collection.one }}{% else %}Save{% endif %}</button>
+        {% if not collection.single %}<a class="linkish" href="/admin/cms/{{ collection.key }}">Back to the list</a>{% endif %}
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

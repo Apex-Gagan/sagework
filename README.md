@@ -27,7 +27,8 @@ python backend/manage.py setup_database
 ```
 
 The last one creates the tables that are missing and fills only those, from
-`backend/database/starting_content.json`. It never touches a table that is already there.
+`backend/database/starting_content.json`. A table that is already there keeps its rows; it only gains
+the columns added to `schema.sql` since (as `alter table … add column if not exists`).
 
 ## Working on it
 
@@ -68,13 +69,15 @@ If that reports something missing, run `npx npm@11 install --package-lock-only` 
 Tests, which need no database:
 
 ```powershell
-python backend/manage.py test api config content enquiries pages
+python backend/manage.py test api config content enquiries pages cms
 ```
 
 ## Changing the content
 
-Edit the rows in Neon's own table editor (console.neon.tech, Tables). The site shows a change within
-about a minute. `backend/database/schema.sql` says what each table and column is for.
+Sign in to the CMS at `/admin/cms` (http://localhost:8000/admin/cms here). It edits every table below,
+and shows what visitors sent, with a status and notes for the follow-up. The site shows a change
+within about a minute. Neon's own table editor (console.neon.tech, Tables) works too;
+`backend/database/schema.sql` says what each table and column is for.
 
 | Table | What it holds |
 | --- | --- |
@@ -86,6 +89,32 @@ about a minute. `backend/database/schema.sql` says what each table and column is
 | `questions` | DrGutsy's questions |
 | `social_links`, `site_settings` | Social accounts; which unfinished parts are shown |
 | `enquiries`, `article_requests` | What visitors sent: the contact form and "Read full article" |
+| `cms_users`, `cms_sessions`, `cms_log` | The CMS: who may sign in, who is signed in, who changed what |
+
+### The CMS
+
+- **The first admin**: make it once, from the top folder. It asks for the name and the password,
+  twice, without showing it:
+
+  ```powershell
+  python backend/manage.py create_cms_user --email you@example.com
+  ```
+
+  Do not add users in Neon's table editor: it would keep the password as typed, so the database
+  refuses anything in `password_hash` that is not a hash.
+
+  After that, admins add the others in the CMS under Users, as Admin or Editor. Editors change the
+  content and follow up what visitors sent; admins also manage users and see the Activity log.
+- **Nothing can be deleted**, by anyone. Untick "Shown on the site" to take something off the site,
+  and "Can sign in" to take a person's access away. Every change and sign-in is kept in `cms_log`.
+- **Passwords** are kept only as hashes (Django's PBKDF2) and never reach a page. After 5 wrong
+  passwords in a row an account is locked for 15 minutes. A forgotten password: an admin sets a new
+  one under Users, or, if no admin can sign in,
+  `python backend/manage.py create_cms_user --email you@example.com --reset`.
+- A sign-in lasts 12 hours. The cookie holds a random token that scripts cannot read; the database
+  keeps only its hash. Every form must come from the CMS's own pages and carry the session's token.
+- Files (white papers' Word documents, reel videos and covers) are uploaded to the Cloudflare bucket
+  first; the CMS keeps their path.
 
 ## Security
 

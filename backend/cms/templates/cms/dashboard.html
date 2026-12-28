@@ -1,0 +1,20 @@
+{% extends 'cms/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block main %}
+<h1>Hello, {{ user.name }}</h1>
+<p class="intro">Everything the site shows from the database, and what visitors have sent. Changes show on the site within about a minute. Nothing can be deleted here: untick “Shown on the site” to take something off it.</p>
+<h2>Inbox</h2>
+<div class="cards">
+  {% for c, fresh, all in inbox %}
+  <a class="card{% if fresh %} alert{% endif %}" href="/admin/cms/{{ c.key }}{% if fresh %}?status=new{% endif %}"><b>{{ c.title }}</b><div class="big">{{ fresh }}</div><span>new · {{ all }} in all</span></a>
+  {% endfor %}
+</div>
+{% for group, items in groups %}
+<h2>{{ group }}</h2>
+<div class="cards">
+  {% for c, all in items %}
+  <a class="card" href="/admin/cms/{{ c.key }}"><b>{{ c.title }}</b><span>{% if c.single %}Edit{% else %}{{ all }} {% if all == 1 %}item{% else %}items{% endif %}{% endif %}</span></a>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}
