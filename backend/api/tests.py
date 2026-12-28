@@ -34,6 +34,8 @@ class ApiTestCase(SimpleTestCase):
             ('query', patch('enquiries.views.query')),
             ('content', patch('content.views.site_content', return_value=CONTENT)),
             ('page_content', patch('pages.views.site_content', return_value=CONTENT)),
+            # emailing the forms is tested in enquiries.tests
+            ('notify', patch('enquiries.views.notify')),
         ):
             setattr(self, name, value.start())
             self.addCleanup(value.stop)
@@ -115,6 +117,7 @@ class SecretTests(ApiTestCase):
         super().setUp()
         address = urlsplit(settings.DATABASE_URL)
         secrets = [settings.API_TOKEN, settings.DATABASE_URL, address.password, address.hostname]
+        secrets += [settings.EMAIL_HOST_PASSWORD] if settings.EMAIL_HOST_PASSWORD else []
         self.traces = set()
         for secret in secrets:
             encoded = b64encode(secret.encode()).decode().rstrip('=')

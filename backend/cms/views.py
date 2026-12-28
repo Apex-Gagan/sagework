@@ -6,6 +6,7 @@ from django.http import Http404
 from django.shortcuts import redirect
 from django.views.decorators.http import require_http_methods
 
+from api.access import client_address
 from database.neon import DatabaseError, query
 
 from . import accounts, editing
@@ -27,11 +28,6 @@ def _safe_next(target):
     return HOME
 
 
-def _address(request):
-    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
-    return forwarded.split(',')[0].strip() or request.META.get('REMOTE_ADDR', '')
-
-
 @require_http_methods(['GET', 'HEAD', 'POST'])
 def login(request):
     try:
@@ -42,7 +38,7 @@ def login(request):
         if request.method == 'POST':
             if not same_site(request):
                 return harden(refused(request, 'Sign in from the CMS’s own page.'))
-            if accounts.too_many_tries(_address(request)):
+            if accounts.too_many_tries(client_address(request)):
                 return harden(refused(request, 'Too many attempts. Wait a few minutes, then try again.', 429))
             user = form.is_valid() and accounts.authenticate(form.cleaned_data['email'], form.cleaned_data['password'])
             if user:

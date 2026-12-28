@@ -49,6 +49,12 @@ h2{font-size:1.1rem;letter-spacing:-.02em;font-weight:600;margin:0 0 12px}
 .btn.line{background:transparent;color:var(--ink)}
 .btn.line:hover{background:var(--ink);color:#fff}
 .btn.small{height:32px;padding:0 13px;font-size:.88rem}
+/* on its way: the words give way to a spinner, at the same width */
+.btn.busy{position:relative;color:transparent!important;cursor:progress;pointer-events:none}
+.btn.busy::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+.btn.line.busy::after{border-color:rgba(12,13,11,.2);border-top-color:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.btn.busy::after{animation:none}}
 .linkish{background:none;border:0;padding:0;font:inherit;color:var(--ink2);text-decoration:underline;cursor:pointer}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.4vw,28px)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
@@ -139,5 +145,6 @@ dl.sent dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
   <main>{% block main %}{% endblock %}</main>
 </div>
 {% endblock %}
+<script>{{ script|safe }}</script>
 </body>
 </html>

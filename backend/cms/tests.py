@@ -8,7 +8,7 @@ from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.test import SimpleTestCase, override_settings
 
-from cms import accounts, editing, urls
+from cms import accounts, editing, guard, urls
 from cms.collections import BY_KEY, COLLECTIONS, reel_code, youtube_id
 
 CMS = settings.BASE_DIR / 'cms'
@@ -208,7 +208,10 @@ class PageTests(CmsTestCase):
                 self.assertEqual(response['X-Robots-Tag'], 'noindex, nofollow')
                 self.assertEqual(response['X-Frame-Options'], 'DENY')
                 self.assertIn("frame-ancestors 'none'", response['Content-Security-Policy'])
-                self.assertNotIn('<script', response.content.decode())
+                scripts = re.findall(r'<script[^>]*>(.*?)</script>', response.content.decode(), re.S)
+                self.assertLessEqual(set(scripts), {guard.SCRIPT})
+                self.assertIn(f"script-src 'sha256-{guard.SCRIPT_HASH}'", response['Content-Security-Policy'])
+                self.assertNotIn('unsafe-inline', response['Content-Security-Policy'].split('script-src')[1].split(';')[0])
 
     def test_nothing_can_be_deleted(self):
         for method in ('delete', 'put', 'patch'):

@@ -10,6 +10,7 @@ import {
 import { SHOW_PENDING_CONTENT } from '../../config/launch';
 import { CONTENT } from '../../data/content';
 import { NOT_SENT, send, SendError } from '../../lib/api';
+import { SendButton } from '../shared/SendButton';
 import { fieldError } from '../../lib/fieldError';
 import { useNavigation } from '../../routing/NavigationContext';
 import { Link } from '../navigation/Link';
@@ -254,9 +255,9 @@ export function EnquiryForm() {
             For information about how your enquiry and contact details are handled, please read our{' '}
             {privacyNotice}.
           </p>
-          <button className="btn btn-dark" type="submit" aria-disabled={sending || undefined}>
+          <SendButton className="btn-dark" sending={sending}>
             Send enquiry <span className="arr">→</span>
-          </button>
+          </SendButton>
         </div>
         <p className="err" role="alert">
           {notSent && NOT_SENT}

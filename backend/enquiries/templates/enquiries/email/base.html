@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>{{ subject }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f3ef;-webkit-text-size-adjust:100%;">
+{# What shows beside the subject in the inbox list #}
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f3f3ef;">{{ preview }}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f3f3ef;">
+  <tr>
+    <td align="center" style="padding:32px 14px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background:#ffffff;border:1px solid #e3e4de;border-radius:18px;">
+        <tr>
+          <td style="padding:30px 34px 0;">
+            {% if logo %}<img src="cid:{{ logo }}" width="150" height="33" alt="Sagework" style="display:block;border:0;width:150px;height:auto;">{% else %}<span style="font-family:Arial,Helvetica,sans-serif;font-size:26px;font-weight:bold;color:#9aca28;">sagework</span>{% endif %}
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:22px 34px 0;">
+            <div style="height:3px;width:56px;background:#9aca28;border-radius:3px;font-size:0;line-height:0;">&nbsp;</div>
+            <p style="margin:18px 0 6px;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;color:#59750b;">{{ kind }}</p>
+            <h1 style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:30px;font-weight:bold;color:#0c0d0b;">{{ heading }}</h1>
+            <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#76786f;">Received {{ received }}</p>
+          </td>
+        </tr>
+        <tr>
+          <td style="padding:22px 34px 6px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              {% for label, value, link in rows %}
+              <tr>
+                <td valign="top" width="150" style="padding:11px 12px 11px 0;border-top:1px solid #e3e4de;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;color:#76786f;">{{ label }}</td>
+                <td valign="top" style="padding:11px 0;border-top:1px solid #e3e4de;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:22px;color:#0c0d0b;">{% if link %}<a href="{{ link }}" style="color:#59750b;text-decoration:underline;">{{ value }}</a>{% else %}{{ value|default:"—" }}{% endif %}</td>
+              </tr>
+              {% endfor %}
+            </table>
+          </td>
+        </tr>
+        {% if message %}
+        <tr>
+          <td style="padding:6px 34px 4px;">
+            <p style="margin:0 0 8px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#76786f;">Message</p>
+            <div style="padding:16px 18px;background:#f3f3ef;border-left:3px solid #9aca28;border-radius:8px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:23px;color:#0c0d0b;white-space:pre-wrap;">{{ message }}</div>
+          </td>
+        </tr>
+        {% endif %}
+        <tr>
+          <td style="padding:22px 34px 30px;">
+            <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:21px;color:#45473f;">{{ follow_up }}</p>
+          </td>
+        </tr>
+      </table>
+      <p style="margin:18px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#76786f;">Sent by the Sagework website. Designing human systems for health, resilience and performance.</p>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

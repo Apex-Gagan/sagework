@@ -1,5 +1,7 @@
 """Every page of the CMS goes through cms_view: signed in, sent from the CMS itself, allowed."""
 
+import base64
+import hashlib
 import logging
 from functools import wraps
 from secrets import compare_digest
@@ -20,10 +22,23 @@ logger = logging.getLogger(__name__)
 HOME = '/admin/cms'
 LOGIN = '/admin/cms/login'
 
-# No scripts at all, nothing from elsewhere, and no other site may show the CMS in a frame.
+# The CMS's only script, the same on every page: a form, once sent, cannot be sent again before its
+# answer comes, and its button shows that it is on its way. Back from another page, it can be sent again.
+SCRIPT = (
+    "addEventListener('submit',function(e){var f=e.target;if(f.dataset.sending){e.preventDefault();return}"
+    "f.dataset.sending='1';var b=f.querySelector('button[type=submit],button:not([type])');"
+    "if(b){b.classList.add('busy');b.setAttribute('aria-busy','true')}});"
+    "addEventListener('pageshow',function(){document.querySelectorAll('form').forEach(function(f){"
+    "delete f.dataset.sending});document.querySelectorAll('.busy').forEach(function(b){"
+    "b.classList.remove('busy');b.removeAttribute('aria-busy')})});"
+)
+SCRIPT_HASH = base64.b64encode(hashlib.sha256(SCRIPT.encode()).digest()).decode()
+
+# No script but that one, allowed by its hash; nothing from elsewhere; no other site may show the
+# CMS in a frame.
 POLICY = (
-    "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; form-action 'self'; "
-    "frame-ancestors 'none'; base-uri 'none'"
+    f"default-src 'none'; script-src 'sha256-{SCRIPT_HASH}'; style-src 'unsafe-inline'; "
+    "img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
 )
 
 
@@ -49,6 +64,7 @@ def page(request, template, context=None, status=200):
             'navigation': NAVIGATION,
             # the site's own logo, as the last build named it
             'logo': built_asset('src/assets/brand-logo.png'),
+            'script': SCRIPT,
             **(context or {}),
         },
         status=status,

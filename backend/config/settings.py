@@ -44,6 +44,23 @@ if len(API_TOKEN) < 32:
 # The Cloudflare R2 bucket with every photo and video.
 MEDIA_BASE_URL = required('VITE_MEDIA_BASE_URL').rstrip('/')
 
+# Email: each form a visitor sends is also emailed to the team (enquiries/notify.py), from FROM_EMAIL
+# to TO_EMAIL, through the Google Workspace account's SMTP with an app password. Without all three, no
+# email is sent and the forms work as before. The password stays on the server, like API_TOKEN.
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = os.environ.get('EMAIL_HOST', '').strip() or 'smtp.gmail.com'
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', '').strip() or 587)
+# 465 speaks TLS from the start; 587 starts plain and must switch to TLS before anything is sent.
+EMAIL_USE_SSL = EMAIL_PORT == 465
+EMAIL_USE_TLS = not EMAIL_USE_SSL
+EMAIL_HOST_USER = os.environ.get('FROM_EMAIL', '').strip()
+# Google shows app passwords in groups of four; the spaces are not part of them.
+EMAIL_HOST_PASSWORD = os.environ.get('APP_PASSWORD', '').replace(' ', '').strip()
+# A visitor waits for the email to go: never longer than this, in seconds.
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = f'Sagework website <{EMAIL_HOST_USER}>' if EMAIL_HOST_USER else 'webmaster@localhost'
+NOTIFY_TO = os.environ.get('TO_EMAIL', '').strip()
+
 # The built React app: `npm run build` in frontend/ puts it here.
 FRONTEND_DIST = BASE_DIR / 'dist'
 
@@ -53,6 +70,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'database',
     'pages',
+    'enquiries',
     'cms',
 ]
 

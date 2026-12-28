@@ -4,10 +4,11 @@ import logging
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 
-from api.access import token_required
+from api.access import client_address, token_required
 from database.neon import DatabaseError, query
 
 from .forms import ArticleRequestForm, EnquiryForm
+from .notify import notify
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +40,8 @@ def receive(form_class):
         except DatabaseError:
             logger.exception('A form could not be saved.')
             return JsonResponse({'errors': {}}, status=503)
+        # Only once it is kept; whether the email goes does not change the answer.
+        notify(form.table, form.cleaned_data, client_address(request))
         return JsonResponse({}, status=201)
 
     return view
