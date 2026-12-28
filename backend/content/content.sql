@@ -86,7 +86,8 @@ select json_build_object(
   'gutsyPersonalities', array(
     select row_to_json(t) from (
       select name, also_called as "alsoCalled", driven_by as "drivenBy", personality, aura, perception,
-        image
+        image, face_x as "faceX", face_y as "faceY", face_width as "faceWidth",
+        hero_position as "heroPosition"
       from gutsy_personalities where published order by position, id
     ) t
   ),

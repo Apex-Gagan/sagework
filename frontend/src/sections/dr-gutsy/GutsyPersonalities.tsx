@@ -1,7 +1,7 @@
 import { type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { FacePortrait } from '../../components/gutsy/FacePortrait';
 import { CONTENT } from '../../data/content';
 import { cx } from '../../lib/classes';
-import { imageUrl } from '../../lib/imageUrl';
 import { scrollBehavior } from '../../lib/motion';
 import { scrollToElement } from '../../lib/scroll';
 import { sectionId } from '../../routing/views';
@@ -85,7 +85,7 @@ interface Props {
  *
  * Wide screens show the five side by side with one open; narrower ones show one card at a time,
  * with the names above. Where the screen allows, the section stays in place as the page scrolls and
- * each personality opens in turn, The Listener first; after the last, the page moves on. Picking
+ * each personality opens in turn, in their order in the CMS; after the last, the page moves on. Picking
  * one scrolls to her turn. Where it does not fit, a click (or a resting mouse) opens one on wide
  * screens, and the cards are swiped.
  */
@@ -257,8 +257,8 @@ export function GutsyPersonalities({ pick }: Props) {
             </div>
 
             <div ref={rowRef} className={cx('gp-row', pinned && 'held')}>
-              {people.map(
-                ({ name, alsoCalled, drivenBy, personality, aura, perception, image }, index) => {
+              {people.map((person, index) => {
+                  const { name, alsoCalled, drivenBy, personality, aura, perception } = person;
                   const open = index === active;
                   const copyId = `gp-copy-${index}`;
                   return (
@@ -277,12 +277,7 @@ export function GutsyPersonalities({ pick }: Props) {
                       onPointerLeave={() => window.clearTimeout(hoverTimer.current)}
                     >
                       <div className="gp-media">
-                        <img
-                          src={imageUrl(image)}
-                          alt={`DrGutsy as ${name}`}
-                          loading="lazy"
-                          decoding="async"
-                        />
+                        <FacePortrait person={person} />
                         <span className="gp-shade" aria-hidden="true" />
                         <span className="gp-num" aria-hidden="true">
                           {pad(index + 1)}
@@ -330,8 +325,7 @@ export function GutsyPersonalities({ pick }: Props) {
                       )}
                     </article>
                   );
-                },
-              )}
+                })}
             </div>
           </div>
         </div>
