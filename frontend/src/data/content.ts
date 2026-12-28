@@ -48,6 +48,21 @@ export interface EvidenceSource {
   url: string;
 }
 
+/** One sense's figure in The Five Senses on About, beside its film. */
+export interface SenseStat {
+  sense: 'sight' | 'sound' | 'smell' | 'taste' | 'touch';
+  /** Such as 'Design for cognition'. */
+  focus: string;
+  /** As shown, such as '26%' or '22.2%'. */
+  figure: string;
+  /** The evidence in one line, read on from the figure. */
+  finding: string;
+  /** The design imperative, in bold. */
+  imperative: string;
+  /** The confirmed primary reference, or empty while it is still to be confirmed. */
+  sourceUrl: string;
+}
+
 /** A dated link: an article, a blog post, a news story. */
 export interface Entry {
   /** Year-month-day, such as '2027-01-15'. */
@@ -143,6 +158,7 @@ interface SiteContent {
   whitePaperSeries: WhitePaperSeries[];
   evidenceTopics: string[];
   evidenceSources: EvidenceSource[];
+  senseStats: SenseStat[];
   articles: Entry[];
   news: Entry[];
   podcasts: Podcast[];

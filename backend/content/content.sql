@@ -34,6 +34,12 @@ select json_build_object(
       select text, topics, url from evidence_sources where published order by position, id
     ) t
   ),
+  'senseStats', array(
+    select row_to_json(t) from (
+      select sense, focus, figure, finding, imperative, source_url as "sourceUrl" from sense_stats
+      where published order by array_position(array['sight', 'sound', 'smell', 'taste', 'touch'], sense)
+    ) t
+  ),
   'articles', array(
     select row_to_json(t) from (
       select date, title, source, summary, url from articles where published order by date desc, id desc

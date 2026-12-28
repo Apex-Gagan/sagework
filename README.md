@@ -81,6 +81,7 @@ within about a minute. Neon's own table editor (console.neon.tech, Tables) works
 
 | Table | What it holds |
 | --- | --- |
+| `sense_stats` | The Five Senses figures on About; one without a `source_url` shows only with the unfinished parts |
 | `publications`, `thesis` | Academic research |
 | `white_paper_series`, `white_papers` | White papers |
 | `evidence_topics`, `evidence_sources` | Evidence library |
