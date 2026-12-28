@@ -59,7 +59,7 @@ select json_build_object(
   'reels', array(
     select row_to_json(t) from (
       select code, title, tag, seconds, file, poster from reels
-      where published order by position, id
+      where published and account = 'drshrutipai' order by position, id
     ) t
   ),
   'services', array(
@@ -83,9 +83,27 @@ select json_build_object(
       select name, challenge, response from applications where published order by position, id
     ) t
   ),
+  'gutsyPersonalities', array(
+    select row_to_json(t) from (
+      select name, also_called as "alsoCalled", driven_by as "drivenBy", personality, aura, perception,
+        image
+      from gutsy_personalities where published order by position, id
+    ) t
+  ),
+  'gutsyReels', array(
+    select row_to_json(t) from (
+      select code, title, tag, seconds, file, poster from reels
+      where published and account = 'dr.gutsy' order by position, id
+    ) t
+  ),
   'questions', array(
     select row_to_json(t) from (
       select topic, question, answer from questions where published order by position, id
+    ) t
+  ),
+  'gutsySocialLinks', array(
+    select row_to_json(t) from (
+      select network, name, account, url from gutsy_social_links where published order by position
     ) t
   ),
   'socialLinks', array(

@@ -255,11 +255,12 @@ COLLECTIONS = [
             Field('seconds', 'Length in seconds', 'int'),
             Field('file', 'Video file', required=False, help='Optional: its video in the Cloudflare bucket. It then plays by itself.'),
             Field('poster', 'Cover image', required=False, help='Optional: a cover image in the bucket, for a reel without a video file.'),
+            Field('account', 'Account', 'choice', options=(('drshrutipai', 'Dr Shruti Pai: The Sagework Edit, on About'), ('dr.gutsy', 'DrGutsy: on the DrGutsy page')), default='drshrutipai'),
             POSITION, PUBLISHED,
         ),
-        columns=('title', 'tag', 'code', 'position', 'published'),
-        order='position, id', search=('title', 'tag', 'code'),
-        intro='The Sagework Edit on About.',
+        columns=('title', 'account', 'tag', 'code', 'position', 'published'),
+        order='account desc, position, id', search=('title', 'tag', 'code'),
+        intro='Dr Shruti Pai’s reels are in The Sagework Edit on About; DrGutsy’s slide along on the DrGutsy page. Each account’s reels are in order of position.',
     ),
     Collection(
         'podcasts', 'podcasts', 'Podcast episodes', 'episode', 'Media',
@@ -331,6 +332,33 @@ COLLECTIONS = [
     ),
     # ---------- DrGutsy, site ----------
     Collection(
+        'gutsy-personalities', 'gutsy_personalities', 'DrGutsy personalities', 'personality', 'DrGutsy',
+        fields=(
+            Field('name', 'Name', help='As in “The Listener”.'),
+            Field('also_called', 'Also called', required=False, help='Optional: other names she goes by, as in “Researcher · Adventurer”.'),
+            Field('driven_by', 'Driven by', help='Shown above her name, as in “Empathy and compassion”.'),
+            Field('personality', 'Personality', 'long'),
+            Field('aura', 'Aura', 'long'),
+            Field('perception', 'How women see her', 'long', help='In their own words, without quotation marks: the page adds them.'),
+            Field('image', 'Portrait', help='Its path in the Cloudflare bucket, as in drgutsy/LISTENER.png. Shown tall, at 9:16, so keep her face in the upper third.'),
+            POSITION, PUBLISHED,
+        ),
+        columns=('name', 'driven_by', 'position', 'published'), order='position, id', search=('name', 'driven_by', 'personality'),
+        intro='The five personalities on the DrGutsy page, with their portraits.',
+    ),
+    Collection(
+        'gutsy-social-links', 'gutsy_social_links', 'DrGutsy social accounts', 'account', 'DrGutsy',
+        fields=(
+            Field('network', 'Network', 'choice', fixed=True, options=(('instagram', 'Instagram'), ('facebook', 'Facebook'), ('tiktok', 'TikTok'), ('youtube', 'YouTube'), ('linkedin', 'LinkedIn'))),
+            Field('name', 'Name', help='The network’s name, shown on the link.'),
+            Field('account', 'Account', help='Shown on the link, as in @dr.gutsy.'),
+            Field('url', 'Link', 'url'),
+            POSITION, PUBLISHED,
+        ),
+        columns=('network', 'account', 'position', 'published'), order='position', pk='network',
+        intro='DrGutsy’s own accounts, beside her reels on the DrGutsy page. The footer’s icons are under Site.',
+    ),
+    Collection(
         'questions', 'questions', 'DrGutsy questions', 'question', 'DrGutsy',
         fields=(
             Field('topic', 'Topic'),
@@ -350,7 +378,7 @@ COLLECTIONS = [
             POSITION, PUBLISHED,
         ),
         columns=('network', 'account', 'position', 'published'), order='position', pk='network',
-        intro='The icons in the footer.',
+        intro='Sagework’s icons in the footer. DrGutsy’s own accounts are under DrGutsy.',
     ),
     Collection(
         'settings', 'site_settings', 'Site settings', 'settings', 'Site',

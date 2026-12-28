@@ -45,7 +45,7 @@ export function ContactPage() {
                 sources, visit Knowledge.
               </p>
               <div className="flex flex-wrap items-center gap-3">
-                <Link to="dr-gutsy" className="ul">
+                <Link to="drgutsy" className="ul">
                   Explore DrGutsy <span className="arr">→</span>
                 </Link>
                 <Link to="knowledge" className="ul">

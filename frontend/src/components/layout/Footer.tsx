@@ -37,7 +37,7 @@ const QUICK_LINKS: { title: string; links: FooterLink[] }[] = [
   },
   {
     title: 'Our initiatives',
-    links: [{ label: 'DrGutsy', to: 'dr-gutsy' }],
+    links: [{ label: 'DrGutsy', to: 'drgutsy' }],
   },
 ];
 

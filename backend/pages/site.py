@@ -21,7 +21,7 @@ PAGES = {
     'approach': Page('/approach', 'Our Approach · Sagework'),
     'what-we-do': Page('/what-we-do', 'What We Do · Sagework'),
     'knowledge': Page('/knowledge', 'Knowledge · Sagework'),
-    'dr-gutsy': Page('/dr-gutsy', 'DrGutsy · Sagework'),
+    'drgutsy': Page('/drgutsy', 'DrGutsy · Sagework'),
     'news': Page('/news', 'News & Media · Sagework', pending=True),
     'contact': Page('/contact', 'Contact · Sagework'),
     'privacy': Page('/privacy', 'Privacy Notice · Sagework', pending=True),
@@ -35,10 +35,12 @@ MOVED = {
     'discover': ('about', ''),
     'founder': ('about', 'hero'),
     'senses': ('about', 'five-senses'),
-    'gutsy': ('dr-gutsy', ''),
+    'gutsy': ('drgutsy', ''),
     'research': ('knowledge', ''),
     'work': ('what-we-do', ''),
-    'initiatives': ('dr-gutsy', ''),
+    'initiatives': ('drgutsy', ''),
+    # DrGutsy's address until Dec 2026
+    'dr-gutsy': ('drgutsy', ''),
 }
 
 # Sections that have moved to another page.

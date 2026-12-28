@@ -85,10 +85,10 @@ within about a minute. Neon's own table editor (console.neon.tech, Tables) works
 | `publications`, `thesis` | Academic research |
 | `white_paper_series`, `white_papers` | White papers |
 | `evidence_topics`, `evidence_sources` | Evidence library |
-| `articles`, `news`, `podcasts`, `reels` | Articles and blogs, news, podcast, Instagram reels |
+| `articles`, `news`, `podcasts`, `reels` | Articles and blogs, news, podcast, Instagram reels (`account`: Dr Shruti Pai's on About, DrGutsy's on DrGutsy) |
 | `services`, `sectors`, `engagement_models`, `applications` | What we do |
-| `questions` | DrGutsy's questions |
-| `social_links`, `site_settings` | Social accounts; which unfinished parts are shown |
+| `gutsy_personalities`, `questions`, `gutsy_social_links` | DrGutsy: her five personalities (portraits in the bucket's `drgutsy/` folder), the questions, her own accounts beside her reels |
+| `social_links`, `site_settings` | Sagework's social accounts in the footer; which unfinished parts are shown |
 | `enquiries`, `article_requests` | What visitors sent: the contact form and "Read full article" |
 | `cms_users`, `cms_sessions`, `cms_log` | The CMS: who may sign in, who is signed in, who changed what |
 

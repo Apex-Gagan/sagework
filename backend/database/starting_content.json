@@ -465,6 +465,7 @@
       "seconds": 71,
       "file": "",
       "poster": "",
+      "account": "drshrutipai",
       "position": 1
     },
     {
@@ -474,6 +475,7 @@
       "seconds": 8,
       "file": "",
       "poster": "",
+      "account": "drshrutipai",
       "position": 2
     },
     {
@@ -483,6 +485,7 @@
       "seconds": 73,
       "file": "",
       "poster": "",
+      "account": "drshrutipai",
       "position": 3
     },
     {
@@ -492,6 +495,7 @@
       "seconds": 53,
       "file": "",
       "poster": "",
+      "account": "drshrutipai",
       "position": 4
     },
     {
@@ -501,6 +505,7 @@
       "seconds": 68,
       "file": "",
       "poster": "",
+      "account": "drshrutipai",
       "position": 5
     },
     {
@@ -510,6 +515,67 @@
       "seconds": 43,
       "file": "",
       "poster": "",
+      "account": "drshrutipai",
+      "position": 6
+    },
+    {
+      "code": "DhfZnJbBDzG",
+      "title": "Perimenopause has a timeline",
+      "tag": "Perimenopause",
+      "seconds": 49,
+      "file": "",
+      "poster": "",
+      "account": "dr.gutsy",
+      "position": 1
+    },
+    {
+      "code": "DhaVXUth7ie",
+      "title": "Menopause, explained",
+      "tag": "Menopause",
+      "seconds": 58,
+      "file": "",
+      "poster": "",
+      "account": "dr.gutsy",
+      "position": 2
+    },
+    {
+      "code": "DhSlzLWlEFy",
+      "title": "Meet DrGutsy, the Scientist",
+      "tag": "Introduction",
+      "seconds": 53,
+      "file": "",
+      "poster": "",
+      "account": "dr.gutsy",
+      "position": 3
+    },
+    {
+      "code": "DgxEQUPO2gr",
+      "title": "The DrGutsy Verified seal",
+      "tag": "Evidence",
+      "seconds": 20,
+      "file": "",
+      "poster": "",
+      "account": "dr.gutsy",
+      "position": 4
+    },
+    {
+      "code": "Dgr2PpDhlgL",
+      "title": "What shapes how you feel",
+      "tag": "Gut & hormones",
+      "seconds": 13,
+      "file": "",
+      "poster": "",
+      "account": "dr.gutsy",
+      "position": 5
+    },
+    {
+      "code": "DgpbZM-tBP6",
+      "title": "Real answers, backed by science",
+      "tag": "The Scientist",
+      "seconds": 15,
+      "file": "",
+      "poster": "",
+      "account": "dr.gutsy",
       "position": 6
     }
   ],
@@ -622,6 +688,67 @@
       "challenge": "Patients and families find waiting areas uncomfortable or confusing.",
       "response": "Sagework assesses visitor journeys, information, seating and sensory conditions, then works with clinical and design teams on feasible improvements and evaluation.",
       "position": 3
+    }
+  ],
+  "gutsy_personalities": [
+    {
+      "name": "The Listener",
+      "also_called": "",
+      "driven_by": "Empathy and compassion",
+      "personality": "Compassionate, patient, observant and emotionally intelligent.",
+      "aura": "Calm, warm, non-judgemental and fully present.",
+      "perception": "She understands what I am experiencing, and I can speak honestly with her.",
+      "image": "drgutsy/LISTENER.png",
+      "position": 1
+    },
+    {
+      "name": "The Scientist",
+      "also_called": "",
+      "driven_by": "Evidence-based science",
+      "personality": "Intelligent, disciplined, precise, analytical and evidence-led.",
+      "aura": "Composed, credible, focused and intellectually confident.",
+      "perception": "I can trust her facts because she understands the science and communicates it responsibly.",
+      "image": "drgutsy/SCIENTIST.png",
+      "position": 2
+    },
+    {
+      "name": "The Investigator",
+      "also_called": "Researcher · Adventurer",
+      "driven_by": "Curiosity and emerging science",
+      "personality": "Curious, courageous, alert, resourceful and willing to explore beyond established answers.",
+      "aura": "Energetic, independent, sharp and intellectually restless.",
+      "perception": "She will look deeper, challenge assumptions and investigate what others may have overlooked.",
+      "image": "drgutsy/INVESTIGATOR.jpeg",
+      "position": 3
+    },
+    {
+      "name": "The Sage",
+      "also_called": "",
+      "driven_by": "Truth and reflection",
+      "personality": "Reflective, intuitive, grounded, perceptive and deeply self-aware.",
+      "aura": "Peaceful, centred, joyful and internally stable.",
+      "perception": "She helps me pause, understand myself and see the deeper connection between my body, mind and life.",
+      "image": "drgutsy/SAGE-1.png",
+      "position": 4
+    },
+    {
+      "name": "The Happy Solution Provider",
+      "also_called": "",
+      "driven_by": "Happiness",
+      "personality": "Optimistic, practical, decisive, resourceful and encouraging.",
+      "aura": "Bright, confident, energetic and reassuring.",
+      "perception": "She understands the problem and can help me take the next practical step.",
+      "image": "drgutsy/Happiness_solution_provider.png",
+      "position": 5
+    }
+  ],
+  "gutsy_social_links": [
+    {
+      "network": "instagram",
+      "name": "Instagram",
+      "account": "@dr.gutsy",
+      "url": "https://www.instagram.com/dr.gutsy/",
+      "position": 1
     }
   ],
   "questions": [

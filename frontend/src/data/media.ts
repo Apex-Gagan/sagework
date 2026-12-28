@@ -75,10 +75,6 @@ export const MEDIA = {
   'sense-smell': video('Five Senses · Smell', '4 / 3', { file: 'smell website.mp4' }),
   'sense-taste': video('Five Senses · Taste', '4 / 3', { file: 'Taste website.mp4' }),
   'sense-touch': video('Five Senses · Touch', '4 / 3', { file: 'touch website.mp4' }),
-
-  // DrGutsy
-  /** Shown as a placeholder (GutsyHero) until the hero image is supplied. */
-  'gutsy-character': image('DrGutsy · hero image', '3 / 4'),
 } satisfies Record<string, MediaSlot>;
 
 export type MediaId = keyof typeof MEDIA;

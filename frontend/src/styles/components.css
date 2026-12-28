@@ -45,8 +45,8 @@
 .btn-ink-line{border:1px solid var(--color-ink);color:var(--color-ink)}
 .btn-ink-line:hover{background:var(--color-ink);color:#fff}
 /* DrGutsy's own buttons are Golden Amber, for warmth */
-[data-view="dr-gutsy"] .btn-dark{background:var(--color-amber);color:var(--color-ink)}
-[data-view="dr-gutsy"] .btn-dark:hover{background:var(--color-ink);color:#fff}
+[data-view="drgutsy"] .btn-dark{background:var(--color-amber);color:var(--color-ink)}
+[data-view="drgutsy"] .btn-dark:hover{background:var(--color-ink);color:#fff}
 /* a text link: its underline runs out to the right */
 .ul{display:inline-flex;gap:8px;align-items:center;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:3px;transition:background-size .4s var(--ease-soft)}
 .ul:hover{background-size:0 1px;background-position:100% 100%}
