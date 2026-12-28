@@ -134,6 +134,21 @@ export interface Application {
   response: string;
 }
 
+/** One of DrGutsy's five personalities, as the Sep 2026 pilot deck sets them out. */
+export interface GutsyPersonality {
+  name: string;
+  /** Other names she goes by, or empty: "Researcher · Adventurer". */
+  alsoCalled: string;
+  /** What drives her: "Empathy and compassion". */
+  drivenBy: string;
+  personality: string;
+  aura: string;
+  /** How women see her, in their own words, without quotation marks. */
+  perception: string;
+  /** Her portrait in the R2 bucket, shown at 9:16. */
+  image: string;
+}
+
 export interface Question {
   topic: string;
   question: string;
@@ -162,12 +177,19 @@ interface SiteContent {
   articles: Entry[];
   news: Entry[];
   podcasts: Podcast[];
+  /** Dr Shruti Pai's reels: The Sagework Edit, on About. */
   reels: Reel[];
   services: Service[];
   sectors: Sector[];
   engagementModels: EngagementModel[];
   applications: Application[];
+  gutsyPersonalities: GutsyPersonality[];
+  /** DrGutsy's own reels, on DrGutsy. */
+  gutsyReels: Reel[];
   questions: Question[];
+  /** DrGutsy's own accounts, beside her reels. */
+  gutsySocialLinks: SocialLink[];
+  /** Sagework's accounts: the footer's icons. */
   socialLinks: SocialLink[];
 }
 

@@ -4,7 +4,7 @@ import { sectionId } from '../../routing/views';
 /** The questions women ask most. */
 export function QuestionsSection() {
   return (
-    <section id={sectionId('dr-gutsy', 'questions')} className="anchor sec">
+    <section id={sectionId('drgutsy', 'questions')} className="anchor sec">
       <div className="wrap two">
         <div className="col-[1/span_4]">
           <p className="label">Explore the questions</p>

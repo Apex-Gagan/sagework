@@ -94,9 +94,9 @@ const NAVIGATION: NavGroup[] = [
   {
     // Opens DrGutsy directly; further initiatives join the menu when ready.
     label: 'Our Initiatives',
-    to: 'dr-gutsy',
-    views: ['dr-gutsy'],
-    items: [{ label: 'DrGutsy', to: 'dr-gutsy' }],
+    to: 'drgutsy',
+    views: ['drgutsy'],
+    items: [{ label: 'DrGutsy', to: 'drgutsy' }],
   },
   // No page yet: in the menu, linking to '#', until the gallery is built.
   { label: 'Photo Gallery', views: [] },
