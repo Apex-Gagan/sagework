@@ -6,10 +6,12 @@ import { GrowthFilm } from '../../components/shared/GrowthFilm';
 import { sectionId } from '../../routing/views';
 
 /**
- * Vision & Philosophy: one picture over the mission and the philosophy. On the mission's side a
- * seed becomes a tree; on the philosophy's, the tree's own seeds come up as saplings. Someone has
- * been caring for them, though nobody is shown: a watering can stands by the sapling, the tree's
- * fruit is picked into a basket at its foot, and one apple on the grass has a bite out of it.
+ * Vision & Philosophy: one picture over the mission and the philosophy, in which people grow as
+ * plants do. Someone sleeps curled like a seed in the soil, and a first shoot rises from them; a
+ * Neanderthal of root and bark, then walkers who straighten as moss and leaves take over; and a
+ * figure in full leaf, rooted like a tree, in the circle and square of the Vitruvian man. The
+ * circle's vine runs on to a caterpillar, a chrysalis and butterflies. Rendered for the site: the
+ * film grows it, and the still is its last moment.
  */
 export function VisionSection() {
   return (
@@ -26,7 +28,7 @@ export function VisionSection() {
           className="mt-[clamp(8px,2vw,32px)] -ml-[23%] aspect-[2000/710] w-[146%] max-md:mt-2 max-md:-ml-6 max-md:aspect-square max-md:w-[calc(100%+48px)]"
           wide={{ still, film }}
           tall={{ still: tallStill, film: tallFilm }}
-          alt="A seed in the soil, a sprout, a sapling with a watering can beside it, and a grown apple tree with a basket of picked apples at its foot; new saplings come up from its seeds."
+          alt="People growing from the soil like plants: someone curled asleep like a seed, a stooped Neanderthal of roots and bark, two walkers who straighten as leaves cover them, and a figure in full leaf with arms outstretched in a circle and a square, like the Vitruvian man. A vine runs on from the circle to a caterpillar, a chrysalis and butterflies."
         />
         <div className="mt-[clamp(4px,1vw,16px)] grid grid-cols-2 gap-x-[clamp(32px,6vw,96px)] max-md:mt-0 max-md:grid-cols-1 max-md:gap-9">
           <div>
