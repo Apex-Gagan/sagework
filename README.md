@@ -3,6 +3,8 @@
 - `frontend/`: the site itself, in React, TypeScript and Tailwind CSS (built by Vite).
 - `backend/`: Django. It answers every address, puts the content in each page, serves the API and
   keeps the forms.
+- `renders/`: the scripts that draw the 3D pictures on Home, Our Approach and About. The site does not need
+  them to run; `renders/README.md` explains how to change a picture.
 - The content and the form submissions are in a Neon Postgres database, read and written with plain
   SQL. Django's ORM is not used, so there are no models, migrations or Django admin.
 
