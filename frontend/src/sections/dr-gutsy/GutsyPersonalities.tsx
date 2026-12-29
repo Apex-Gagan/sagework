@@ -13,24 +13,6 @@ const STEP = 0.7;
 /** How long the mouse rests on a closed portrait before it opens, where the section is not held. */
 const HOVER_MS = 160;
 
-/** From the 28 Sep 2026 pilot deck, Decision 04: Character. */
-const WILL = [
-  'Simplify science with context',
-  'Tell stories from real life',
-  'Offer suggestions and solutions women can try safely',
-  'Build empathetic conversations and a supportive community',
-  'Refer to qualified care when needed',
-];
-const WILL_NOT = [
-  'Diagnose disease or change medication',
-  'Promise cures or certainty',
-  'Use fear to drive attention',
-  'Promote restrictive diets',
-  'Chase unsupported health trends',
-  'Become a news reporter or cooking channel',
-  'Use trendy jargon or preach as absolute truth',
-];
-
 const pad = (value: number) => String(value).padStart(2, '0');
 const shortName = (name: string) => name.replace(/^The /, '');
 
@@ -81,7 +63,7 @@ interface Props {
 }
 
 /**
- * DrGutsy's five personalities, each with her portrait, then what DrGutsy will and will not do.
+ * DrGutsy's five personalities, each with her portrait.
  *
  * Wide screens show the five side by side with one open; narrower ones show one card at a time,
  * with the names above. Where the screen allows, the section stays in place as the page scrolls and
@@ -208,7 +190,11 @@ export function GutsyPersonalities({ pick }: Props) {
   if (!count) return null;
 
   return (
-    <section id={sectionId('drgutsy', 'personalities')} className="anchor sec bg-paper">
+    <section
+      id={sectionId('drgutsy', 'personalities')}
+      // held, the portraits already have room below them
+      className={cx('anchor sec bg-paper', pinned && 'pb-[clamp(16px,3vw,40px)]')}
+    >
       <div className="wrap">
         <div className="head">
           <div>
@@ -327,31 +313,6 @@ export function GutsyPersonalities({ pick }: Props) {
                   );
                 })}
             </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="wrap">
-        <div className="mt-[clamp(40px,5vw,72px)] grid grid-cols-2 gap-4 max-md:grid-cols-1">
-          <div className="rounded-card bg-white p-[clamp(24px,3vw,40px)]">
-            <h3 className="h4 mb-4">
-              <span className="normal-case">DrGutsy</span> will
-            </h3>
-            <ul className="gw">
-              {WILL.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-card bg-white p-[clamp(24px,3vw,40px)]">
-            <h3 className="h4 mb-4">
-              <span className="normal-case">DrGutsy</span> will not
-            </h3>
-            <ul className="gw not">
-              {WILL_NOT.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
           </div>
         </div>
       </div>
