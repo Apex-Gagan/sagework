@@ -5,7 +5,7 @@
   "regions": ["iad1"],
   "functions": {
     "backend/config/wsgi.py": {
-      "excludeFiles": "{frontend/**,.idea/**,.claude/**,sample-2.html,**/tests.py}"
+      "excludeFiles": "{frontend/**,renders/**,.idea/**,.claude/**,sample-2.html,**/tests.py}"
     }
   },
   "headers": [
