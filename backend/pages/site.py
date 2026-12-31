@@ -42,6 +42,10 @@ PAGES = {
 # stay for as long as Search Console is used.
 GOOGLE_VERIFICATION = 'google1089a0487b30cdf0.html'
 
+# The site's Google tag container (tagmanager.google.com). What it measures is set up there, not here. It is
+# public: everyone who opens a page can read it.
+GOOGLE_TAG = 'GTM-54C8R36G'
+
 # Pages of the earlier site, and the page and section that took each one's place.
 MOVED = {
     'discover': ('about', ''),

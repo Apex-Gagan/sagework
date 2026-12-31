@@ -8,7 +8,13 @@ from django.views.decorators.http import require_safe
 from content.store import site_content
 
 from .frontend import built_files, through_vite
-from .site import GOOGLE_VERIFICATION, PAGES, addresses, released, resolve
+from .site import GOOGLE_TAG, GOOGLE_VERIFICATION, PAGES, addresses, released, resolve
+
+
+def whole(request, path):
+    """An address with the site's name in front, for shared links and search engines. Vercel passes
+    requests on over http, though it serves https."""
+    return f'{"http" if settings.DEVELOPMENT else "https"}://{request.get_host()}{path}'
 
 
 @require_safe
@@ -18,16 +24,16 @@ def page(request, name):
     show_pending = content['settings']['showPending']
     if not released(name, show_pending):
         return redirect('/')
-    # Shared links need whole addresses. Vercel passes requests on over http, though it serves https.
-    site = f'{"http" if settings.DEVELOPMENT else "https"}://{request.get_host()}'
     response = render(
         request,
         'pages/site.html',
         {
+            # Only the live site: the team's own work on it is not counted as visits.
+            'google_tag': '' if settings.DEVELOPMENT else GOOGLE_TAG,
             'title': PAGES[name].title,
             'description': PAGES[name].description,
-            'address': site + PAGES[name].path,
-            'share_image': site + static('share.png'),
+            'address': whole(request, PAGES[name].path),
+            'share_image': whole(request, static('share.png')),
             'media_base_url': settings.MEDIA_BASE_URL,
             'built': None if through_vite(request) else built_files(),
             'data': {
@@ -43,6 +49,29 @@ def page(request, name):
         response, public=True, max_age=0, s_maxage=60, stale_while_revalidate=86400
     )
     return response
+
+
+@require_safe
+def sitemap(request):
+    """The pages, for search engines. Ones without approved content yet are left out."""
+    pages = ''.join(
+        f'<url><loc>{whole(request, page.path)}</loc></url>' for page in PAGES.values() if not page.pending
+    )
+    return HttpResponse(
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{pages}</urlset>',
+        content_type='application/xml',
+    )
+
+
+@require_safe
+def robots(request):
+    """Search engines may read the whole site, and find the sitemap here. The CMS is not named: its own
+    answers already keep it out of search results."""
+    return HttpResponse(
+        f'User-agent: *\nAllow: /\n\nSitemap: {whole(request, "/sitemap.xml")}\n',
+        content_type='text/plain; charset=utf-8',
+    )
 
 
 @require_safe

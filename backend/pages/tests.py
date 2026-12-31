@@ -2,6 +2,7 @@ import json
 import re
 from pathlib import Path
 from unittest.mock import patch
+from xml.etree import ElementTree
 
 from django.conf import settings
 from django.test import SimpleTestCase
@@ -61,6 +62,17 @@ class PageTests(SiteTestCase):
             self.assertIn(tag, html)
         self.assertTrue((settings.BASE_DIR.parent / 'frontend' / 'public' / 'share.png').exists())
 
+    def test_the_google_tag_comes_first_on_every_live_page_only(self):
+        tag = '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-54C8R36G"></script>'
+        for page in PAGES.values():
+            with self.subTest(page.path), self.settings(DEVELOPMENT=False):
+                html = self.client.get(page.path).content.decode()
+                self.assertTrue(html.split('<head>')[1].strip().startswith(tag))
+                # browsers look for the character set in the first 1024 bytes
+                self.assertIn('<meta charset="utf-8" />', html[:1024])
+        with self.settings(DEVELOPMENT=True):
+            self.assertNotIn('googletagmanager', self.client.get('/').content.decode())
+
     def test_pages_can_be_kept_by_a_cdn_and_set_no_cookies(self):
         response = self.client.get('/')
         self.assertIn('s-maxage=60', response['Cache-Control'])
@@ -100,6 +112,21 @@ class AddressTests(SiteTestCase):
         self.assertLeads('/research/white-papers', '/knowledge#white-papers')
         self.assertLeads('/founder?from=card', '/about?from=card#hero')
 
+    def test_the_sitemap_lists_every_finished_page(self):
+        with self.settings(DEVELOPMENT=False):
+            response = self.client.get('/sitemap.xml')
+        self.assertEqual(response['Content-Type'], 'application/xml')
+        found = [loc.text for loc in ElementTree.fromstring(response.content).findall('.//{*}loc')]
+        finished = [f'https://testserver{page.path}' for page in PAGES.values() if not page.pending]
+        self.assertEqual(found, finished)
+
+    def test_robots_lead_to_the_sitemap(self):
+        with self.settings(DEVELOPMENT=False):
+            response = self.client.get('/robots.txt')
+        self.assertTrue(response['Content-Type'].startswith('text/plain'))
+        self.assertIn('Sitemap: https://testserver/sitemap.xml', response.content.decode())
+        self.assertNotIn('Disallow', response.content.decode())
+
     def test_google_finds_its_verification_file(self):
         response = self.client.get('/google1089a0487b30cdf0.html')
         self.assertEqual(response.status_code, 200)
@@ -121,7 +148,7 @@ class AddressTests(SiteTestCase):
             self.assertTrue((public / icon).is_file(), icon)
 
     def test_missing_files_are_missing(self):
-        for address in ('/favicon.png', '/static/assets/gone.js', '/api/nothing', '/forms/nothing', '/robots.txt'):
+        for address in ('/favicon.png', '/static/assets/gone.js', '/api/nothing', '/forms/nothing', '/ads.txt'):
             with self.subTest(address):
                 self.assertEqual(self.client.get(address).status_code, 404)
 
