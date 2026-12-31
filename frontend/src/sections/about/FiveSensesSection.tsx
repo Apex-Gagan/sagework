@@ -6,7 +6,7 @@ import { SHOW_PENDING_CONTENT } from '../../config/launch';
 import { CONTENT } from '../../data/content';
 import { SENSES, type SenseKey } from '../../data/senses';
 import { cx } from '../../lib/classes';
-import { scrollBehavior } from '../../lib/motion';
+import { glide } from '../../lib/scroll';
 import { useInView } from '../../lib/useInView';
 import { sectionId } from '../../routing/views';
 
@@ -110,11 +110,8 @@ export function FiveSensesSection() {
     }
     // to the middle of that sense's turn
     const index = SENSES.findIndex((sense) => sense.key === key);
-    const start = track.getBoundingClientRect().top + window.scrollY - navHeight();
-    window.scrollTo({
-      top: start + ((index + 0.5) / SENSES.length) * travel(track),
-      behavior: scrollBehavior,
-    });
+    const start = () => track.getBoundingClientRect().top + window.scrollY - navHeight();
+    glide(() => start() + ((index + 0.5) / SENSES.length) * travel(track));
   };
 
   return (

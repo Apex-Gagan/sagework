@@ -4,7 +4,7 @@ import { Link } from '../../components/navigation/Link';
 export function ChallengeSection() {
   return (
     <div className="sec">
-      <div className="wrap two max-lg:gap-y-14">
+      <div className="wrap two">
         <div className="col-[1/span_6]">
           <p className="label">The challenge</p>
           <h2 className="d2">
@@ -18,7 +18,7 @@ export function ChallengeSection() {
             The Human Adaptation Gap <span className="arr">→</span>
           </Link>
         </div>
-        <div className="col-[8/span_5]">
+        <div className="col-[7/span_6]">
           <p className="label">About Sagework</p>
           <h2 className="d3">From evidence to institutional action</h2>
           <p className="lede text-ink">

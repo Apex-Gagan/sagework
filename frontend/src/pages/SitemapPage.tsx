@@ -25,8 +25,8 @@ const SectionLink = ({ item }: { item: NavItem }) => (
 export function SitemapPage() {
   return (
     <View name="sitemap">
-      <PageHero label="Sitemap" title="Every page, in one place." compact />
-      <div className="sec-s pt-0">
+      <PageHero label="Sitemap" title="Every page, in one place." />
+      <div className="sec">
         <div className="wrap grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-x-8 gap-y-10 border-t border-line pt-10">
           {PRIMARY_NAV.filter(hasPage).map(({ label, to, items }) => (
             <div key={label}>

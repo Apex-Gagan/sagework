@@ -38,6 +38,9 @@
   --text-*: initial;
   --text-base: 1rem;
   --spacing: 4px;
+  /* the site's one gap between sections (.sec), and the one between a section's head and what follows */
+  --spacing-sec: clamp(72px, 8vw, 120px);
+  --spacing-head: clamp(40px, 5vw, 72px);
   --radius-card: 22px;
   --radius-panel: 28px;
   --default-transition-duration: 0.3s;

@@ -20,8 +20,8 @@ export function LegalPage({ page }: { page: keyof typeof LEGAL }) {
   const { title, needs } = LEGAL[page];
   return (
     <View name={page}>
-      <PageHero label="Legal" title={title} compact />
-      <div className="sec-s pt-0">
+      <PageHero label="Legal" title={title} />
+      <div className="sec">
         <div className="wrap max-w-[760px]">
           <ContentToCome title={`${title}: approved legal text`} owner="Jyoti">
             {needs}

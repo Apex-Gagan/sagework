@@ -13,7 +13,7 @@ export function SageOsSection() {
           </div>
         </div>
         <SageOs variant="detail" />
-        <p className="mt-[clamp(28px,3.4vw,48px)] mb-0 max-w-[70ch] text-[1.05rem]">
+        <p className="mt-head mb-0 max-w-[70ch] text-[1.05rem]">
           Accountability is built into the process. Every agreed engagement defines scope,
           responsibilities and appropriate measures of progress; evaluation informs the decision to
           continue, adjust or expand.

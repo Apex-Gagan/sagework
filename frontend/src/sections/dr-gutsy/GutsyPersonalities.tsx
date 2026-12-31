@@ -3,7 +3,7 @@ import { FacePortrait } from '../../components/gutsy/FacePortrait';
 import { CONTENT } from '../../data/content';
 import { cx } from '../../lib/classes';
 import { scrollBehavior } from '../../lib/motion';
-import { scrollToElement } from '../../lib/scroll';
+import { glide, scrollToElement } from '../../lib/scroll';
 import { sectionId } from '../../routing/views';
 
 /** Wide enough for the five side by side, one open; narrower screens have cards. */
@@ -122,8 +122,8 @@ export function GutsyPersonalities({ pick }: Props) {
       setActive(index);
       return false;
     }
-    const start = track.getBoundingClientRect().top + window.scrollY - navHeight();
-    window.scrollTo({ top: start + ((index + 0.5) / count) * travel(track), behavior: scrollBehavior });
+    const start = () => track.getBoundingClientRect().top + window.scrollY - navHeight();
+    glide(() => start() + ((index + 0.5) / count) * travel(track));
     return true;
   };
   const chooseRef = useRef(choose);

@@ -56,7 +56,7 @@ const shown = (link: FooterLink) => SHOW_PENDING_CONTENT || !link.pending;
 
 export function Footer() {
   return (
-    <footer className="border-t border-line pt-20">
+    <footer className="border-t border-line pt-sec">
       <div className="wrap">
         {/* the link columns take only the width they need, so the social icons stay on one row */}
         <div className="grid grid-cols-[minmax(290px,1fr)_repeat(5,max-content)] gap-8 gap-x-[clamp(28px,4vw,64px)] max-[1181px]:grid-cols-5 max-[1181px]:gap-x-8 max-[981px]:grid-cols-3 max-sm:grid-cols-2">

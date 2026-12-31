@@ -5,7 +5,7 @@ import { sectionId } from '../../routing/views';
 /** Identity and purpose: what Sagework is, whom it advises and how it works. */
 export function AboutSagework() {
   return (
-    <section id={sectionId('about', 'sagework')} className="anchor">
+    <section id={sectionId('about', 'sagework')} className="anchor sec">
       <PageHero
         wide
         label="About Sagework"

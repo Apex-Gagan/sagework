@@ -14,9 +14,8 @@ export function ContactPage() {
         label="Contact us"
         title="Let’s discuss your organisation’s priorities."
         lede="Tell us about your challenge, project or collaboration. We welcome enquiries from leaders, institutions, founders and researchers."
-        compact
       />
-      <div className="sec pt-5">
+      <div className="sec">
         <div className="wrap grid grid-cols-[minmax(0,1.35fr)_minmax(0,.9fr)] items-start gap-[clamp(24px,4vw,64px)] max-lg:grid-cols-1">
           <div className="rounded-[26px] bg-paper p-[clamp(24px,3.6vw,48px)]">
             <EnquiryForm />

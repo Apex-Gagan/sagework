@@ -3,8 +3,12 @@
 
 /* ---------- layout ---------- */
 .wrap{max-width:1360px;margin-inline:auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
-.sec{padding-block:clamp(80px,10vw,150px)}
-.sec-s{padding-block:clamp(56px,6vw,90px)}
+/* a section. Every one has the same space above and below, --spacing-sec. Two in a row on the same
+   ground share one gap, so that the space seen between sections is the same everywhere. */
+.sec{padding-block:var(--spacing-sec)}
+.sec:not(.bg-paper):has(+ .sec:not(.bg-paper)),.sec.bg-paper:has(+ .sec.bg-paper){padding-bottom:0}
+/* the opening block of a page, right under the header */
+.sec-top{padding-top:clamp(40px,5vw,72px)}
 /* where a link can lead: lands clear of the sticky header */
 .anchor{scroll-margin-top:var(--navh,73px)}
 /* a page: Sagework's pages all stay mounted, and only the current one is shown */
@@ -13,12 +17,18 @@
 /* twelve columns, stacked on tablets and phones */
 .two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .two > *{min-width:0}
-@media (max-width:900px){.two > *{grid-column:1 / -1 !important}}
+@media (max-width:900px){.two{row-gap:var(--spacing-head)}.two > *{grid-column:1 / -1 !important}}
+/* the last line of a column adds nothing to the section's own space below it */
+.two > * > :is(p,h1,h2,h3):last-child{margin-bottom:0}
+/* a second column that starts level with the heading beside it, not with the label above that */
+@media (min-width:901px){.two > .level{margin-top:calc(.78rem*1.6 + 22px)}}
 /* the head of a section: its title, and a few words or a link beside it */
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px 24px;flex-wrap:wrap;margin-bottom:var(--spacing-head)}
 .head > *{min-width:0}
 .head .d2{margin:0;max-width:16ch}
 .head p{max-width:46ch;margin:0;color:var(--color-ink-2)}
+/* the words beside a title start where every second column does, in the middle of the page */
+@media (min-width:901px){.head > div{flex:1 1 0}.head > p{flex:0 0 calc(50% - 12px);max-width:none;padding-right:max(0px,calc(50% - 12px - 46ch))}}
 
 /* ---------- type ---------- */
 .d1,.d2,.d3,.h4{font-family:var(--font-display);font-weight:500}

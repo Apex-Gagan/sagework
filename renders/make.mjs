@@ -7,18 +7,18 @@ import { open } from './host.mjs';
 
 const WORK = {
   vision: {
-    stills: 'vision:3000:110,visiontall:1300:110',
+    stills: 'vision:3000:110,visiontall:1400:110',
     films: [
-      { scene: 'vision', width: 1600, frames: 180, samples: 30, rate: 3600000, half: 108 },
-      { scene: 'visiontall', width: 760, frames: 180, samples: 32, rate: 2300000, half: 105 },
+      { scene: 'vision', width: 1600, frames: 150, samples: 30, rate: 3600000, half: 92 },
+      { scene: 'visiontall', width: 800, frames: 150, samples: 32, rate: 2300000, half: 90 },
     ],
   },
   triad: {
     stills: 'triad:2400:120,triadtall:1200:120',
     masks: true,
     films: [
-      { scene: 'triad', width: 1200, frames: 82, samples: 36, rate: 3500000, half: 46 },
-      { scene: 'triadtall', width: 640, frames: 82, samples: 36, rate: 2200000, half: 46 },
+      { scene: 'triad', width: 1200, frames: 82, samples: 36, rate: 6500000, half: 46 },
+      { scene: 'triadtall', width: 640, frames: 82, samples: 36, rate: 3600000, half: 46 },
     ],
   },
   leaves: { page: 'leaves.html' },

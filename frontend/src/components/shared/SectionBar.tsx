@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { scrollBehavior } from '../../lib/motion';
+import { scrollToElement } from '../../lib/scroll';
 import type { Route } from '../../routing/views';
 import { Link } from '../navigation/Link';
 
@@ -63,11 +64,7 @@ export function SectionBar({ items, label, className }: SectionBarProps) {
           <button
             key={id}
             {...state}
-            onClick={() =>
-              document
-                .getElementById(id)
-                ?.scrollIntoView({ behavior: scrollBehavior, block: 'start' })
-            }
+            onClick={() => scrollToElement(document.getElementById(id))}
           >
             {text}
           </button>

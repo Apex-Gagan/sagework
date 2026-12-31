@@ -17,8 +17,8 @@ const DOMAINS = [
  */
 export function ExpertiseSection() {
   return (
-    <section id={sectionId('about', 'expertise')} className="anchor">
-      <div className="sec">
+    <>
+      <section id={sectionId('about', 'expertise')} className="anchor sec">
         <div className="wrap two">
           <div className="col-[1/span_5]">
             <p className="label">Our expertise</p>
@@ -27,7 +27,7 @@ export function ExpertiseSection() {
               The research behind the practice <span className="arr">→</span>
             </Link>
           </div>
-          <div className="col-[7/span_6]">
+          <div className="level col-[7/span_6]">
             <ul className="border-t border-line">
               {DOMAINS.map((domain) => (
                 <li
@@ -40,9 +40,9 @@ export function ExpertiseSection() {
             </ul>
           </div>
         </div>
-      </div>
+      </section>
       <AdaptationGap />
       <FiveSensesSection />
-    </section>
+    </>
   );
 }

@@ -26,7 +26,7 @@ export function ArticlesSection() {
           <p className="label">Articles &amp; blogs</p>
           <h2 className="d2">Bringing research into the wider conversation.</h2>
         </div>
-        <div className="col-[7/span_6]">
+        <div className="level col-[7/span_6]">
           <p className="lede text-ink">
             Plain-language research explanations, analysis of health claims, commentary on new
             findings and perspectives on food, environments and human systems.
@@ -39,7 +39,7 @@ export function ArticlesSection() {
         </div>
       </div>
       {articles.length > 0 && (
-        <div className="wrap mt-[clamp(40px,5vw,72px)] grid gap-[clamp(14px,1.6vw,22px)] md:grid-cols-2 lg:grid-cols-3">
+        <div className="wrap mt-head grid gap-[clamp(14px,1.6vw,22px)] md:grid-cols-2 lg:grid-cols-3">
           {articles.map((article, index) => (
             <ArticleCard key={article.url} {...article} lead={index === 0} />
           ))}

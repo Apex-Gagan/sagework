@@ -9,15 +9,17 @@ import { PodcastSection } from '../sections/news/PodcastSection';
 export function NewsPage() {
   return (
     <View name="news">
-      <PageHero label="News & Media" title="News & Media" compact />
-      <div className="wrap pb-[clamp(48px,6vw,80px)]">
-        {CONTENT.news.length > 0 ? (
-          <EntryList entries={CONTENT.news} />
-        ) : (
-          <ContentToCome title="News, media coverage and announcements" owner="Jyoti">
-            Items to publish, with dates, outlets and links.
-          </ContentToCome>
-        )}
+      <PageHero label="News & Media" title="News & Media" />
+      <div className="sec">
+        <div className="wrap">
+          {CONTENT.news.length > 0 ? (
+            <EntryList entries={CONTENT.news} />
+          ) : (
+            <ContentToCome title="News, media coverage and announcements" owner="Jyoti">
+              Items to publish, with dates, outlets and links.
+            </ContentToCome>
+          )}
+        </div>
       </div>
       <PodcastSection />
     </View>

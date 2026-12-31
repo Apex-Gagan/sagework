@@ -7,7 +7,7 @@ import { Link } from '../../components/navigation/Link';
  */
 export function GutsyHero({ onMeet }: { onMeet: (index: number) => void }) {
   return (
-    <div className="overflow-x-clip pt-[clamp(40px,5vw,72px)] pb-[clamp(56px,7vw,100px)]">
+    <div className="sec sec-top overflow-x-clip">
       <div className="wrap two items-center">
         <div className="col-[1/span_6]">
           <p className="label">
@@ -31,7 +31,7 @@ export function GutsyHero({ onMeet }: { onMeet: (index: number) => void }) {
             </Link>
           </div>
         </div>
-        <div className="col-[7/span_6] max-lg:mt-10">
+        <div className="col-[7/span_6]">
           <PersonalityFan onPick={onMeet} />
         </div>
       </div>

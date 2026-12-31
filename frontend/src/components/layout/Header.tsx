@@ -299,7 +299,7 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Sticky elements further down the page offset themselves by --navh.
+  // Sticky elements and links to sections offset themselves by --navh, the header's height.
   useLayoutEffect(() => {
     const setNavHeight = () =>
       document.documentElement.style.setProperty(
@@ -307,8 +307,10 @@ export function Header() {
         `${headerRef.current?.offsetHeight ?? 0}px`,
       );
     setNavHeight();
-    window.addEventListener('resize', setNavHeight);
-    return () => window.removeEventListener('resize', setNavHeight);
+    if (!headerRef.current) return;
+    const observer = new ResizeObserver(setNavHeight);
+    observer.observe(headerRef.current, { box: 'border-box' });
+    return () => observer.disconnect();
   }, []);
 
   useLayoutEffect(() => {

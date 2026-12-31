@@ -8,7 +8,7 @@ import { scrollToElement } from '../../lib/scroll';
 import { cx } from '../../lib/classes';
 
 const SECTION = `scroll-mt-[calc(var(--navh,73px)+16px)] border-t border-line
-  py-[clamp(64px,8vw,120px)] first-of-type:border-t-0`;
+  py-sec first-of-type:border-t-0`;
 const GRID = `wrap grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] items-center
   gap-[clamp(28px,5vw,80px)] max-lg:grid-cols-1`;
 const BOX = 'my-5.5 flex flex-col gap-3.5 rounded-card bg-paper p-7.5';
@@ -31,7 +31,7 @@ export function SensesExplainer() {
   }, []);
 
   const showReference = (id: number) => {
-    scrollToElement(document.getElementById(referenceId(id)), 160);
+    scrollToElement(document.getElementById(referenceId(id)), { offset: 160 });
     setHighlighted((current) => new Set(current).add(id));
     const timer = window.setTimeout(() => {
       timers.current.delete(timer);
@@ -254,9 +254,9 @@ export function SensesExplainer() {
         </div>
       </div>
 
-      <div className="sec-s bg-paper">
+      <div className="sec bg-paper">
         <div className="wrap two">
-          <div className="col-[1/span_4]">
+          <div className="col-[1/span_5]">
             <p className="label">References</p>
             <Link
               to="knowledge"
@@ -272,7 +272,7 @@ export function SensesExplainer() {
               </span>
             </Link>
           </div>
-          <div className="col-[6/span_7]">
+          <div className="col-[7/span_6]">
             <ol className="grid gap-2.5 text-[.88rem] text-ink-2 [counter-reset:reference]">
               {REFERENCES.map((reference, i) => (
                 <li
