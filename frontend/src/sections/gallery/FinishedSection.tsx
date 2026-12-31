@@ -46,7 +46,7 @@ export function FinishedSection() {
         <div className="grid grid-cols-12 gap-x-6 gap-y-12 max-lg:grid-cols-2 max-sm:grid-cols-1">
           {PROJECTS.map((project, i) => (
             <div
-              key={project.name}
+              key={project.image}
               className={cx(
                 'min-w-0',
                 SPANS[i],
@@ -57,7 +57,7 @@ export function FinishedSection() {
               <button
                 type="button"
                 className="group relative block h-[clamp(260px,31vw,440px)] w-full overflow-hidden rounded-panel bg-paper max-sm:aspect-[4/3] max-sm:h-auto"
-                aria-label={`Open the photo of ${project.name}`}
+                aria-label={`Open the photo: ${project.imageAlt}`}
                 onClick={() => setOpen(i)}
               >
                 <ProjectPhoto

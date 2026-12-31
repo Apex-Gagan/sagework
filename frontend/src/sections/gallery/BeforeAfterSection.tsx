@@ -24,7 +24,7 @@ export function BeforeAfterSection() {
           {PROJECTS.map((project, i) => {
             const wide = odd && i === 0;
             return (
-              <div key={project.name} className={cx('min-w-0', wide && 'col-span-full')}>
+              <div key={project.image} className={cx('min-w-0', wide && 'col-span-full')}>
                 <BeforeAfter
                   project={project}
                   className={wide ? 'aspect-[16/9] max-md:aspect-[5/4]' : 'aspect-square'}

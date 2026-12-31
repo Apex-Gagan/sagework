@@ -136,10 +136,8 @@ export interface Application {
 
 /** A client project, on the Photo Gallery. */
 export interface Project {
-  name: string;
-  sector: 'Healthcare' | 'Academic' | 'Hospitality' | 'Office';
-  /** The town, or empty. */
-  place: string;
+  /** All that is said of whose it is: the client asked for no names of institutes. */
+  sector: 'Healthcare' | 'Institutions' | 'Hospitality' | 'Offices';
   /** The finished photo, in the R2 bucket. */
   image: string;
   imageAlt: string;

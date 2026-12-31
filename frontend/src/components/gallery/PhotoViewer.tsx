@@ -29,7 +29,7 @@ export function PhotoViewer({ projects, index, onChange }: PhotoViewerProps) {
     <dialog
       ref={dialogRef}
       className="max-h-none max-w-none rounded-panel bg-white p-4 text-ink backdrop:bg-[rgba(243,243,239,.94)] md:p-5"
-      aria-label={project?.name}
+      aria-label={project?.sector}
       onClose={() => onChange(null)}
       onKeyDown={(event) => {
         if (event.key === 'ArrowRight') step(1);
@@ -50,10 +50,7 @@ export function PhotoViewer({ projects, index, onChange }: PhotoViewerProps) {
           />
           <div className="mt-4 flex items-center justify-between gap-5">
             <div aria-live="polite">
-              <p className="h4 m-0">{project.name}</p>
-              <p className="m-0 text-[.9rem] text-muted">
-                {project.place ? `${project.sector} · ${project.place}` : project.sector}
-              </p>
+              <p className="h4 m-0">{project.sector}</p>
             </div>
             <div className="flex flex-none gap-2">
               <button type="button" className={BUTTON} aria-label="Previous photo" onClick={() => step(-1)}>

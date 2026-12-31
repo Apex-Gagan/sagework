@@ -10,7 +10,7 @@ export function BeforeAfter({ project, className }: { project: Project; classNam
   /** Where the handle was moved to, or null until it is. */
   const [moved, setMoved] = useState<number | null>(null);
   const at = moved ?? (seen ? 50 : 88);
-  const { name, image, imageAlt, beforeImage, beforeAlt, beforeLabel, afterLabel } = project;
+  const { sector, image, imageAlt, beforeImage, beforeAlt, beforeLabel, afterLabel } = project;
 
   return (
     <div
@@ -30,7 +30,7 @@ export function BeforeAfter({ project, className }: { project: Project; classNam
         max={100}
         step={0.5}
         value={at}
-        aria-label={`${name}: how much of “${beforeLabel}” is shown`}
+        aria-label={`${sector}: how much of “${beforeLabel}” is shown`}
         aria-valuetext={`${Math.round(at)}% ${beforeLabel}`}
         onChange={(event) => setMoved(Number(event.target.value))}
       />

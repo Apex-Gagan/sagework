@@ -85,7 +85,7 @@ select json_build_object(
   ),
   'projects', array(
     select row_to_json(t) from (
-      select name, sector, place, image, image_alt as "imageAlt", before_image as "beforeImage",
+      select sector, image, image_alt as "imageAlt", before_image as "beforeImage",
         before_alt as "beforeAlt", before_label as "beforeLabel", after_label as "afterLabel"
       from projects where published order by position, id
     ) t
