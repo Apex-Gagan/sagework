@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.http import Http404
 from django.shortcuts import redirect, render
+from django.templatetags.static import static
 from django.utils.cache import patch_cache_control
 from django.views.decorators.http import require_safe
 
@@ -17,11 +18,16 @@ def page(request, name):
     show_pending = content['settings']['showPending']
     if not released(name, show_pending):
         return redirect('/')
+    # Shared links need whole addresses. Vercel passes requests on over http, though it serves https.
+    site = f'{"http" if settings.DEVELOPMENT else "https"}://{request.get_host()}'
     response = render(
         request,
         'pages/site.html',
         {
             'title': PAGES[name].title,
+            'description': PAGES[name].description,
+            'address': site + PAGES[name].path,
+            'share_image': site + static('share.png'),
             'media_base_url': settings.MEDIA_BASE_URL,
             'built': None if through_vite(request) else built_files(),
             'data': {

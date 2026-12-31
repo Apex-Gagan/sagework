@@ -46,6 +46,21 @@ class PageTests(SiteTestCase):
                 self.assertEqual(json.loads(data)['content'], CONTENT)
                 self.assertEqual(set(json.loads(data)['addresses']['pages']), set(PAGES))
 
+    def test_home_describes_itself_to_search_engines_and_shared_links(self):
+        home = PAGES['home']
+        self.assertLessEqual(len(home.title), 60)
+        self.assertLessEqual(len(home.description), 160)
+        with self.settings(DEVELOPMENT=False):
+            html = self.client.get('/').content.decode()
+        for tag in (
+            f'<meta name="description" content="{home.description}" />',
+            f'<meta property="og:title" content="{home.title}" />',
+            '<meta property="og:url" content="https://testserver/" />',
+            '<meta property="og:image" content="https://testserver/static/share.png" />',
+        ):
+            self.assertIn(tag, html)
+        self.assertTrue((settings.BASE_DIR.parent / 'frontend' / 'public' / 'share.png').exists())
+
     def test_pages_can_be_kept_by_a_cdn_and_set_no_cookies(self):
         response = self.client.get('/')
         self.assertIn('s-maxage=60', response['Cache-Control'])

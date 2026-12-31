@@ -20,7 +20,7 @@ import { Link } from '../navigation/Link';
 import { useEnlargedLogo } from './useEnlargedLogo';
 import { cx } from '../../lib/classes';
 
-/** An entry of the desktop menu. The page being read is on a soft green ground (ENTRY_LIT). */
+/** An entry of the desktop menu. The page being read is on a soft green ground (ENTRY_LIT), arrow and all. */
 const ENTRY = `relative rounded-full px-2.5 py-1.5 text-[.92rem] whitespace-nowrap
   transition-[background,color] max-[1241px]:px-[7px] max-[1241px]:text-[.86rem] max-[1161px]:px-1`;
 const ENTRY_LIT = 'bg-[rgba(164,201,74,.22)] text-ink';
@@ -197,20 +197,20 @@ function MenuGroup({ group, active }: { group: NavGroup; active: boolean }) {
       {...boxProps}
     >
       {/* it only opens the submenu, so it does not look like a link */}
-      <button className="flex cursor-default items-center" {...buttonProps}>
-        <span
-          className={cx(
-            ENTRY,
-            active || open ? 'text-ink' : 'text-ink-2',
-            active && ENTRY_LIT,
-          )}
-        >
+      <button
+        className={cx(
+          'flex cursor-default items-center rounded-full transition-[background]',
+          active && ENTRY_LIT,
+        )}
+        {...buttonProps}
+      >
+        <span className={cx(ENTRY, active || open ? 'text-ink' : 'text-ink-2')}>
           {group.label}
         </span>
         <span
           className={cx(
             '-ml-2 grid h-7.5 w-5.5 place-items-center rounded-lg max-[1241px]:-ml-1.5 max-[1161px]:-ml-1 max-[1161px]:w-5',
-            open ? 'text-ink' : 'text-muted',
+            active ? 'text-forest' : open ? 'text-ink' : 'text-muted',
           )}
         >
           <Chevron className={cx('transition-transform duration-250 ease-soft', open && 'rotate-180')} />

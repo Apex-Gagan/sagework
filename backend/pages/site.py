@@ -12,11 +12,18 @@ class Page:
     title: str
     # No approved content yet: leads home unless site_settings.show_pending is on in the database.
     pending: bool = False
+    # For search results and shared links, in at most about 160 characters.
+    description: str = ''
 
 
 # The names are the React app's own (ViewName in frontend/src/routing/views.ts).
 PAGES = {
-    'home': Page('/', 'Sagework'),
+    'home': Page(
+        '/',
+        'Sagework · Evidence-led advisory and human systems design',
+        description='Sagework helps leaders, institutions and organisations identify Human Adaptation '
+        'Gaps and design practical systems that support people and performance.',
+    ),
     'about': Page('/about', 'About · Sagework'),
     'approach': Page('/approach', 'Our Approach · Sagework'),
     'what-we-do': Page('/what-we-do', 'What We Do · Sagework'),
