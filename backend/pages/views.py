@@ -1,5 +1,5 @@
 from django.conf import settings
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
 from django.templatetags.static import static
 from django.utils.cache import patch_cache_control
@@ -8,7 +8,7 @@ from django.views.decorators.http import require_safe
 from content.store import site_content
 
 from .frontend import built_files, through_vite
-from .site import PAGES, addresses, released, resolve
+from .site import GOOGLE_VERIFICATION, PAGES, addresses, released, resolve
 
 
 @require_safe
@@ -43,6 +43,12 @@ def page(request, name):
         response, public=True, max_age=0, s_maxage=60, stale_while_revalidate=86400
     )
     return response
+
+
+@require_safe
+def google_verification(request):
+    """The file Google gave for Search Console, with exactly what it holds."""
+    return HttpResponse(f'google-site-verification: {GOOGLE_VERIFICATION}')
 
 
 @require_safe
