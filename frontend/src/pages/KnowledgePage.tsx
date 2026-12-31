@@ -32,7 +32,7 @@ export function KnowledgePage() {
       <ResearchSection />
       {/* The tabs stay in view for as long as the sections they open are being read. */}
       <div>
-        <SectionBar items={RESEARCH_TABS} label="Research" className="mt-7 [&+*]:pt-[clamp(72px,6vw,90px)]" />
+        <SectionBar items={RESEARCH_TABS} label="Research" className="mt-[calc(var(--spacing-sec)/2)] -mb-[calc(var(--spacing-sec)/2)]" />
         <PublicationsSection />
         <WhitePapersSection />
         <EvidenceLibrary />
@@ -40,7 +40,7 @@ export function KnowledgePage() {
       <ExplainersSection />
       <ArticlesSection />
       {SHOW_BOOKS && <BooksSection />}
-      <div className="sec-s">
+      <div className="sec">
         <div className="wrap">
           <CtaPanel>
             <p className="label">From research to application</p>

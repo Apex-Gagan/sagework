@@ -8,7 +8,7 @@ import { cx } from '../../lib/classes';
 /** Visual explainers: long teaching pieces, kept folded away below the research itself. */
 export function ExplainersSection() {
   return (
-    <div className="bg-paper pt-[clamp(56px,6vw,90px)]">
+    <div className="bg-paper pt-sec">
       <div className="wrap">
         <p className="label m-0 pb-7">Explainers</p>
       </div>
@@ -51,7 +51,7 @@ function Explainer({ section, title, text, children }: ExplainerProps) {
   return (
     <section
       id={id}
-      className={cx('anchor acc-item border-t border-b-0 border-line', open && 'open')}
+      className={cx('anchor acc-item border-t border-b-0 border-line last:border-b', open && 'open')}
     >
       <div className="wrap pt-7 pb-7.5">
         <button

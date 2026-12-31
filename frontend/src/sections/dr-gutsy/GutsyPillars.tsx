@@ -34,7 +34,7 @@ export function GutsyPillars() {
             from the relationship between biology, environment and behaviour.
           </p>
         </div>
-        <div className="col-[7/span_6] max-lg:mt-6" ref={ref}>
+        <div className="col-[7/span_6]" ref={ref}>
           <svg
             className={cx('venn mx-auto block w-full max-w-[420px]', seen && 'venn-in', !seen && 'opacity-0')}
             viewBox="0 0 400 390"

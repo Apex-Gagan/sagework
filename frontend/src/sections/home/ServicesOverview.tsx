@@ -6,14 +6,14 @@ export function ServicesOverview() {
   return (
     <div className="sec">
       <div className="wrap two">
-        <div className="col-[1/span_4]">
+        <div className="col-[1/span_5]">
           <p className="label">What we do</p>
           <h2 className="d2">Build health and performance into the way you operate.</h2>
           <Link to="what-we-do" className="btn btn-dark">
             What we do <span className="arr">→</span>
           </Link>
         </div>
-        <div className="col-[6/span_7]">
+        <div className="level col-[7/span_6]">
           <ul className="border-t border-line">
             {CONTENT.services.map(({ name, summary }, i) => (
               <li

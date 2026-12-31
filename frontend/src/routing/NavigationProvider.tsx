@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { scrollBehavior } from '../lib/motion';
+import { glide, scrollToElement } from '../lib/scroll';
 import { NavigationContext, type Navigation, type NavigationIntent } from './NavigationContext';
 import {
   pageTitle,
@@ -133,19 +133,12 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     previousView.current = view;
     // Back, Forward or a reload: return to where this entry was left.
     const left = arrival === 'link' ? undefined : scrolls.current.get(entry.current);
-    if (left !== undefined) {
-      window.scrollTo(0, left);
-      return;
-    }
+    if (left !== undefined) return glide(() => left, { instant: true });
     const target = section ? document.getElementById(sectionId(view, section)) : null;
     if (!target || !samePage) window.scrollTo(0, 0);
     if (!target) return;
-    // Wait a frame so a newly shown page has its final layout. Within the same page, glide there.
-    const glide = samePage && arrival === 'link';
-    const raf = requestAnimationFrame(() =>
-      target.scrollIntoView({ behavior: glide ? scrollBehavior : 'auto', block: 'start' }),
-    );
-    return () => cancelAnimationFrame(raf);
+    // Straight there on a newly shown page. Within the same page, glide there.
+    return scrollToElement(target, { instant: !samePage || arrival !== 'link' });
   }, [view, section, visit, arrival]);
 
   const setIntent = useCallback((next: NavigationIntent) => {

@@ -25,7 +25,7 @@ export function ApproachPage() {
       </PageHero>
       <SageTriadSection />
       <SageOsSection />
-      <div className="sec-s">
+      <div className="sec">
         <div className="wrap">
           <CtaPanel>
             <p className="label">Work with Sagework</p>

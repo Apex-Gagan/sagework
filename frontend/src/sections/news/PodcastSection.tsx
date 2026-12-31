@@ -27,8 +27,8 @@ function Episode({ videoId, title, guest, show, channel, description }: Podcast)
     `https://i.ytimg.com/vi/${videoId}/${quality}.jpg`;
 
   return (
-    <div className="wrap two items-center not-first:mt-[clamp(56px,7vw,104px)]">
-      <figure className="col-[1/span_6] overflow-hidden rounded-card bg-white shadow-[0_24px_60px_-28px_rgba(12,13,11,.45)]">
+    <div className="wrap two items-center not-first:mt-sec">
+      <figure className="col-[1/span_5] overflow-hidden rounded-card bg-white shadow-[0_24px_60px_-28px_rgba(12,13,11,.45)]">
         <div className="relative aspect-video bg-ink">
           {playing ? (
             <iframe
@@ -98,7 +98,7 @@ function Episode({ videoId, title, guest, show, channel, description }: Podcast)
           </a>
         </figcaption>
       </figure>
-      <div className="col-[8/span_5]">
+      <div className="col-[7/span_6]">
         <p className="label">Podcast · {show}</p>
         <h2 className="d2 text-[clamp(2rem,3.6vw,3.2rem)]">{title}</h2>
         <p className="mb-4 text-[.92rem] text-ink-2">

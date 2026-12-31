@@ -23,7 +23,6 @@ export function WhatWeDoPage() {
         label="What we do"
         title="Build health and performance into the way your organisation works."
         lede="From identifying adaptation gaps to designing and evaluating practical responses, our work is shaped around your organisation’s priorities."
-        compact
       >
         <div className="flex flex-wrap items-center gap-3 mt-8">
           <Link to="contact" className="btn btn-dark">
@@ -32,13 +31,13 @@ export function WhatWeDoPage() {
         </div>
       </PageHero>
       <div>
-        <SectionBar items={SECTIONS} label="What we do" />
+        <SectionBar items={SECTIONS} label="What we do" className="-mt-[calc(var(--spacing-sec)/2)] mb-[calc(var(--spacing-sec)/2)]" />
         <ServicesSection />
         <SectorsSection />
         <EngagementSection />
       </div>
       <ApplicationsSection />
-      <div className="sec-s">
+      <div className="sec">
         <div className="wrap">
           <CtaPanel>
             <h2 className="d2">Discuss your organisation’s priorities.</h2>

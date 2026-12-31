@@ -1,7 +1,7 @@
 # The site's 3D pictures
 
-The people growing from the soil on About (Vision & Philosophy), and the SAGE Triad's tree on Home and
-Our Approach. They are not photos or AI images: these scripts build each scene and draw it on the
+The tree growing from left to right on About (Vision & Philosophy), and the SAGE Triad's tree on Home
+and Our Approach. They are not photos or AI images: these scripts build each scene and draw it on the
 graphics card, in a hidden Chrome. The site only uses what they draw, which is in
 `frontend/src/assets/plants`. Nothing here runs on the site or is needed to build it.
 
@@ -19,7 +19,7 @@ top folder:
    `s` is `vision` or `triad`, or `visiontall` or `triadtall` for phones. `t=0.4` shows that moment of
    the film, from 0 to 1. `x0`, `x1`, `y0` and `y1` show part of it, in the scene's own units.
 
-2. Draw it at full quality: the stills, and the films of it growing. The vision takes about 15 minutes.
+2. Draw it at full quality: the stills, and the films of it growing. Each takes a while.
 
    ```powershell
    node renders/make.mjs vision
@@ -41,11 +41,11 @@ card was busy: try again, or add a longer limit in seconds after the page, as in
 
 | File | What it holds |
 | --- | --- |
-| `cast.js` | The vision's cast: who stands where, their pose and size, and when each grows. Start here |
-| `people.js` | How a person grows; the circle and square, the vine, caterpillar, chrysalis and butterflies |
-| `body.js` | A body from a pose: skeleton, skin, strands of root, leaves |
-| `ground.js`, `plants.js`, `care.js` | Soil, roots, seedlings and trees; the watering can, basket and apples of the earlier vision |
-| `triadground.js` | The triad's tree and its soil |
+| `vision.js` | The vision: each stage from seed to fruit tree, its place, size and when it grows. Start here |
+| `triadground.js` | The triad's tree, and the soil and roots both pictures share |
+| `wood.js` | How a tree finds its shape: branches and roots, bark, leaves, crowns |
+| `ground.js`, `plants.js`, `care.js` | The seed, sprout and seedling; apples; what only earlier visions used |
+| `cast.js`, `people.js`, `body.js` | The vision before this one, people growing from the soil: `s=people` or `peopletall` |
 | `scenes.js` | Each picture by name: its size and camera |
 | `mesh.js`, `render.js`, `trace.wgsl` | Shapes, the renderer, and its light and materials |
 | `look.html`, `still.html`, `film.html`, `encode.html`, `masks.html`, `leaves.html` | The pages that draw |

@@ -19,7 +19,7 @@ export function SageworkEdit() {
   const [open, setOpen] = useState<Reel | null>(null);
 
   return (
-    <section className="relative overflow-hidden bg-white pt-[clamp(72px,8vw,120px)] pb-[clamp(56px,6vw,96px)] [&+*]:pt-[clamp(24px,3vw,48px)]" aria-labelledby="edit-title">
+    <section className="sec relative overflow-hidden bg-white" aria-labelledby="edit-title">
       <div className="wrap relative z-2 text-center">
         {/* Two lines: a smaller lead-in, then the two Instagram links set larger. Each stays whole:
             below its cap it shrinks with the width ("Dr Shruti Pai and DrGutsy." is 11.07em wide,

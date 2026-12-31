@@ -42,8 +42,8 @@ export function EngagementSection() {
   return (
     <section id={sectionId('what-we-do', 'engagement')} className="anchor sec overflow-x-clip bg-paper">
       <div className="wrap">
-        <h2 className="label">Engagement models</h2>
-        <ul className="mt-[clamp(36px,3.6vw,56px)] grid grid-cols-4 gap-[clamp(20px,2.3vw,34px)] max-lg:grid-cols-2 max-lg:gap-7.5 max-[601px]:gap-5.5">
+        <h2 className="label m-0">Engagement models</h2>
+        <ul className="mt-head grid grid-cols-4 gap-6 max-lg:grid-cols-2 max-lg:gap-7.5 max-[601px]:gap-5.5">
           {CONTENT.engagementModels.map(({ name, icon }) => (
             <li
               key={name}
@@ -61,7 +61,7 @@ export function EngagementSection() {
             </li>
           ))}
         </ul>
-        <div className="mt-[clamp(48px,4.6vw,72px)] ml-[calc(50%+clamp(10px,1.15vw,17px))] max-lg:ml-0">
+        <div className="mt-head ml-[calc(50%+12px)] max-lg:ml-0">
           <p className="lede text-ink">
             Each engagement begins with a defined challenge and agreed scope, deliverables,
             resources and measures of progress. We collaborate with the client team and relevant

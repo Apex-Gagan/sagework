@@ -17,7 +17,7 @@ export function GutsyReels() {
   return (
     <section
       id={sectionId('drgutsy', 'reels')}
-      className="anchor relative overflow-hidden bg-white pt-[clamp(80px,9vw,130px)] pb-[clamp(64px,7vw,110px)]"
+      className="anchor sec relative overflow-hidden bg-white"
       aria-labelledby="gutsy-reels-title"
     >
       <div className="wrap relative z-2 text-center">

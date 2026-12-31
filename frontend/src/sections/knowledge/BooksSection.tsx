@@ -11,7 +11,7 @@ export function BooksSection() {
             <p className="label">Books &amp; long-form work</p>
             <h2 className="d2">Space to explore the connections.</h2>
           </div>
-          <div className="col-[7/span_6]">
+          <div className="level col-[7/span_6]">
             <p className="lede text-ink">
               Books and extended writing offer room for deeper explanation, narrative and
               illustration, with clearly identified projects in development.

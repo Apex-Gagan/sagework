@@ -6,25 +6,22 @@ interface PageHeroProps {
   title: ReactNode;
   lede?: ReactNode;
   children?: ReactNode;
-  /** Tighter bottom spacing, for pages that continue straight into a bar or form. */
-  compact?: boolean;
   /**
    * A longer statement, in two columns: the label across the top, then the headline at
    * section-heading size (d2) on the left and the introduction, several paragraphs, on the right,
-   * starting level with it. Stacked on narrow screens.
+   * starting level with it. Stacked on narrow screens. It stands within a page, in its own `.sec`.
    */
   wide?: boolean;
 }
 
 /** The opening block every inner page shares: label, headline, introduction, actions. */
-export function PageHero({ label, title, lede, children, compact = false, wide = false }: PageHeroProps) {
+export function PageHero({ label, title, lede, children, wide = false }: PageHeroProps) {
   return (
     <div
       className={cx(
-        'pt-[clamp(40px,5vw,72px)] [&_.lede+.lede]:mt-[1em]',
-        compact ? 'pb-10' : 'pb-[clamp(56px,7vw,100px)]',
+        '[&_.lede+.lede]:mt-[1em]',
         // a longer statement: the headline on the left, the introduction level with it on the right
-        wide ? '[&_.lede]:mt-0 [&_.lede]:max-w-none' : '[&_.lede]:mt-7',
+        wide ? '[&_.lede]:mt-0 [&_.lede]:max-w-none' : 'sec sec-top [&_.lede]:mt-7',
       )}
     >
       <div className={cx('wrap two gap-y-0', wide ? 'items-start' : 'items-end')}>

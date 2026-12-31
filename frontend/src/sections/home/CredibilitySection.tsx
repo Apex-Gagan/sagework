@@ -34,7 +34,7 @@ export function CredibilitySection() {
           </div>
         </div>
       </div>
-      <div className="sec-s">
+      <div className="sec">
         <div className="wrap">
           <Link to="drgutsy" className="grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-end gap-[clamp(24px,6vw,100px)] rounded-[26px] bg-paper p-[clamp(28px,5vw,72px)] transition-transform duration-400 ease-soft hover:-translate-y-1 max-md:grid-cols-1">
             <div>
