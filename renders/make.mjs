@@ -7,18 +7,18 @@ import { open } from './host.mjs';
 
 const WORK = {
   vision: {
-    stills: 'vision:3000:110,visiontall:1400:110',
+    stills: 'vision:2800:120,visiontall:1400:120',
     films: [
-      { scene: 'vision', width: 1600, frames: 150, samples: 30, rate: 3600000, half: 92 },
-      { scene: 'visiontall', width: 800, frames: 150, samples: 32, rate: 2300000, half: 90 },
+      { scene: 'vision', width: 1600, frames: 140, samples: 30, rate: 4200000, at: [66, 104] },
+      { scene: 'visiontall', width: 800, frames: 140, samples: 32, rate: 2600000, at: [66, 104] },
     ],
   },
   triad: {
     stills: 'triad:2400:120,triadtall:1200:120',
     masks: true,
     films: [
-      { scene: 'triad', width: 1200, frames: 82, samples: 36, rate: 6500000, half: 46 },
-      { scene: 'triadtall', width: 640, frames: 82, samples: 36, rate: 3600000, half: 46 },
+      { scene: 'triad', width: 1200, frames: 82, samples: 36, rate: 6500000, at: [46] },
+      { scene: 'triadtall', width: 640, frames: 82, samples: 36, rate: 3600000, at: [46] },
     ],
   },
   leaves: { page: 'leaves.html' },
@@ -43,9 +43,11 @@ const step = async (what, ...pages) => {
 if (work.page) await step('Drawing', work.page);
 if (work.stills) await step('The stills', `still.html?jobs=${work.stills}`);
 if (work.masks) await step('Each branch’s area', 'masks.html');
-for (const { scene, width, frames, samples, rate, half } of work.films ?? []) {
+for (const { scene, width, frames, samples, rate, at } of work.films ?? []) {
   const film = `film.html?s=${scene}&w=${width}&n=${frames}&spp=${samples}`;
-  await step(`The film: ${scene}`, `${film}&a=0&b=${half}`, `${film}&a=${half}&b=${frames}`);
+  // drawn in parts at the same time; later moments hold more, so their parts are shorter
+  const cuts = [0, ...at, frames];
+  await step(`The film: ${scene}`, ...at.concat(frames).map((end, i) => `${film}&a=${cuts[i]}&b=${end}`));
   await step('Encoding it', `encode.html?s=${scene}&n=${frames}&rate=${rate}`);
 }
 console.log(`Finished. Look at renders/out, then: python renders/install.py ${name}`);

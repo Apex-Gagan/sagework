@@ -6,10 +6,11 @@ import { GrowthFilm } from '../../components/shared/GrowthFilm';
 import { sectionId } from '../../routing/views';
 
 /**
- * Vision & Philosophy: one picture over the mission and the philosophy, a plant's life read from left
- * to right. A seed in the soil, a sprout, a seedling, a sapling and a young tree, each a step further
- * grown, and at the right end the full tree bearing fruit. Rendered for the site: the film grows it,
- * and the still is its last moment.
+ * Vision & Philosophy: one picture over the mission and the philosophy, of design that starts with
+ * people. They read, share a meal, look after plants and arrive hand in hand (behaviour); a light
+ * timber shelter gives them shade, air and daylight (environment); and a living tree grows through
+ * it, its roots under everything (biology). Rendered for the site: the film opens on the people and
+ * the place grows round them, and the still is its last moment.
  */
 export function VisionSection() {
   return (
@@ -23,10 +24,10 @@ export function VisionSection() {
         </p>
         {/* wider than the column, so that the plants span the column and the soil runs on past it */}
         <GrowthFilm
-          className="mt-[clamp(8px,2vw,32px)] -ml-[23%] aspect-[2000/660] w-[146%] max-md:mt-2 max-md:-ml-6 max-md:aspect-[800/700] max-md:w-[calc(100%+48px)]"
+          className="mt-[clamp(8px,2vw,32px)] -ml-[23%] aspect-[1760/640] w-[146%] max-md:mt-2 max-md:-ml-6 max-md:aspect-[664/632] max-md:w-[calc(100%+48px)]"
           wide={{ still, film }}
           tall={{ still: tallStill, film: tallFilm }}
-          alt="A tree's growth from left to right, in soil cut open to show the roots: a seed, a sprout, a seedling, a sapling, a young tree, and a full tree bearing red apples."
+          alt="People at ease in a place designed around them: someone reads on a bench, two people share a meal, another looks after a bed of plants, and a parent and child arrive hand in hand. A light timber shelter shades them, and a large fruit tree grows through the middle of it, its roots spreading beneath everyone."
         />
         <div className="mt-[clamp(4px,1vw,16px)] grid grid-cols-2 gap-x-6 max-md:mt-0 max-md:grid-cols-1 max-md:gap-9">
           <div>

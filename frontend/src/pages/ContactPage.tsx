@@ -4,7 +4,7 @@ import { Link } from '../components/navigation/Link';
 import { CopyButton } from '../components/shared/CopyButton';
 import { PageHero } from '../components/shared/PageHero';
 
-const BLOCK = 'border-b border-line py-6.5';
+const BLOCK = 'not-first:mt-9';
 const TITLE = 'mb-2 font-display text-[1.2rem] font-medium tracking-[-.02em]';
 
 export function ContactPage() {
@@ -20,7 +20,7 @@ export function ContactPage() {
           <div className="rounded-[26px] bg-paper p-[clamp(24px,3.6vw,48px)]">
             <EnquiryForm />
           </div>
-          <aside className="border-t border-line">
+          <aside className="lg:pt-[clamp(24px,3.6vw,48px)]">
             <div className={BLOCK}>
               <h3 className={TITLE}>What happens next</h3>
               <p className="m-0 text-muted">

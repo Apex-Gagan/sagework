@@ -7,8 +7,11 @@ export async function makeRenderer() {
   const pipe = await dev.createComputePipelineAsync({ layout: 'auto', compute: { module: mod, entryPoint: 'main' } }); const S = GPUBufferUsage.STORAGE, C = GPUBufferUsage.COPY_DST;
   const up = (d) => { const b = dev.createBuffer({ size: Math.max(16, d.byteLength), usage: S | C }); dev.queue.writeBuffer(b, 0, d); return b; };
   let fixed = null;
+  // the people's pictures, one under another; a single empty one until they are given
+  const wrap = dev.createSampler({ magFilter: 'linear', minFilter: 'linear', addressModeU: 'repeat', addressModeV: 'repeat' }); const layers = (size, n) => dev.createTexture({ size: [size, size, n], format: 'rgba8unorm-srgb', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST | GPUTextureUsage.RENDER_ATTACHMENT }); let pictures = layers(1, 2);
   return {
     dev,
+    setPictures(list) { pictures = layers(1024, list.length); list.forEach((source, i) => source && dev.queue.copyExternalImageToTexture({ source }, { texture: pictures, origin: [0, 0, i] }, [1024, 1024])); },
     setStatic(mesh) { fixed = mesh ? buildBVH(mesh) : null; },
     // meshes -> {w,h,rgba float accum,ids}
     async render(mesh, { w, h, spp, view, elev = 0.05, yaw = 0, dist = 4200, sun = { dir: [-0.5, 0.78, 0.5], size: 0.055, col: [3.3, 3.08, 2.66] }, rim = { dir: [0.5, 0.62, -0.62], size: 0.05, col: [1.9, 1.78, 1.5] }, sky = 0.78, catcher = 0, shadow = 0.5, fade = [0, 0, 1e5, 2e5], fadeTop = 1e5, bounces = 7, gentle = 0 }) {
@@ -17,7 +20,7 @@ export async function makeRenderer() {
       const bufs = ['nodes', 'tris', 'attr', 'objs'].map((k) => up(join(k))); const N = w * h; const acc = dev.createBuffer({ size: N * 16, usage: S | GPUBufferUsage.COPY_SRC }), ids = dev.createBuffer({ size: N * 16, usage: S | GPUBufferUsage.COPY_SRC }); const uni = dev.createBuffer({ size: 192, usage: GPUBufferUsage.UNIFORM | C });
       const target = view.at, eye = V.add(target, [Math.sin(yaw) * Math.cos(elev) * dist, Math.sin(elev) * dist, Math.cos(yaw) * Math.cos(elev) * dist]); const fwd = V.norm(V.sub(target, eye)), right = V.norm(V.cross(fwd, [0, 1, 0])), upv = V.cross(right, fwd); const hx = view.width / 2 / dist, hy = (hx * h) / w; const ud = new Float32Array(48); const put = (i, a) => ud.set(a, i * 4); const nd = (x) => V.norm(x);
       put(0, [...eye, 0]); put(1, [...V.mul(right, hx), 0]); put(2, [...V.mul(upv, hy), 0]); put(3, [...fwd, 0]); put(5, [...nd(sun.dir), Math.cos(sun.size)]); put(6, [...sun.col, 0]); put(7, [...nd(rim.dir), Math.cos(rim.size)]); put(8, [...rim.col, 0]); put(9, [root1, fixed ? 2 : 1, bounces, catcher ? 1 : 0]); put(10, fade); put(11, [sky, catcher, shadow, fadeTop]);
-      const bind = dev.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [uni, ...bufs, acc, ids].map((buffer, binding) => ({ binding, resource: { buffer } })) });
+      const bind = dev.createBindGroup({ layout: pipe.getBindGroupLayout(0), entries: [uni, ...bufs, acc, ids].map((buffer, binding) => ({ binding, resource: { buffer } })).concat({ binding: 7, resource: pictures.createView({ dimension: '2d-array' }) }, { binding: 8, resource: wrap }) });
       for (let s = 0; s < spp; s++) { put(4, [w, h, s + 1, spp]); dev.queue.writeBuffer(uni, 0, ud); const e = dev.createCommandEncoder(), p = e.beginComputePass(); p.setPipeline(pipe); p.setBindGroup(0, bind); p.dispatchWorkgroups(Math.ceil(w / 8), Math.ceil(h / 8)); p.end(); dev.queue.submit([e.finish()]); if (s % 4 === 3 || s === spp - 1) { await dev.queue.onSubmittedWorkDone(); if (gentle) await new Promise((r) => setTimeout(r, gentle)); } }
       const read = async (b) => { const r = dev.createBuffer({ size: N * 16, usage: GPUBufferUsage.MAP_READ | C }); const e = dev.createCommandEncoder(); e.copyBufferToBuffer(b, 0, r, 0, N * 16); dev.queue.submit([e.finish()]); await r.mapAsync(GPUMapMode.READ); const f = new Float32Array(r.getMappedRange()).slice(); r.unmap(); r.destroy(); return f; };
       const out = { w, h, spp, acc: await read(acc), ids: await read(ids) }; [...bufs, acc, ids, uni].forEach((b) => b.destroy()); return out;

@@ -8,7 +8,7 @@ export function HomeHero() {
       <Media id="home-hero" className="vhero-video ph-dark" sized={false} priority />
       <div className="vhero-scrim"></div>
       <div className="wrap flex w-full flex-wrap items-end justify-between gap-8 py-[clamp(32px,4vw,64px)]">
-        <div className="max-w-[1000px]">
+        <div className="vhero-copy max-w-[1000px]">
           <p className="label text-white/90">Evidence-led advisory &amp; design practice</p>
           {/* on the smallest phones it shrinks, so that PERFORMANCE still fits on a line */}
           <h1 className="d1 text-[clamp(min(11vw,2.6rem),5.6vw,5.9rem)]">DESIGNING HUMAN SYSTEMS FOR HEALTH, RESILIENCE AND PERFORMANCE</h1>

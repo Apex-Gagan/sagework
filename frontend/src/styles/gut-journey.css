@@ -2,7 +2,7 @@
    Header.tsx; --f is how far each step has been read, set by GutJourney.tsx. With reduced motion
    (is-static) every step is shown at once. */
 
-.gut{position:relative;height:460vh;border-top:1px solid var(--color-line)}
+.gut{position:relative;height:460vh}
 .gut-sticky{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--navh,73px));height:calc(100vh - var(--navh,73px) - env(safe-area-inset-top,0px));display:flex;align-items:center;overflow:hidden}
 .gut-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;width:100%}
 .gut-grid > *{min-width:0}
@@ -33,7 +33,7 @@
 .ganat-label{position:absolute;z-index:1;transform:translate(10px,-50%);padding:7px 14px;border-radius:999px;font-size:.82rem;font-weight:500;white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
 .ganat.ready .ganat-label.on{opacity:1}
 .ganat-credit{margin:8px 0 0;font-size:.72rem;color:var(--color-muted);text-align:right;max-width:none}
-.ganat-credit a{text-decoration:underline;text-underline-offset:2px}
+.ganat-credit a{font-weight:500}
 .gut.is-static .ganat{height:min(88vh,900px)}
 @media (max-width:860px){.ganat{height:46vh}.gut.is-static .ganat{height:70vh}.ganat-credit{margin-top:4px;font-size:.62rem}.ganat-label{font-size:.72rem;padding:5px 10px}}
 

@@ -134,6 +134,23 @@ export interface Application {
   response: string;
 }
 
+/** A client project, on the Photo Gallery. */
+export interface Project {
+  name: string;
+  sector: 'Healthcare' | 'Academic' | 'Hospitality' | 'Office';
+  /** The town, or empty. */
+  place: string;
+  /** The finished photo, in the R2 bucket. */
+  image: string;
+  imageAlt: string;
+  /** The same place earlier, or empty. With one, the project is a before-and-after slider. */
+  beforeImage: string;
+  beforeAlt: string;
+  /** What the slider's sides are called, such as 'Before' and 'After'. */
+  beforeLabel: string;
+  afterLabel: string;
+}
+
 /** One of DrGutsy's five personalities, as the Sep 2026 pilot deck sets them out. */
 export interface GutsyPersonality {
   name: string;
@@ -190,6 +207,7 @@ interface SiteContent {
   sectors: Sector[];
   engagementModels: EngagementModel[];
   applications: Application[];
+  projects: Project[];
   gutsyPersonalities: GutsyPersonality[];
   /** DrGutsy's own reels, on DrGutsy. */
   gutsyReels: Reel[];

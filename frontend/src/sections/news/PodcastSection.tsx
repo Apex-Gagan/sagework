@@ -68,7 +68,7 @@ function Episode({ videoId, title, guest, show, channel, description }: Podcast)
             </button>
           )}
         </div>
-        <figcaption className="flex items-center border-t border-line bg-white px-4.5 py-3.5">
+        <figcaption className="flex items-center bg-white px-4.5 py-3.5">
           <a
             className="group flex min-w-0 items-center gap-3 text-ink"
             href={url}
@@ -90,7 +90,7 @@ function Episode({ videoId, title, guest, show, channel, description }: Podcast)
               <path d="M11.2 14.3V5.7l7.3 4.3z" fill="#fff" />
             </svg>
             <span className="flex min-w-0 flex-col leading-[1.3]">
-              <b className="text-[.95rem] font-semibold underline-offset-3 group-hover:underline">
+              <b className="text-[.95rem] font-semibold group-hover:text-forest">
                 {channel}
               </b>
               <span className="text-[.8rem] text-muted">{show} · YouTube</span>

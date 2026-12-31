@@ -19,9 +19,7 @@ export type NavEntry = NavItem | NavSubmenu;
 
 export const isSubmenu = (entry: NavEntry): entry is NavSubmenu => 'items' in entry;
 
-export interface NavGroup extends Omit<NavItem, 'to'> {
-  /** The page it opens. Left out while its page is not built: the entry then links to '#'. */
-  to?: ViewName;
+export interface NavGroup extends NavItem {
   items?: NavEntry[];
   /** Pages that light up this menu entry. */
   views: ViewName[];
@@ -98,8 +96,7 @@ const NAVIGATION: NavGroup[] = [
     views: ['drgutsy'],
     items: [{ label: 'DrGutsy', to: 'drgutsy' }],
   },
-  // No page yet: in the menu, linking to '#', until the gallery is built.
-  { label: 'Photo Gallery', views: [] },
+  { label: 'Photo Gallery', to: 'gallery', views: ['gallery'] },
   {
     label: 'News & Media',
     to: 'news',
@@ -117,9 +114,5 @@ export const PRIMARY_NAV: NavGroup[] = NAVIGATION.filter(shown).map((group) => (
     ?.filter(shown)
     .map((entry) => (isSubmenu(entry) ? { ...entry, items: entry.items.filter(shown) } : entry)),
 }));
-
-/** Whether a menu entry opens a page of the site (the Photo Gallery has none yet). */
-export const hasPage = (group: NavGroup): group is NavGroup & { to: ViewName } =>
-  group.to !== undefined;
 
 export const CONTACT_LINK: NavItem = { label: 'Contact Us', to: 'contact' };

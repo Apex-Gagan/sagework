@@ -1,0 +1,17 @@
+/* ---------- the Photo Gallery's before-and-after slider (BeforeAfter.tsx) ---------- */
+/* --at: how much of the earlier photo is seen, from the left. Registered, so that it can glide. */
+@property --at{syntax:'<percentage>';inherits:true;initial-value:50%}
+.ba{position:relative;overflow:hidden;border-radius:var(--radius-panel);background:var(--color-paper-2);user-select:none;-webkit-user-select:none}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+/* as it comes into view it opens from the earlier photo to the middle, showing how it works */
+.ba.opening{transition:--at 1.6s cubic-bezier(.65,0,.2,1)}
+.ba-edge{position:absolute;inset-block:0;left:var(--at);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.ba-knob{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--color-lime);color:var(--color-ink);transform:translate(-50%,-50%);box-shadow:0 0 0 3px #fff,0 8px 24px -6px rgba(12,13,11,.45);transition:transform .3s var(--ease-soft)}
+.ba:hover .ba-knob{transform:translate(-50%,-50%) scale(1.08)}
+.ba input:focus-visible ~ .ba-edge .ba-knob{outline:3px solid var(--color-forest);outline-offset:5px}
+/* a real slider, unseen, over the whole picture: it can be dragged, tapped or moved with the arrow keys */
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;appearance:none}
+.ba input::-webkit-slider-thumb{appearance:none;width:3px;height:100%}
+.ba input::-webkit-slider-runnable-track{height:100%}
+.ba-tag{position:absolute;top:18px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--color-ink);font-size:.8rem;font-weight:500;pointer-events:none;transition:opacity .3s}

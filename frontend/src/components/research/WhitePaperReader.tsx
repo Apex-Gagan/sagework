@@ -92,7 +92,7 @@ function Article({ title, url }: { title: string; url: string }) {
         </p>
       )}
       {notes.length > 0 && (
-        <ul className="mt-5.5 mb-[clamp(28px,4vw,40px)] flex flex-wrap gap-x-5 gap-y-1.5 border-b border-line pb-5.5 text-[.75rem] font-medium tracking-[.04em] text-muted">
+        <ul className="mt-5.5 mb-[clamp(28px,4vw,40px)] flex flex-wrap gap-x-5 gap-y-1.5 text-[.75rem] font-medium tracking-[.04em] text-muted">
           {notes.map((note) => (
             <li key={note}>{note}</li>
           ))}

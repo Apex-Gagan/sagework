@@ -1,6 +1,6 @@
 <script type="module">
 // each branch's own area of the tree (stem and roots included), for the fade when a domain is pointed at
-import { SCENES, makeRenderer, save, log } from './scenes.js';
-try { const R = await makeRenderer(); const c = SCENES.triad, W = 656, H = Math.round((W * c.vh) / c.vw); R.setStatic(c.fixed()); const r = await R.render(c.make(1), { w: W, h: H, spp: 24, bounces: 1, ...c.opts(1) }); for (let k = 0; k < 3; k++) { const cv = new OffscreenCanvas(W, H), g = cv.getContext('2d'), im = g.createImageData(W, H); for (let i = 0; i < W * H; i++) im.data[i * 4 + 3] = Math.round(255 * Math.min(1, (r.ids[i * 4 + k] / r.spp) * 1.15)); g.putImageData(im, 0, 0); await save(`mask-${k}.png`, await cv.convertToBlob({ type: 'image/png' })); } await log(`masks ${W}x${H}`); } catch (e) { await log('err ' + e.stack); }
+import { SCENES, ready, makeRenderer, save, log } from './scenes.js';
+try { const R = await makeRenderer(); await ready(R); const c = SCENES.triad, W = 656, H = Math.round((W * c.vh) / c.vw); R.setStatic(c.fixed()); const r = await R.render(c.make(1), { w: W, h: H, spp: 24, bounces: 1, ...c.opts(1) }); for (let k = 0; k < 3; k++) { const cv = new OffscreenCanvas(W, H), g = cv.getContext('2d'), im = g.createImageData(W, H); for (let i = 0; i < W * H; i++) im.data[i * 4 + 3] = Math.round(255 * Math.min(1, (r.ids[i * 4 + k] / r.spp) * 1.15)); g.putImageData(im, 0, 0); await save(`mask-${k}.png`, await cv.convertToBlob({ type: 'image/png' })); } await log(`masks ${W}x${H}`); } catch (e) { await log('err ' + e.stack); }
 fetch('/done', { method: 'POST', body: 'ok' });
 </script>

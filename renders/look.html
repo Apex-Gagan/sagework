@@ -1,7 +1,7 @@
 <script type="module">
 // one quick picture: look.html?s=vision&w=1500&spp=12&t=1&name=look[&x0=&x1=&y0=&y1=] (t: moment of the film; x, y: a crop, in the scene's units)
-import { SCENES, makeRenderer, develop, onColour, save, log } from './scenes.js';
-try { const q = new URLSearchParams(location.search); const c = SCENES[q.get('s') || 'vision']; const t = +(q.get('t') || 1); const R = await makeRenderer(); R.setStatic(c.fixed()); const o = c.opts(t);
+import { SCENES, ready, makeRenderer, develop, onColour, save, log } from './scenes.js';
+try { const q = new URLSearchParams(location.search); const c = SCENES[q.get('s') || 'vision']; const t = +(q.get('t') || 1); const R = await makeRenderer(); await ready(R); R.setStatic(c.fixed()); const o = c.opts(t);
   let view = o.view, vw = c.vw, vh = c.vh; if (q.has('x0')) { const x0 = +q.get('x0'), x1 = +q.get('x1'), y0 = +q.get('y0'), y1 = +q.get('y1'); view = { at: [(x0 + x1) / 2, (y0 + y1) / 2, 0], width: x1 - x0 }; vw = x1 - x0; vh = y1 - y0; }
   const w = +(q.get('w') || 1500), h = Math.round((w * vh) / vw / 2) * 2; const t0 = performance.now(); const M = c.make(t); const r = await R.render(M, { w, h, spp: +(q.get('spp') || 24), ...o, view }); await log(`${M.count} tris ${Math.round(performance.now() - t0)}ms`);
   await save((q.get('name') || 'look') + '.png', await onColour(develop(r, o), '#ffffff').convertToBlob({ type: 'image/png' })); } catch (e) { await log('err ' + e.stack); }

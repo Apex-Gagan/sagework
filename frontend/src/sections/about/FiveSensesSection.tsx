@@ -147,14 +147,13 @@ export function FiveSensesSection() {
             <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-center gap-[clamp(24px,5vw,80px)] max-lg:grid-cols-1">
               <div ref={listRef}>
                 {compact && (
-                  <div className="flex border-b border-line" role="group" aria-label="The five senses">
+                  <div className="flex gap-1" role="group" aria-label="The five senses">
                     {SENSES.map(({ key, name }) => (
                       <button
                         key={key}
                         className={cx(
-                          'relative flex-1 py-2.5 text-[.95rem] font-medium transition-[color]',
-                          'after:absolute after:inset-x-1 after:-bottom-px after:h-0.5 after:origin-left after:bg-lime after:transition-transform after:duration-450 after:ease-soft',
-                          key === current ? 'text-ink' : 'text-muted after:scale-x-0',
+                          'flex-1 rounded-full py-2 text-[.95rem] font-medium transition-[color,background]',
+                          key === current ? 'bg-lime text-ink' : 'text-muted',
                         )}
                         aria-pressed={key === current}
                         onClick={() => choose(key)}
@@ -164,25 +163,15 @@ export function FiveSensesSection() {
                     ))}
                   </div>
                 )}
-                <div className={cx(!compact && 'border-t border-line')}>
+                <div>
                   {SENSES.map(({ key, name, considers }) => {
                     const chosen = key === current;
                     const figure = FIGURES.get(key);
                     return (
                       <div
                         key={key}
-                        className={cx(
-                          'relative',
-                          // the compact version shows only the open sense, under the names
-                          compact
-                            ? !chosen && 'hidden'
-                            : [
-                                'border-b border-line',
-                                // the line under the one chosen
-                                'after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-left after:bg-lime after:transition-transform after:duration-450 after:ease-soft',
-                                !chosen && 'after:scale-x-0',
-                              ].join(' '),
-                        )}
+                        // the compact version shows only the open sense, under the names
+                        className={cx(compact && !chosen && 'hidden')}
                       >
                         <button
                           className={cx(

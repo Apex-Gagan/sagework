@@ -7,8 +7,8 @@ import { REFERENCES } from '../../data/references';
 import { scrollToElement } from '../../lib/scroll';
 import { cx } from '../../lib/classes';
 
-const SECTION = `scroll-mt-[calc(var(--navh,73px)+16px)] border-t border-line
-  py-sec first-of-type:border-t-0`;
+const SECTION = `scroll-mt-[calc(var(--navh,73px)+16px)]
+  pt-sec last-of-type:pb-sec`;
 const GRID = `wrap grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] items-center
   gap-[clamp(28px,5vw,80px)] max-lg:grid-cols-1`;
 const BOX = 'my-5.5 flex flex-col gap-3.5 rounded-card bg-paper p-7.5';
@@ -200,22 +200,22 @@ export function SensesExplainer() {
           </div>
           <div className="col-[7/span_6]">
             <p className="label">The SAGE Triad: three connected lenses</p>
-            <div className="border-t border-line">
-              <div className="border-b border-line py-5.5">
+            <div className="grid gap-7">
+              <div>
                 <h4 className="h4">Biology</h4>
                 <p className="m-0 text-muted">
                   Considers the people receiving sensory input and how their needs and responses may
                   differ.
                 </p>
               </div>
-              <div className="border-b border-line py-5.5">
+              <div>
                 <h4 className="h4">Environment</h4>
                 <p className="m-0 text-muted">
                   Examines the conditions they encounter, including light, sound, odour, food and
                   physical comfort.
                 </p>
               </div>
-              <div className="border-b border-line py-5.5">
+              <div>
                 <h4 className="h4">Behaviour</h4>
                 <p className="m-0 text-muted">
                   Considers what those conditions encourage, interrupt or make easier to sustain.

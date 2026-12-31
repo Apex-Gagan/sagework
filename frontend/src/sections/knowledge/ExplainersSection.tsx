@@ -10,7 +10,7 @@ export function ExplainersSection() {
   return (
     <div className="bg-paper pt-sec">
       <div className="wrap">
-        <p className="label m-0 pb-7">Explainers</p>
+        <p className="label m-0 pb-4">Explainers</p>
       </div>
       <Explainer
         section="explainers"
@@ -51,9 +51,9 @@ function Explainer({ section, title, text, children }: ExplainerProps) {
   return (
     <section
       id={id}
-      className={cx('anchor acc-item border-t border-b-0 border-line last:border-b', open && 'open')}
+      className={cx('anchor acc-item last:[&:not(.open)>.wrap]:pb-0', open && 'open')}
     >
-      <div className="wrap pt-7 pb-7.5">
+      <div className="wrap py-5">
         <button
           className="acc-btn grid-cols-[minmax(0,1fr)_40px] p-0"
           aria-expanded={open}

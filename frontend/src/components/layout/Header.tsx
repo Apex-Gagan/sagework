@@ -20,11 +20,10 @@ import { Link } from '../navigation/Link';
 import { useEnlargedLogo } from './useEnlargedLogo';
 import { cx } from '../../lib/classes';
 
-/** An entry of the desktop menu. The line under it marks the page being read. */
-const ENTRY = `relative px-2.5 py-2 text-[.92rem] whitespace-nowrap after:absolute after:inset-x-2.5
-  after:bottom-[3px] after:h-0.5 after:origin-left after:bg-lime after:transition-transform
-  after:duration-350 after:ease-soft max-[1241px]:px-[7px] max-[1241px]:text-[.86rem]
-  max-[1241px]:after:inset-x-[7px] max-[1161px]:px-1 max-[1161px]:after:inset-x-1`;
+/** An entry of the desktop menu. The page being read is on a soft green ground (ENTRY_LIT). */
+const ENTRY = `relative rounded-full px-2.5 py-1.5 text-[.92rem] whitespace-nowrap
+  transition-[background,color] max-[1241px]:px-[7px] max-[1241px]:text-[.86rem] max-[1161px]:px-1`;
+const ENTRY_LIT = 'bg-[rgba(164,201,74,.22)] text-ink';
 /** A link in a menu that drops down from the header. */
 const MENU_LINK = `relative rounded-xl px-3.5 py-2.5 text-[.92rem] whitespace-nowrap text-ink-2
   focus-visible:text-ink hover:text-ink`;
@@ -41,19 +40,12 @@ function Chevron({ className }: { className?: string }) {
   );
 }
 
-/** A menu entry's own link: to its page or, while its page is not built, a placeholder '#'. */
+/** A menu entry's own link, to its page. */
 function GroupLink({ group, className }: { group: NavGroup; className?: string }) {
-  if (group.to) {
-    return (
-      <Link to={group.to} className={className}>
-        {group.label}
-      </Link>
-    );
-  }
   return (
-    <a href="#" className={className} onClick={(event) => event.preventDefault()}>
+    <Link to={group.to} className={className}>
       {group.label}
-    </a>
+    </Link>
   );
 }
 
@@ -190,8 +182,8 @@ function MenuGroup({ group, active }: { group: NavGroup; active: boolean }) {
           group={group}
           className={cx(
             ENTRY,
-            'hover:text-ink hover:after:scale-x-100',
-            active ? 'text-ink' : 'text-ink-2 after:scale-x-0',
+            'hover:text-ink',
+            active ? ENTRY_LIT : 'text-ink-2',
           )}
         />
       </div>
@@ -210,7 +202,7 @@ function MenuGroup({ group, active }: { group: NavGroup; active: boolean }) {
           className={cx(
             ENTRY,
             active || open ? 'text-ink' : 'text-ink-2',
-            !active && 'after:scale-x-0',
+            active && ENTRY_LIT,
           )}
         >
           {group.label}
@@ -322,7 +314,7 @@ export function Header() {
   return (
     <header
       className={cx(
-        'sticky top-[env(safe-area-inset-top,0px)] z-50 border-b border-line transition-[background]',
+        'sticky top-[env(safe-area-inset-top,0px)] z-50 transition-[background]',
         // solid behind the open menu, so that the page never shows through
         menuOpen
           ? 'bg-white'
@@ -379,13 +371,13 @@ export function Header() {
         </button>
       </div>
       <div
-        className="wrap max-h-[calc(100svh-64px-env(safe-area-inset-top,0px))] overflow-y-auto overscroll-contain border-t border-line pt-2 pb-5 xl:hidden"
+        className="wrap max-h-[calc(100svh-64px-env(safe-area-inset-top,0px))] overflow-y-auto overscroll-contain pt-2 pb-5 xl:hidden"
         id="sheet"
         hidden={!menuOpen}
       >
         {PRIMARY_NAV.map((group) => {
           const open = expanded === group.label;
-          const row = 'flex items-center justify-between gap-3 border-b border-line';
+          const row = 'flex items-center justify-between gap-3';
           const label = cx(
             'flex-1 py-3.5 text-left font-display text-[1.45rem] font-medium tracking-[-.03em]',
             isActive(group) && 'text-forest',
@@ -414,7 +406,7 @@ export function Header() {
                 </div>
               )}
               {open && (
-                <div className="grid border-b border-line pt-1 pb-3 pl-3.5">
+                <div className="grid pt-1 pb-3 pl-3.5">
                   {group.items!.map((item) =>
                     isSubmenu(item) ? (
                       <SheetSubmenu key={item.label} submenu={item} />

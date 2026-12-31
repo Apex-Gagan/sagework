@@ -3,7 +3,7 @@
 - `frontend/`: the site itself, in React, TypeScript and Tailwind CSS (built by Vite).
 - `backend/`: Django. It answers every address, puts the content in each page, serves the API and
   keeps the forms.
-- `renders/`: the scripts that draw the 3D pictures on Home, Our Approach and About. The site does not need
+- `renders/`: the scripts that draw the 3D picture on About. The site does not need
   them to run; `renders/README.md` explains how to change a picture.
 - The content and the form submissions are in a Neon Postgres database, read and written with plain
   SQL. Django's ORM is not used, so there are no models, migrations or Django admin.
@@ -89,6 +89,7 @@ within about a minute. Neon's own table editor (console.neon.tech, Tables) works
 | `evidence_topics`, `evidence_sources` | Evidence library |
 | `articles`, `news`, `podcasts`, `reels` | Articles and blogs, news, podcast, Instagram reels (`account`: Dr Shruti Pai's on About, DrGutsy's on DrGutsy) |
 | `services`, `sectors`, `engagement_models`, `applications` | What we do |
+| `projects` | Photo Gallery (photos in the bucket's `gallery/` folder): a project with a `before_image` is a before-and-after slider, one without is a finished photo |
 | `gutsy_personalities`, `questions`, `gutsy_social_links` | DrGutsy: her five personalities (portraits in the bucket's `drgutsy/` folder), the questions, her own accounts beside her reels |
 | `social_links`, `site_settings` | Sagework's social accounts in the footer; which unfinished parts are shown |
 | `enquiries`, `article_requests` | What visitors sent: the contact form and "Read full article" |

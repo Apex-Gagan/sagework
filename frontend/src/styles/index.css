@@ -9,6 +9,7 @@
 @import './gut-journey.css' layer(components);
 @import './social-links.css' layer(components);
 @import './gutsy.css' layer(components);
+@import './gallery.css' layer(components);
 @import './placeholders.css' layer(components);
 
 /* Sagework's colours (Brand guidelines, pp. 12–13) and type. Tailwind's own colours and screen sizes

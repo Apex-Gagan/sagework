@@ -52,11 +52,11 @@ export function EvidenceLibrary() {
         </div>
         <div aria-live="polite">
           {sources.length > 0 ? (
-            <ol className="border-t border-line [counter-reset:source]">
+            <ol className="mt-10 grid gap-9 [counter-reset:source]">
               {sources.map(({ text, topics, url }) => (
                 <li
                   key={text}
-                  className="grid grid-cols-[48px_minmax(0,1fr)] gap-x-4 border-b border-line py-5.5 [counter-increment:source] before:row-[1/span_2] before:font-display before:font-medium before:text-forest before:content-[counter(source,decimal-leading-zero)]"
+                  className="grid grid-cols-[48px_minmax(0,1fr)] gap-x-4 [counter-increment:source] before:row-[1/span_2] before:font-display before:font-medium before:text-forest before:content-[counter(source,decimal-leading-zero)]"
                 >
                   <p className="m-0 text-[.95rem] text-ink-2">{text}</p>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5">

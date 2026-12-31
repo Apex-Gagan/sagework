@@ -14,11 +14,11 @@ export function ServicesOverview() {
           </Link>
         </div>
         <div className="level col-[7/span_6]">
-          <ul className="border-t border-line">
+          <ul className="grid gap-8">
             {CONTENT.services.map(({ name, summary }, i) => (
               <li
                 key={name}
-                className="grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-x-4 border-b border-line py-6"
+                className="grid grid-cols-[40px_minmax(0,1fr)] items-baseline gap-x-4"
               >
                 <span className="text-[.86rem] text-muted tabular-nums">{`0${i + 1}`}</span>
                 <h3 className="d3 m-0 text-[clamp(1.3rem,2.1vw,1.75rem)]">{name}</h3>

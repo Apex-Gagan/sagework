@@ -16,7 +16,7 @@ export function PublicationsList() {
             <h3 className="mb-4.5 font-display text-[1.3rem] font-medium tracking-[-.02em]">
               {title} <span className="text-muted">({items.length})</span>
             </h3>
-            <div className="border-t border-line">
+            <div>
               {items.map(({ year, title: name, journal, summary, url }) => (
                 <article className="lrow" key={name}>
                   <span className="yr">{year}</span>

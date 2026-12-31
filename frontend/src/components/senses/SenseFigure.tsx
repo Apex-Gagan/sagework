@@ -57,7 +57,7 @@ function useCount(figure: string, run: boolean) {
 }
 
 /**
- * A sense's figure: the number counts up and a highlight sweeps under it, then the finding and the
+ * A sense’s figure: the number counts up, then the finding and the
  * design imperative rise in. It plays each time the sense is chosen (`run`).
  */
 export function SenseFigure({ stat, run, tight = false }: { stat: SenseStat; run: boolean; tight?: boolean }) {
@@ -75,11 +75,7 @@ export function SenseFigure({ stat, run, tight = false }: { stat: SenseStat; run
         <span className="sr-only">{stat.figure}</span>
         <span
           aria-hidden="true"
-          className={cx(
-            'inline-block bg-[linear-gradient(var(--color-moss),var(--color-moss))] bg-no-repeat px-1 text-[clamp(3.2rem,6.2vw,5.4rem)] [background-position:0_86%]',
-            'transition-[background-size] delay-300 duration-900 ease-soft',
-            run ? '[background-size:100%_34%]' : '[background-size:0%_34%]',
-          )}
+          className="inline-block text-[clamp(3.2rem,6.2vw,5.4rem)]"
         >
           {/* the final figure, unseen, keeps the width while the count grows */}
           <span className="grid">

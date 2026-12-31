@@ -1,3 +1,4 @@
+import osLogo from '../../assets/sage-os-logo.svg';
 import { SageOs } from '../../components/shared/SageOs';
 import { sectionId } from '../../routing/views';
 
@@ -8,7 +9,7 @@ export function SageOsSection() {
       <div className="wrap">
         <div className="head">
           <div>
-            <p className="label">SAGE OS</p>
+            <img className="logo-label" src={osLogo} alt="SAGE OS" />
             <h2 className="d2">A disciplined framework from assessment to action.</h2>
           </div>
         </div>
