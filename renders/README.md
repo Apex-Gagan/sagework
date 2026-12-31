@@ -1,9 +1,10 @@
 # The site's 3D pictures
 
-The place that grows round people on About (Vision & Philosophy); and the SAGE Triad's tree, which the
-site used until 31 Dec 2026, when the Triad's logo took its place. They are not photos or AI images: these scripts build each scene and draw it on the
-graphics card, in a hidden Chrome. The site only uses what they draw, which is in
-`frontend/src/assets/plants`. Nothing here runs on the site or is needed to build it.
+**The site no longer uses any of these pictures.** The vision's people and shelter were on About until
+31 Dec 2026, when the Sagework logo writing itself took their place, and the SAGE Triad's tree on Home and Our
+Approach until the same day. They are not photos or AI images: these scripts build each scene and draw it on the
+graphics card, in a hidden Chrome. `install.py` puts a picture in `frontend/src/assets/plants`, which would have
+to be made again. Nothing here runs on the site or is needed to build it.
 
 ## The people
 

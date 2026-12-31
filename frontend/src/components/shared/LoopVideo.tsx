@@ -19,6 +19,8 @@ interface LoopVideoProps {
    * switch already reads "Sound on", and the sound comes in at their first click or key press.
    */
   soundOn?: boolean;
+  /** Start again from here, in seconds, leaving out the end of the film. */
+  until?: number;
 }
 
 /** Share of the video that must be on screen for its sound to carry on. */
@@ -44,6 +46,7 @@ export function LoopVideo({
   priority = false,
   sound = false,
   soundOn = false,
+  until,
 }: LoopVideoProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -176,6 +179,13 @@ export function LoopVideo({
           aria-hidden="true"
           tabIndex={-1}
           onPlaying={() => setShowing(true)}
+          onTimeUpdate={
+            until === undefined
+              ? undefined
+              : ({ currentTarget }) => {
+                  if (currentTarget.currentTime >= until) currentTarget.currentTime = 0;
+                }
+          }
           onLoadedData={() => {
             if (!poster) setShowing(true);
           }}

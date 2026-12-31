@@ -61,13 +61,13 @@ export function EngagementSection() {
             </li>
           ))}
         </ul>
-        <div className="mt-head ml-[calc(50%+12px)] max-lg:ml-0">
-          <p className="lede text-ink">
+        <div className="mt-head">
+          <p className="lede m-0 max-w-[66ch] text-ink">
             Each engagement begins with a defined challenge and agreed scope, deliverables,
             resources and measures of progress. We collaborate with the client team and relevant
             specialist partners, with operational decisions remaining with the client.
           </p>
-          <Link to="approach" section="sage-os" className="ul">
+          <Link to="approach" section="sage-os" className="btn btn-dark mt-8">
             How SAGE OS works <span className="arr">→</span>
           </Link>
         </div>

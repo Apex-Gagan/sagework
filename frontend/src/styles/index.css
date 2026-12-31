@@ -1,8 +1,10 @@
 @import 'tailwindcss';
 @import './components.css' layer(components);
 @import './films.css' layer(components);
+@import './founder-quote.css' layer(components);
 @import './founder-banner.css' layer(components);
 @import './sage-triad.css' layer(components);
+@import './logo-story.css' layer(components);
 @import './sage-os.css' layer(components);
 @import './engagement-models.css' layer(components);
 @import './reels.css' layer(components);

@@ -25,6 +25,19 @@
 /* portrait screens crop the film hard: follow the subjects, which sit right of centre */
 @media (max-aspect-ratio:1/1){.vhero-video img,.vhero-video video{object-position:76% 50%}}
 
+/* the SAGE Triad's film on our approach, behind its logo and words. The film has a word of its own in the
+   middle, so on upright screens it stands above the copy, where that word still fits, and fades into it. */
+.thero{min-height:clamp(600px,calc(100svh - var(--navh,73px)),1080px)}
+.thero-film,.thero-scrim{position:absolute;inset:0}
+.thero-film{z-index:-2;background:#23261c}
+.thero-film .lvid-toggle{top:18px;bottom:auto;right:max(18px,env(safe-area-inset-right,0px));opacity:1}
+.thero-scrim{z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(12,13,11,.82) 0%,rgba(12,13,11,.5) 30%,rgba(12,13,11,0) 56%)}
+@media (max-width:760px),(max-aspect-ratio:5/4){
+  .thero{min-height:0;padding-top:66vw}
+  .thero-film,.thero-scrim{bottom:auto;aspect-ratio:4/3}
+  .thero-scrim{background:linear-gradient(0deg,#23261c 0%,rgba(35,38,28,.72) 18%,rgba(35,38,28,0) 42%)}
+}
+
 /* sense films, full width below each sense's text and panel */
 .svid{border-radius:28px}
 @media (max-width:900px){.svid{order:-1}}

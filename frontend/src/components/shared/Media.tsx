@@ -12,6 +12,8 @@ interface MediaProps {
   sound?: boolean;
   /** With `sound`: play with sound by default (see LoopVideo). */
   soundOn?: boolean;
+  /** For videos: loop only up to here, in seconds. */
+  until?: number;
   /** Until the file is supplied, show a labelled placeholder (otherwise nothing). */
   placeholder?: boolean;
 }
@@ -27,6 +29,7 @@ export function Media({
   priority = false,
   sound = false,
   soundOn = false,
+  until,
   placeholder = false,
 }: MediaProps) {
   const slot: MediaSlot = MEDIA[id];
@@ -46,6 +49,7 @@ export function Media({
         priority={priority}
         sound={sound}
         soundOn={soundOn}
+        until={until}
       />
     );
   }

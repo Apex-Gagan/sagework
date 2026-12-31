@@ -1,0 +1,36 @@
+/* ---------- vision, mission and philosophy: the logo writes itself (LogoStory.tsx) ---------- */
+.lstory{border-radius:var(--radius-panel);background:#fff;padding:clamp(20px,3.4vw,56px) clamp(22px,6vw,104px) clamp(36px,5.4vw,88px)}
+.lstory svg{display:block;width:min(100%,900px);height:auto;margin-inline:auto;overflow:visible;fill:var(--color-lime)}
+.lstory .leaf path{fill:none;stroke:var(--color-lime);stroke-width:30;stroke-linecap:round;stroke-linejoin:round}
+.lstory-words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,7vw,120px);margin-top:clamp(22px,2.8vw,40px)}
+.lstory-words p{margin:0;max-width:none;font-family:var(--font-display);font-weight:500;font-size:clamp(1.2rem,1.75vw,1.65rem);line-height:1.34;letter-spacing:-.018em;color:var(--color-ink);text-wrap:pretty}
+.lstory-words h2{margin-bottom:14px;color:var(--color-forest)}
+@media (max-width:760px){.lstory-words{grid-template-columns:minmax(0,1fr)}}
+
+/* The leaf draws itself where the word begins, crosses the page as a pen would, leaving the letters
+   behind it, and stands up in its place after the k. The words then light up one after another.
+   Before it is seen, everything waits; without motion it is all simply there. */
+@media (prefers-reduced-motion:no-preference){
+  .lstory .leaf{transform-box:view-box;transform-origin:384px 88px;transform:translate(-366px,0) scale(1.42)}
+  .lstory .leaf path{stroke-dasharray:1000;stroke-dashoffset:1000}
+  .lstory .letter{opacity:0;transform:translateY(16px)}
+  .lstory-words h2{opacity:0;transform:translateY(12px)}
+  .lstory-words i{opacity:.13}
+  .lstory.seen .leaf path{animation:lstory-draw 1.3s cubic-bezier(.5,0,.3,1) .15s forwards}
+  .lstory.seen .leaf{animation:lstory-write 2.1s 1.35s both,lstory-sway 7s ease-in-out 4.2s infinite}
+  .lstory.seen .letter{animation:lstory-rise .6s var(--ease-soft) var(--when) forwards}
+  .lstory.seen h2{animation:lstory-rise .6s var(--ease-soft) var(--when) forwards}
+  .lstory.seen i{animation:lstory-light .5s ease var(--when) forwards}
+}
+.lstory-words i{font-style:normal}
+@keyframes lstory-draw{to{stroke-dashoffset:0}}
+@keyframes lstory-write{
+  0%{transform:translate(-366px,0) scale(1.42) rotate(0deg);animation-timing-function:cubic-bezier(.45,0,.75,.75)}
+  18%{transform:translate(-330px,0) scale(1.34) rotate(11deg);animation-timing-function:linear}
+  78%{transform:translate(-24px,0) scale(1.06) rotate(11deg);animation-timing-function:cubic-bezier(.2,.6,.4,1)}
+  90%{transform:translate(0,0) scale(1) rotate(-4deg);animation-timing-function:ease-in-out}
+  100%{transform:none}
+}
+@keyframes lstory-sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(3deg)}}
+@keyframes lstory-rise{to{opacity:1;transform:none}}
+@keyframes lstory-light{to{opacity:1}}
