@@ -1,6 +1,7 @@
 import osLogo from '../../assets/sage-os-logo.svg';
 import triadLogo from '../../assets/sage-triad-logo.svg';
 import { Link } from '../../components/navigation/Link';
+import { Media } from '../../components/shared/Media';
 import { SageOs } from '../../components/shared/SageOs';
 import { TriadLeaves } from '../../components/shared/TriadLeaves';
 
@@ -19,6 +20,7 @@ export function FrameworksSection() {
               The SAGE Triad <span className="arr">→</span>
             </Link>
           </div>
+          <Media id="triad-film" className="mb-head rounded-panel max-md:rounded-card" />
           <TriadLeaves variant="short" />
         </div>
       </div>
