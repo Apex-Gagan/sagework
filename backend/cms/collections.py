@@ -335,7 +335,7 @@ COLLECTIONS = [
         'projects', 'projects', 'Photo Gallery projects', 'project', 'Media',
         fields=(
             Field('name', 'Name', help='For the team only: it is not shown on the site.'),
-            Field('sector', 'Sector', 'choice', options=tuple((s, s) for s in ('Healthcare', 'Institutions', 'Hospitality', 'Offices')), help='All that the page says about whose it is.'),
+            Field('sector', 'Sector', 'choice', options=tuple((s, s) for s in ('Healthcare', 'Institutions', 'Hospitality', 'Offices')), help='The group it stands in on the page.'),
             Field('image', 'Finished photo', help='Its path in the Cloudflare bucket, such as gallery/2.jpeg. Upload it to the bucket first.'),
             Field('image_alt', 'What the finished photo shows', help='In a few words, for people who cannot see it. Leave out names of institutes.'),
             Field('before_image', 'Before photo', required=False, help='Optional: the same place earlier, such as gallery/1.jpeg. With one, the project becomes a before-and-after slider.'),

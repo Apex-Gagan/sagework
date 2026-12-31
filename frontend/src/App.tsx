@@ -28,10 +28,10 @@ export function App() {
         <KnowledgePage />
         <DrGutsyPage />
         <GalleryPage />
+        <NewsPage />
         <ContactPage />
         <SitemapPage />
         <Pending>
-          <NewsPage />
           <LegalPage page="privacy" />
           <LegalPage page="terms" />
           <LegalPage page="disclaimer" />
