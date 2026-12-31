@@ -11,7 +11,7 @@ export function GalleryPage() {
       <PageHero
         label="Photo Gallery"
         title="Our projects, before and after."
-        lede="A selection of client projects across healthcare, education, hospitality and offices."
+        lede="A selection of client projects across healthcare, institutions, hospitality and offices."
       />
       <BeforeAfterSection />
       <FinishedSection />
