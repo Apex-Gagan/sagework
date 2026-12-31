@@ -100,6 +100,11 @@ class AddressTests(SiteTestCase):
         self.assertLeads('/research/white-papers', '/knowledge#white-papers')
         self.assertLeads('/founder?from=card', '/about?from=card#hero')
 
+    def test_google_finds_its_verification_file(self):
+        response = self.client.get('/google1089a0487b30cdf0.html')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.content, b'google-site-verification: google1089a0487b30cdf0.html')
+
     def test_unknown_addresses_lead_home(self):
         self.assertLeads('/nothing-here', '/', status=302)
         self.assertLeads('/sample-2', '/', status=302)

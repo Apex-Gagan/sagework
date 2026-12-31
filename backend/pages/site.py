@@ -38,6 +38,10 @@ PAGES = {
     'sitemap': Page('/sitemap', 'Sitemap · Sagework'),
 }
 
+# How Google Search Console knows the site is ours: it asks for this address now and again, so it has to
+# stay for as long as Search Console is used.
+GOOGLE_VERIFICATION = 'google1089a0487b30cdf0.html'
+
 # Pages of the earlier site, and the page and section that took each one's place.
 MOVED = {
     'discover': ('about', ''),
