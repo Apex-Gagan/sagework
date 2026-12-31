@@ -1,9 +1,9 @@
-import { Link } from '../../components/navigation/Link';
 import { Media } from '../../components/shared/Media';
 import { SocialIcon } from '../../components/shared/SocialLinks';
 import { SHOW_FOUNDER_STORY } from '../../config/launch';
 import { CONTENT, type SocialNetwork } from '../../data/content';
 import { sectionId } from '../../routing/views';
+import { FounderQuote } from './FounderQuote';
 import { FounderStory } from './FounderStory';
 
 /** Her own profile on a network, from the site's social links. */
@@ -92,20 +92,7 @@ export function FounderSection() {
         </div>
       </div>
 
-      <div className="sec">
-        <div className="wrap head mb-0">
-          <figure>
-            <blockquote className="max-w-[26ch] font-display text-[clamp(1.9rem,3.6vw,3.3rem)] leading-[1.08] font-medium tracking-[-.035em] text-balance">
-              “My ambition is to make this useful at every level, from someone’s experience of a
-              working day to a boardroom decision.”
-            </blockquote>
-            <figcaption className="mt-6 text-ink-2">Dr Shruti Pai, Founder and Director</figcaption>
-          </figure>
-          <Link to="what-we-do" className="btn btn-dark">
-            Work with Sagework <span className="arr">→</span>
-          </Link>
-        </div>
-      </div>
+      <FounderQuote />
     </>
   );
 }

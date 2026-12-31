@@ -3,24 +3,37 @@ import { Media } from '../../components/shared/Media';
 import { TriadLeaves } from '../../components/shared/TriadLeaves';
 import { sectionId } from '../../routing/views';
 
-/** The SAGE Triad in full: biology, environment, behaviour. */
+/** Where the film turns to white and its own closing logo: the hero shows the scenes before that. */
+const SCENES_END = 16.85;
+
+/** The SAGE Triad in full: its film as an opening, with its logo and words, then its three domains. */
 export function SageTriadSection() {
   return (
-    <section id={sectionId('approach', 'sage-triad')} className="anchor sec">
-      <div className="wrap">
-        <div className="head">
-          <div>
+    <>
+      <section
+        id={sectionId('approach', 'sage-triad')}
+        className="thero anchor relative isolate flex items-end overflow-hidden bg-[#23261c] text-white"
+      >
+        <Media id="triad-film" className="thero-film" sized={false} until={SCENES_END} />
+        <div className="thero-scrim"></div>
+        <div className="wrap two w-full items-end gap-y-6 py-[clamp(32px,4vw,64px)]">
+          <div className="col-[1/span_7]">
             <img className="logo-label" src={triadLogo} alt="The SAGE Triad" />
-            <h2 className="d2">Three domains. One human system.</h2>
+            <h2 className="d1 text-[clamp(2.3rem,5vw,5.2rem)]">
+              Three domains. <span className="lg:block">One human system.</span>
+            </h2>
           </div>
+          <p className="lede col-[8/span_5] m-0 text-white/88">
+            The SAGE Triad identifies where these three domains reinforce one another and where the
+            system needs to change.
+          </p>
         </div>
-        <Media id="triad-film" className="mt-[clamp(8px,2vw,24px)] mb-[clamp(32px,4vw,56px)] rounded-panel max-md:rounded-card" />
-        <TriadLeaves variant="long" />
-        <p className="d3 mt-head mb-0 max-w-[40ch]">
-          The SAGE Triad identifies where these three domains reinforce one another and where the
-          system needs to change.
-        </p>
+      </section>
+      <div className="sec">
+        <div className="wrap">
+          <TriadLeaves variant="long" />
+        </div>
       </div>
-    </section>
+    </>
   );
 }
