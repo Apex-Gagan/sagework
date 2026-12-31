@@ -848,6 +848,19 @@
       "published": true
     },
     {
+      "name": "Office lounge",
+      "sector": "Offices",
+      "place": "",
+      "image": "gallery/15.jpeg",
+      "image_alt": "A lounge with a brown sofa and purple armchairs by a tall window",
+      "before_image": "",
+      "before_alt": "",
+      "before_label": "Before",
+      "after_label": "After",
+      "position": 13,
+      "published": true
+    },
+    {
       "name": "Sports building",
       "sector": "Institutions",
       "place": "",
@@ -918,19 +931,6 @@
       "place": "",
       "image": "gallery/14.jpeg",
       "image_alt": "The school’s curved building behind a bed of flowers",
-      "before_image": "",
-      "before_alt": "",
-      "before_label": "Before",
-      "after_label": "After",
-      "position": 50,
-      "published": false
-    },
-    {
-      "name": "Office lounge",
-      "sector": "Offices",
-      "place": "",
-      "image": "gallery/15.jpeg",
-      "image_alt": "A lounge with a brown sofa and purple armchairs by a tall window",
       "before_image": "",
       "before_alt": "",
       "before_label": "Before",

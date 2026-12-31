@@ -101,8 +101,7 @@ const NAVIGATION: NavGroup[] = [
     label: 'News & Media',
     to: 'news',
     views: ['news'],
-    pending: true,
-    items: [{ label: 'Podcast', to: 'news', section: 'podcast', pending: true }],
+    items: [{ label: 'Podcast', to: 'news', section: 'podcast' }],
   },
 ];
 
