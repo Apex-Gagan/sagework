@@ -2,7 +2,7 @@ import { View } from '../components/layout/View';
 import { Link } from '../components/navigation/Link';
 import { PageHero } from '../components/shared/PageHero';
 import { SHOW_PENDING_CONTENT } from '../config/launch';
-import { CONTACT_LINK, PRIMARY_NAV, hasPage, isSubmenu, type NavItem } from '../data/navigation';
+import { CONTACT_LINK, PRIMARY_NAV, isSubmenu, type NavItem } from '../data/navigation';
 import { cx } from '../lib/classes';
 
 const LEGAL_LINKS = [
@@ -27,8 +27,8 @@ export function SitemapPage() {
     <View name="sitemap">
       <PageHero label="Sitemap" title="Every page, in one place." />
       <div className="sec">
-        <div className="wrap grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-x-8 gap-y-10 border-t border-line pt-10">
-          {PRIMARY_NAV.filter(hasPage).map(({ label, to, items }) => (
+        <div className="wrap grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-x-8 gap-y-10">
+          {PRIMARY_NAV.map(({ label, to, items }) => (
             <div key={label}>
               <h2 className="h4">
                 <Link to={to} className="hover:text-forest">

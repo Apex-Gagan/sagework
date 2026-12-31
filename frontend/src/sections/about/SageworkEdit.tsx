@@ -10,9 +10,7 @@ import {
   INSTAGRAM_PROFILE,
 } from '../../data/reels';
 
-const LINK = `text-forest underline decoration-lime/55 decoration-[.05em] underline-offset-[.12em]
-  transition-[text-decoration-color,color] focus-visible:text-ink focus-visible:decoration-lime
-  hover:text-ink hover:decoration-lime`;
+const LINK = 'font-medium text-forest transition-[color] focus-visible:text-ink hover:text-ink';
 
 /** The Sagework Edit: reels from Dr Shruti Pai's Instagram in a slowly sliding row. */
 export function SageworkEdit() {

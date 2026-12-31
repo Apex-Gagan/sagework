@@ -1,5 +1,5 @@
 <script type="module">
-import { SCENES, makeRenderer, develop, onColour, save, log } from './scenes.js';
-try { const q = new URLSearchParams(location.search); const R = await makeRenderer(); for (const job of q.get('jobs').split(',')) { const [s, w, spp] = job.split(':'); const c = SCENES[s], W = +w, H = Math.round((W * c.vh) / c.vw / 2) * 2; const t0 = performance.now(); R.setStatic(c.fixed ? c.fixed() : null); const r = await R.render(c.make(1), { w: W, h: H, spp: +spp, gentle: 4, ...c.opts(1) }); await save('still-' + s + '.png', await onColour(develop(r, c.opts(1)), '#ffffff').convertToBlob({ type: 'image/png' })); await log(`${s} ${W}x${H} ${Math.round((performance.now() - t0) / 1000)}s`); } } catch (e) { await log('err ' + e.stack); }
+import { SCENES, ready, makeRenderer, develop, onColour, save, log } from './scenes.js';
+try { const q = new URLSearchParams(location.search); const R = await makeRenderer(); await ready(R); for (const job of q.get('jobs').split(',')) { const [s, w, spp] = job.split(':'); const c = SCENES[s], W = +w, H = Math.round((W * c.vh) / c.vw / 2) * 2; const t0 = performance.now(); R.setStatic(c.fixed ? c.fixed() : null); const r = await R.render(c.make(1), { w: W, h: H, spp: +spp, gentle: 4, ...c.opts(1) }); await save('still-' + s + '.png', await onColour(develop(r, c.opts(1)), '#ffffff').convertToBlob({ type: 'image/png' })); await log(`${s} ${W}x${H} ${Math.round((performance.now() - t0) / 1000)}s`); } } catch (e) { await log('err ' + e.stack); }
 fetch('/done', { method: 'POST', body: 'ok' });
 </script>

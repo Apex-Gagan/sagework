@@ -22,6 +22,7 @@ PAGES = {
     'what-we-do': Page('/what-we-do', 'What We Do · Sagework'),
     'knowledge': Page('/knowledge', 'Knowledge · Sagework'),
     'drgutsy': Page('/drgutsy', 'DrGutsy · Sagework'),
+    'gallery': Page('/gallery', 'Photo Gallery · Sagework'),
     'news': Page('/news', 'News & Media · Sagework', pending=True),
     'contact': Page('/contact', 'Contact · Sagework'),
     'privacy': Page('/privacy', 'Privacy Notice · Sagework', pending=True),

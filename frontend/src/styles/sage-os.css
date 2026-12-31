@@ -1,59 +1,51 @@
-/* ---------- SAGE OS: one set of dots brought into order, stage by stage (home and our approach) ---------- */
-/* The dots' greens, light to dark: each dot keeps its own from the scatter to the leaf. --pitch is the
-   distance from one drawing to the next in the drawing's own units (SageOs.tsx); --wide is 1 while the
-   four are side by side, and the dots file from one to the next. */
-.osf{--g0:#c3d894;--g1:#b0d15c;--g2:var(--color-lime);--g3:#7ba41b;--g4:var(--color-forest);--pitch:324;--wide:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.osf li{position:relative}
-.osf svg{display:block;width:100%;overflow:visible;margin-bottom:clamp(20px,2.4vw,36px)}
-.osf .dot{transform:translate(calc(var(--x) * 1px),calc(var(--y) * 1px))}
-.osf .g0{fill:var(--g0)}
-.osf .g1{fill:var(--g1)}
-.osf .g2{fill:var(--g2)}
-.osf .g3{fill:var(--g3)}
-.osf .g4{fill:var(--g4)}
-/* until they set out, every set waits in the scatter */
-.osf .os-1:not(.going,.settled) .dot{transform:translate(calc((var(--x0) - 1 * var(--pitch)) * 1px),calc(var(--y0) * 1px))}
-.osf .os-2:not(.going,.settled) .dot{transform:translate(calc((var(--x0) - 2 * var(--pitch)) * 1px),calc(var(--y0) * 1px))}
-.osf .os-3:not(.going,.settled) .dot{transform:translate(calc((var(--x0) - 3 * var(--pitch)) * 1px),calc(var(--y0) * 1px))}
-.osf .os-1.going .dot{animation:os-1 var(--hop) var(--wait) backwards}
-.osf .os-2.going .dot{animation:os-2 calc(var(--hop) * 2) var(--wait) backwards}
-.osf .os-3.going .dot{animation:os-3 calc(var(--hop) * 3) var(--wait) backwards}
-@keyframes os-1{
-  0%{transform:translate(calc((var(--x0) - 1 * var(--pitch)) * 1px),calc(var(--y0) * 1px));animation-timing-function:cubic-bezier(.6,0,.85,.75)}
-  46%{transform:translate(calc((var(--wide) * (312 - 1 * var(--pitch)) + (1 - var(--wide)) * (var(--x0) + var(--x1)) / 2) * 1px),calc((var(--wide) * 150 + (1 - var(--wide)) * (var(--y0) + var(--y1)) / 2) * 1px));animation-timing-function:cubic-bezier(.12,.45,.25,1)}
-  100%{transform:translate(calc(var(--x1) * 1px),calc(var(--y1) * 1px))}
-}
-@keyframes os-2{
-  0%{transform:translate(calc((var(--x0) - 2 * var(--pitch)) * 1px),calc(var(--y0) * 1px));animation-timing-function:cubic-bezier(.6,0,.85,.75)}
-  23%{transform:translate(calc((var(--wide) * (312 - 2 * var(--pitch)) + (1 - var(--wide)) * (var(--x0) + var(--x1)) / 2) * 1px),calc((var(--wide) * 150 + (1 - var(--wide)) * (var(--y0) + var(--y1)) / 2) * 1px));animation-timing-function:cubic-bezier(.12,.45,.25,1)}
-  47%{transform:translate(calc((var(--x1) - 1 * var(--pitch)) * 1px),calc(var(--y1) * 1px))}
-  50%{transform:translate(calc((var(--x1) - 1 * var(--pitch)) * 1px),calc(var(--y1) * 1px));animation-timing-function:cubic-bezier(.6,0,.85,.75)}
-  73%{transform:translate(calc((var(--wide) * (312 - 1 * var(--pitch)) + (1 - var(--wide)) * (var(--x1) + var(--x2)) / 2) * 1px),calc((var(--wide) * 150 + (1 - var(--wide)) * (var(--y1) + var(--y2)) / 2) * 1px));animation-timing-function:cubic-bezier(.12,.45,.25,1)}
-  100%{transform:translate(calc(var(--x2) * 1px),calc(var(--y2) * 1px))}
-}
-@keyframes os-3{
-  0%{transform:translate(calc((var(--x0) - 3 * var(--pitch)) * 1px),calc(var(--y0) * 1px));animation-timing-function:cubic-bezier(.6,0,.85,.75)}
-  15.33%{transform:translate(calc((var(--wide) * (312 - 3 * var(--pitch)) + (1 - var(--wide)) * (var(--x0) + var(--x1)) / 2) * 1px),calc((var(--wide) * 150 + (1 - var(--wide)) * (var(--y0) + var(--y1)) / 2) * 1px));animation-timing-function:cubic-bezier(.12,.45,.25,1)}
-  31.33%{transform:translate(calc((var(--x1) - 2 * var(--pitch)) * 1px),calc(var(--y1) * 1px))}
-  33.33%{transform:translate(calc((var(--x1) - 2 * var(--pitch)) * 1px),calc(var(--y1) * 1px));animation-timing-function:cubic-bezier(.6,0,.85,.75)}
-  48.67%{transform:translate(calc((var(--wide) * (312 - 2 * var(--pitch)) + (1 - var(--wide)) * (var(--x1) + var(--x2)) / 2) * 1px),calc((var(--wide) * 150 + (1 - var(--wide)) * (var(--y1) + var(--y2)) / 2) * 1px));animation-timing-function:cubic-bezier(.12,.45,.25,1)}
-  64.67%{transform:translate(calc((var(--x2) - 1 * var(--pitch)) * 1px),calc(var(--y2) * 1px))}
-  66.67%{transform:translate(calc((var(--x2) - 1 * var(--pitch)) * 1px),calc(var(--y2) * 1px));animation-timing-function:cubic-bezier(.6,0,.85,.75)}
-  82%{transform:translate(calc((var(--wide) * (312 - 1 * var(--pitch)) + (1 - var(--wide)) * (var(--x2) + var(--x3)) / 2) * 1px),calc((var(--wide) * 150 + (1 - var(--wide)) * (var(--y2) + var(--y3)) / 2) * 1px));animation-timing-function:cubic-bezier(.12,.45,.25,1)}
-  100%{transform:translate(calc(var(--x3) * 1px),calc(var(--y3) * 1px))}
-}
-/* the route: small dots that come up as the others file past */
-.osf .route{fill:var(--g3);opacity:0}
-.osf :is(.going,.settled) .route{opacity:.75;transition:opacity .5s var(--wait)}
+/* ---------- SAGE OS: its logo, a target, as the map of its four steps (home and our approach) ---------- */
+/* .p0 to .p3 are the target's parts from the outside in, and the cards and lines that belong to them */
+.osf .ring{fill:none;stroke:var(--color-lime);stroke-width:19.65}
+.osf .core{fill:var(--color-forest)}
+.osf .faint{opacity:.2}
+.osf ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.osf li{display:grid;align-items:center;gap:20px;border:1px solid transparent;border-radius:var(--radius-card);background:var(--color-paper);transition:border-color .3s,box-shadow .3s}
+.bg-paper .osf li{border-color:var(--color-line);background:#fff}
 .osf .d3{margin-bottom:6px}
-.osf p{margin:0;max-width:30ch;color:var(--color-ink-2)}
-@media (hover:hover){.osf .settled:hover .dot{animation:osf-gather 1.1s var(--ease-soft) calc(var(--wait) * .5) backwards}}
-@keyframes osf-gather{from{transform:translate(calc(var(--lx) * 1px),calc(var(--ly) * 1px))}}
-@media (max-width:900px){.osf{--pitch:0;--wide:0;grid-template-columns:1fr 1fr;gap:48px 32px}.osf .route{display:none}}
-@media (max-width:560px){
-  .osf{grid-template-columns:minmax(0,1fr);gap:40px}
-  .osf li{display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:center}
-  .osf svg{margin:0}
-  /* the route runs down from each drawing to the next */
-  .osf li:not(:last-child)::after{content:"";position:absolute;left:64px;top:calc(100% + 4px);width:4px;height:32px;background:radial-gradient(circle at 2px 2px,var(--g3) 1.5px,transparent 2px) 0 0/4px 7px}
+.osf p{margin:0;max-width:none;color:var(--color-ink-2)}
+.osf .no{font-family:var(--font-display);font-size:1.05rem;font-weight:500;font-variant-numeric:tabular-nums;color:var(--color-forest)}
+
+/* wide: the target on the left, as tall as the four cards, and a line to each */
+@media (min-width:1101px){
+  .osf{position:relative}
+  .osf-map{position:absolute;inset:0 auto 0 0;width:calc(50% + 12px);overflow:hidden}
+  .osf-map svg{display:block;width:100%;height:100%;overflow:visible}
+  .osf ol{margin-left:calc(50% + 12px);grid-auto-rows:minmax(108px,1fr)}
+  .osf li{grid-template-columns:30px minmax(0,1fr);padding:18px 30px}
+  .osf li > svg{display:none}
+  .osf .line path{fill:none;stroke:var(--color-forest);stroke-width:1.2;vector-effect:non-scaling-stroke;stroke-dasharray:1}
+  .osf .line circle{fill:#fff;stroke:var(--color-forest);stroke-width:1.6}
+  .osf-map :is(.ring,.core,.line){transition:opacity .35s}
+  .osf li:hover{border-color:var(--color-lime);box-shadow:0 22px 50px -30px rgba(89,117,11,.45)}
+  .osf:has(.p0:hover) .osf-map :not(.p0,.line *,svg),.osf:has(li.p1:hover) .osf-map :not(.p1,.line *,svg),.osf:has(li.p2:hover) .osf-map :not(.p2,.line *,svg),.osf:has(li.p3:hover) .osf-map :not(.p3,.line *,svg){opacity:.2}
 }
+/* narrower: no lines; each card has the target with its own part lit */
+@media (max-width:1100px){
+  .osf-map,.osf .no{display:none}
+  .osf ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .osf li{grid-template-columns:76px minmax(0,1fr);padding:26px 26px 26px 24px}
+}
+@media (max-width:760px){
+  .osf ol{grid-template-columns:minmax(0,1fr);gap:12px}
+  .osf li{grid-template-columns:64px minmax(0,1fr);gap:18px;padding:20px}
+}
+/* drawn from the outside in when first seen, then the lines run out to the cards */
+@media (min-width:1101px) and (prefers-reduced-motion:no-preference){
+  .osf:not(.seen) .osf-map :is(.ring,.core){opacity:0}
+  .osf:not(.seen) .line{opacity:0}
+  .osf.seen .osf-map :is(.ring,.core){animation:osf-in .7s var(--ease-soft) backwards}
+  .osf.seen .osf-map .line{animation:osf-line .01s linear backwards}
+  .osf.seen .osf-map .line path{animation:osf-draw .8s var(--ease-soft) backwards}
+  .osf.seen .osf-map .p1{animation-delay:.18s}
+  .osf.seen .osf-map .p2{animation-delay:.36s}
+  .osf.seen .osf-map .p3{animation-delay:.54s}
+  .osf.seen .osf-map .line,.osf.seen .osf-map .line path{animation-delay:.8s}
+}
+@keyframes osf-in{from{opacity:0;transform:scale(.72)}}
+@keyframes osf-line{from{opacity:0}}
+@keyframes osf-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}

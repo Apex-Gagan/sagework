@@ -28,11 +28,11 @@ export function ExpertiseSection() {
             </Link>
           </div>
           <div className="level col-[7/span_6]">
-            <ul className="border-t border-line">
+            <ul className="grid gap-5.5">
               {DOMAINS.map((domain) => (
                 <li
                   key={domain}
-                  className="border-b border-line py-5 font-display text-[clamp(1.15rem,1.6vw,1.4rem)] leading-[1.25] font-medium tracking-[-.02em]"
+                  className="font-display text-[clamp(1.15rem,1.6vw,1.4rem)] leading-[1.25] font-medium tracking-[-.02em]"
                 >
                   {domain}
                 </li>

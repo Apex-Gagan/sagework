@@ -19,7 +19,7 @@ export function ServicesSection() {
             <div key={name} className="flex min-w-0 flex-col gap-3.5 rounded-card border border-line bg-white p-7.5">
               <h3 className="d3 m-0">{name}</h3>
               <p className="m-0 flex-1 text-muted">{detail}</p>
-              <div className="mt-1 border-t border-line pt-3.5 text-[.88rem] text-muted">
+              <div className="mt-1 text-[.88rem] text-muted">
                 <b className="mb-1 block font-medium text-ink">Indicative deliverables</b>
                 {deliverables}
               </div>

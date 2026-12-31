@@ -1,7 +1,8 @@
+import osLogo from '../../assets/sage-os-logo.svg';
+import triadLogo from '../../assets/sage-triad-logo.svg';
 import { Link } from '../../components/navigation/Link';
-import { Media } from '../../components/shared/Media';
 import { SageOs } from '../../components/shared/SageOs';
-import { TriadTree } from '../../components/shared/TriadTree';
+import { TriadLeaves } from '../../components/shared/TriadLeaves';
 
 /** SAGE Triad and SAGE OS at a glance; Our Approach has the full explanation. */
 export function FrameworksSection() {
@@ -11,22 +12,21 @@ export function FrameworksSection() {
         <div className="wrap">
           <div className="head">
             <div>
-              <p className="label">The SAGE Triad</p>
+              <img className="logo-label" src={triadLogo} alt="The SAGE Triad" />
               <h2 className="d2">Three domains. One human system.</h2>
             </div>
             <Link to="approach" section="sage-triad" className="ul">
               The SAGE Triad <span className="arr">→</span>
             </Link>
           </div>
-          <Media id="triad-film" className="mt-[clamp(8px,2vw,24px)] mb-[clamp(32px,4vw,56px)] rounded-panel max-md:rounded-card" />
-          <TriadTree variant="short" />
+          <TriadLeaves variant="short" />
         </div>
       </div>
       <div className="sec">
         <div className="wrap">
           <div className="head">
             <div>
-              <p className="label">SAGE OS</p>
+              <img className="logo-label" src={osLogo} alt="SAGE OS" />
               <h2 className="d2">From assessment to implementation</h2>
             </div>
             <Link to="approach" section="sage-os" className="ul">

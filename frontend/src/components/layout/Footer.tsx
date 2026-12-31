@@ -56,7 +56,7 @@ const shown = (link: FooterLink) => SHOW_PENDING_CONTENT || !link.pending;
 
 export function Footer() {
   return (
-    <footer className="border-t border-line pt-sec">
+    <footer className="pt-sec">
       <div className="wrap">
         {/* the link columns take only the width they need, so the social icons stay on one row */}
         <div className="grid grid-cols-[minmax(290px,1fr)_repeat(5,max-content)] gap-8 gap-x-[clamp(28px,4vw,64px)] max-[1181px]:grid-cols-5 max-[1181px]:gap-x-8 max-[981px]:grid-cols-3 max-sm:grid-cols-2">
@@ -106,7 +106,7 @@ export function Footer() {
           </div>
         </div>
         <div className="brand-logo mt-14 mb-3 w-full" role="img" aria-label="sagework"></div>
-        <div className="mt-6 flex flex-wrap justify-between gap-4 border-t border-line py-6 text-[.82rem] text-muted">
+        <div className="mt-6 flex flex-wrap justify-between gap-4 py-6 text-[.82rem] text-muted">
           <span>© 2026 Sagework. All rights reserved.</span>
           <nav className="flex flex-wrap gap-x-4.5 gap-y-1.5" aria-label="Legal">
             {LEGAL.filter(shown).map(({ label, to }) => (

@@ -5,6 +5,7 @@ import { AboutPage } from './pages/AboutPage';
 import { ApproachPage } from './pages/ApproachPage';
 import { ContactPage } from './pages/ContactPage';
 import { DrGutsyPage } from './pages/DrGutsyPage';
+import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
 import { KnowledgePage } from './pages/KnowledgePage';
 import { LegalPage } from './pages/LegalPage';
@@ -26,6 +27,7 @@ export function App() {
         <WhatWeDoPage />
         <KnowledgePage />
         <DrGutsyPage />
+        <GalleryPage />
         <ContactPage />
         <SitemapPage />
         <Pending>

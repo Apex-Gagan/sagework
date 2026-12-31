@@ -99,7 +99,7 @@ function ArticleCard({ date, title, source, summary, url, lead }: Entry & { lead
       )}
       {/* The card's link says it to screen readers; this is what it looks like. */}
       <span className="mt-auto self-start pt-6" aria-hidden="true">
-        <span className="ul text-[.92rem] group-hover:[background-position:100%_100%] group-hover:[background-size:0_1px]">
+        <span className="ul text-[.92rem] group-hover:text-ink">
           {source ? `Read on ${source}` : 'Read the article'}
           <span className="arr group-hover:translate-x-1">↗</span>
         </span>

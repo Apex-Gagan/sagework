@@ -13,7 +13,7 @@ const tsurf = (x, z) => 3 * Math.sin(x * 0.006 + 0.8) + 2.5 * Math.sin(x * 0.017
 export const cutFace = (x, y) => (fbm(x * 0.030, y * 0.040, 1.7, 4) - 0.45) * 17 + (fbm(x * 0.11, y * 0.12, 9, 3) - 0.45) * 7 + (noise(x * 0.42, y * 0.42, 4) - 0.5) * 2.6;
 
 /** Soil cut open at the front, with stones in it and grass on top. It never moves, so it is built once. */
-export function earth({ half, deep, back, surf, bare = [], step = 2.3, seed = 9, stones = 0.62, tufts = 1.9 }) {
+export function earth({ half, deep, back, surf, bare = [], clear = null, step = 2.3, seed = 9, stones = 0.62, tufts = 1.9 }) {
   const M = new Mesh(), R = rng(seed), nx = Math.round((2 * half) / step), P = [], U = [];
   const row = (at) => { const p = [], u = []; for (let i = 0; i <= nx; i++) { p.push(at(-half + i * step)); u.push([0, 0]); } P.push(p); U.push(u); };
   const ny = Math.round(deep / step); for (let j = ny; j >= 0; j--) { const e = smooth(0, 0.05, j / ny); row((x) => { const y = lerp(surf(x, 0), -deep, j / ny); return [x, y, cutFace(x, y) * e + 2 * (1 - e)]; }); }
@@ -22,7 +22,7 @@ export function earth({ half, deep, back, surf, bare = [], step = 2.3, seed = 9,
   // clods and stones, in the cut and on top
   for (let i = 0; i < half * stones; i++) { const x = (R() * 2 - 1) * half, on = R() < 0.35, y = on ? 0 : -8 - R() * deep * 0.85, z = on ? -R() * 200 : 0, s = on ? 1.4 + 2.6 * R() ** 3 : 1.4 + 6.5 * R() ** 4; const st = !on && R() < 0.5, a = R() * 6.28; M.blob([x, on ? surf(x, z) + s * 0.2 : y, on ? z : cutFace(x, y) - s * 0.25], [[Math.cos(a) * s * 1.3, Math.sin(a) * s * 0.5, 0], [-Math.sin(a) * s * 0.75, Math.cos(a) * s * 0.75, 0], [0, 0, s]], { mat: st ? MAT.STONE : MAT.SOIL, obj: M.obj(R()), rough: 0.35, freq: 1.6, seed: i, nu: 7, nv: 10 }); }
   // grass, in tufts, none against the trunks
-  for (let i = 0; i < half * tufts; i++) { const x = (R() * 2 - 1) * half, z = -6 - (back - 10) * R() ** 0.8, y = surf(x, z); if (fbm(x * 0.012, z * 0.02, 8, 2) < 0.33 || bare.some((b) => Math.hypot((x - b[0]) / 1.2, z - b[1]) < b[2])) continue;
+  for (let i = 0; i < half * tufts; i++) { const x = (R() * 2 - 1) * half, z = -6 - (back - 10) * R() ** 0.8, y = surf(x, z); if (fbm(x * 0.012, z * 0.02, 8, 2) < 0.33 || clear?.(x, z) || bare.some((b) => Math.hypot((x - b[0]) / 1.2, z - b[1]) < b[2])) continue;
     const n = 4 + R() * 8, big = 0.55 + 0.8 * R(); let o = 0; for (let k = 0; k < n; k++) { const a = R() * 6.28, h = (6 + 14 * R()) * big, lean = 0.25 + 0.7 * R(), b = [x + (R() - 0.5) * 8, y - 1, z + (R() - 0.5) * 8], w = 0.42 + 0.32 * R(), G = [], W = []; if (k % 3 === 0) o = M.obj(R()); for (let q = 0; q <= 3; q++) { const t = q / 3, c = [b[0] + Math.cos(a) * lean * h * t * t, b[1] + h * t, b[2] + Math.sin(a) * lean * h * t * t], ww = w * (1 - t * 0.92); G.push([V.add(c, [-Math.sin(a) * ww, 0, Math.cos(a) * ww]), V.add(c, [Math.sin(a) * ww, 0, -Math.cos(a) * ww])]); W.push([[t, -1], [t, 1]]); } M.grid(G, W, MAT.GRASS, o); } }
   return M;
 }

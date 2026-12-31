@@ -1,10 +1,10 @@
 import { Mesh, V, MAT, rng, lerp, clamp, smooth, noise, fbm } from './mesh.js';
 import { skeleton, drawWood, drawLeaves, crown, plates } from './wood.js';
 import { earth, rootSkeleton, rootHairs } from './triadground.js';
-import { growing, surf } from './ground.js';
+import { growing, surf as mound } from './ground.js';
 import { apple } from './care.js';
 
-// Vision & Philosophy: one plant's life, read from left to right. A seed, a sprout, a seedling, a
+// The vision of 30 Dec 2026, not on the site now: one plant's life, read from left to right. A seed, a sprout, a seedling, a
 // sapling, a young tree, and at the right end the full tree in fruit. Nothing else is in it.
 // from, to: when each grows, as a share of the film. The fruit comes last.
 const tree = (x, h, spread, base, from, to, more) => ({ x, z: -26, h, spread, base, from, to, ...more });
@@ -24,19 +24,21 @@ export const TALL = { width: 800, height: 700, top: 576, half: 560, ends: [1e5, 
     tree(-108, 226, 66, 5.4, 0.24, 0.60, { seed: 3, limbs: 5, clumps: 14, clump: [19, 30], leaf: 16, roots: { wide: 80, deep: 90, count: 110 } }),
     tree(166, 520, 204, 18.5, 0.38, 0.93, { seed: 12, limbs: 10, clumps: 56, clump: [34, 56], leaf: 16, fruit: 34, roots: { wide: 235, deep: 160, count: 850 } }) ] };
 
-export const visionSoil = (S) => earth({ half: S.half, deep: 210, back: 300, surf: (x, z) => surf(S, x, z), stones: 0.4, bare: S.trees.map((t) => [t.x, t.z, 12 + t.base * 2.2]) });
+export const stagesSoil = (S) => earth({ half: S.half, deep: 210, back: 300, surf: (x, z) => surf(S, x, z), stones: 0.4, bare: S.trees.map((t) => [t.x, t.z, 12 + t.base * 2.2]) });
+
+const surf = (S, x, z) => (S.surf ? S.surf(x, z) : mound(S, x, z));
 
 /** The finished shape of a tree: a trunk drawn by hand with limbs winding up it, and a crown and roots that find their own way. */
 function shape(S, T) {
   if (T.made) return T.made; const { x, z, h, spread, base, seed, limbs, clumps, clump } = T, R = rng(seed * 401), by = surf(S, x, z) - 1.5, bend = h * 0.03;
   const trunk = []; const n = Math.round((h * 0.80) / 7); for (let i = 0; i <= n; i++) { const t = i / n, e = smooth(0.12, 0.5, t); trunk.push([x + e * bend * Math.sin(t * 5 + seed) * 1.4, by - 8 + (h * 0.80 + 8) * t, z + e * bend * Math.cos(t * 4 + seed)]); }
-  const guides = [{ pts: trunk }]; for (let i = 0; i < limbs; i++) { const u = i / (limbs - 1), t = lerp(0.36, 0.84, u ** 0.9), k = Math.round(t * n), a = i * 2.39996 + seed + (R() - 0.5) * 0.5, len = spread * lerp(0.80, 0.42, u) * (0.88 + 0.24 * R()); let p = trunk[k], rise = lerp(0.42, 0.95, u); const pts = [], m = Math.max(4, Math.round(len / 7)); for (let q = 1; q <= m; q++) { const s = q / m, aa = a + (noise(q * 0.22, i * 5, seed) - 0.5) * 1.5, up = rise * (0.85 + 0.7 * s) + (noise(q * 0.3, i * 5, seed + 9) - 0.5) * 0.7; const d = V.norm([Math.cos(aa), up, Math.sin(aa) * 0.62]); p = V.add(p, V.mul(d, len / m)); pts.push(p); } guides.push({ pts, from: [0, k] }); }
-  const at = [x, by + h * 0.645, z], r = [spread, h * 0.345, spread * 0.62]; const points = crown({ at, r, clumps, clump, per: 30, seed, hollow: 0.28 });
+  const guides = [{ pts: trunk }]; for (let i = 0; i < limbs; i++) { const u = i / (limbs - 1), t = lerp(T.fork ?? 0.36, 0.84, u ** 0.9), k = Math.round(t * n), a = i * 2.39996 + seed + (R() - 0.5) * 0.5, len = spread * lerp(0.80, 0.42, u) * (0.88 + 0.24 * R()); let p = trunk[k], rise = lerp(0.42, 0.95, u); const pts = [], m = Math.max(4, Math.round(len / 7)); for (let q = 1; q <= m; q++) { const s = q / m, aa = a + (noise(q * 0.22, i * 5, seed) - 0.5) * 1.5, up = rise * (0.85 + 0.7 * s) + (noise(q * 0.3, i * 5, seed + 9) - 0.5) * 0.7; const d = V.norm([Math.cos(aa), up, Math.sin(aa) * 0.62]); p = V.add(p, V.mul(d, len / m)); pts.push(p); } guides.push({ pts, from: [0, k] }); }
+  const at = [x, by + h * (T.middle ?? 0.645), z], r = [spread, h * (T.deep ?? 0.345), spread * 0.62]; const points = crown({ at, r, clumps, clump, per: 30, seed, hollow: 0.28 });
   const wood = skeleton({ guides, points, step: 6.5, kill: 10, reach: 80, up: 0.05, wander: 0.5, inertia: 0.55, seed, tip: 0.5, base });
   const k = base / 18.5, first = [[-44, -2.95, 90], [-32, -2.55, 82], [-20, -2.15, 76], [-7, -1.78, 66], [6, -1.42, 70], [19, -1.02, 74], [31, -0.60, 82], [44, -0.20, 90]].filter((_, i) => base > 8 || i % 2 === 1 || i === 6).map(([a, b, c]) => [a * k, b, c * lerp(0.35, 1, k), 1]);
   const roots = rootSkeleton({ ...T.roots, x, first, base: base * 0.66, seed: seed + 2, surf: (a, b) => surf(S, a, b), z0: z, front: 3 + 9 * k, above: 7 * k });
   // where the fruit hangs: from the outer twigs, towards the front, never crowded
-  const fruit = []; if (T.fruit) { const ends = wood.P.map((p, i) => [p, i]).filter(([p, i]) => !wood.kids[i].length && Math.abs(p[0] - x) < spread * 0.88 && p[2] > z + spread * 0.12 && p[1] > by + h * 0.34 && p[1] < by + h * 0.93); for (let q = 0; q < 4000 && fruit.length < T.fruit; q++) { const [p] = ends[Math.floor(R() * ends.length)]; const c = [p[0], p[1] - 15, p[2] + 7]; if (fruit.some((f) => Math.hypot(f.c[0] - c[0], f.c[1] - c[1]) < 42)) continue; fruit.push({ c, from: p, tone: R(), late: R(), lean: [(R() - 0.5) * 0.35, 1, 0.12] }); } }
+  const fruit = []; if (T.fruit) { const ends = wood.P.map((p, i) => [p, i]).filter(([p, i]) => !wood.kids[i].length && Math.abs(p[0] - x) < spread * 0.88 && p[2] > z + spread * 0.12 && p[1] > by + h * (T.fork ?? 0.34) && p[1] < by + h * 0.93); for (let q = 0; q < 4000 && fruit.length < T.fruit; q++) { const [p] = ends[Math.floor(R() * ends.length)]; const c = [p[0], p[1] - 15, p[2] + 7]; if (fruit.some((f) => Math.hypot(f.c[0] - c[0], f.c[1] - c[1]) < 42)) continue; fruit.push({ c, from: p, tone: R(), late: R(), lean: [(R() - 0.5) * 0.35, 1, 0.12] }); } }
   return (T.made = { wood, roots, by, fruit, centre: { 1: at } });
 }
 
@@ -48,7 +50,7 @@ function foot(M, T, by, thick) {
   M.grid(P, UV, MAT.OLDBARK, M.obj(0.42, 0.9, Math.max(6, Math.round(base * 2.1)), clamp(base / 15, 0.2, 1)), 0, true, false);
 }
 
-function drawTree(M, S, T, g, ripe) {
+export function drawTree(M, S, T, g, ripe) {
   const { wood, roots, by, fruit, centre } = shape(S, T); const big = T.base > 12;
   drawWood(M, wood, g, { skin: MAT.OLDBARK, moss: big ? 0.45 : 0.15, seed: T.seed, plate: big ? 4.4 : 3 }); if (g > 0.12) foot(M, T, by, g ** 0.8);
   drawLeaves(M, wood, g, { mats: MAT.SAGE, size: T.leaf, width: 0.52, carry: 4.4, each: 3, spray: 6, centre, seed: T.seed });
@@ -57,7 +59,7 @@ function drawTree(M, S, T, g, ripe) {
 }
 
 /** Everything that grows, at time t (0 to 1). What is fully grown goes into `settled`, once each. */
-export function visionGrowing(S, t, settled = null) {
+export function stagesGrowing(S, t, settled = null) {
   const M = growing({ ...S, people: null, care: null }, t);
   for (const T of S.trees) { const g = clamp((t - T.from) / (T.to - T.from)); if (g <= 0.01) continue; const ripe = T.fruit ? clamp((t - 0.84) / 0.15) : 1;
     if (g < 1 || ripe < 1) { drawTree(M, S, T, g, ripe); continue; }

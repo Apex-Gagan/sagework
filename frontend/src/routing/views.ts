@@ -8,6 +8,7 @@ export type ViewName =
   | 'what-we-do'
   | 'knowledge'
   | 'drgutsy'
+  | 'gallery'
   | 'news'
   | 'contact'
   | 'privacy'

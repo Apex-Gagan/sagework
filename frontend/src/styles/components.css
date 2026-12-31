@@ -42,6 +42,9 @@
 .label,.head .label{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:22px;font-size:.78rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-ink-2)}
 .label::before{content:"";position:absolute;right:100%;top:-.05em;width:11px;height:23px;margin-right:7px;background:var(--color-lime);-webkit-mask:url('../assets/leaf.svg') center/contain no-repeat;mask:url('../assets/leaf.svg') center/contain no-repeat}
 
+/* the SAGE Triad's and SAGE OS's own logos, in place of a label, at the head of their sections */
+.logo-label{display:block;width:auto;height:clamp(36px,3.7vw,50px);margin-bottom:22px}
+
 /* ---------- buttons and links ---------- */
 .btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:500;font-size:.96rem;transition:background .3s,color .3s,transform .3s var(--ease-soft);white-space:nowrap}
 .btn > svg{flex:none}
@@ -57,9 +60,10 @@
 /* DrGutsy's own buttons are Golden Amber, for warmth */
 [data-view="drgutsy"] .btn-dark{background:var(--color-amber);color:var(--color-ink)}
 [data-view="drgutsy"] .btn-dark:hover{background:var(--color-ink);color:#fff}
-/* a text link: its underline runs out to the right */
-.ul{display:inline-flex;gap:8px;align-items:center;font-weight:500;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:3px;transition:background-size .4s var(--ease-soft)}
-.ul:hover{background-size:0 1px;background-position:100% 100%}
+/* a text link: green and heavier than the text around it, never underlined */
+.ul{display:inline-flex;gap:8px;align-items:center;font-weight:500;color:var(--color-forest);transition:color .3s}
+.ul:hover{color:var(--color-ink)}
+.vhero-copy .ul{color:inherit}
 /* the arrow in a button or link */
 .arr{display:inline-block;transition:transform .3s var(--ease-soft)}
 .btn:hover .arr,.ul:hover .arr,a:hover > .arr{transform:translateX(4px)}
@@ -92,7 +96,9 @@
 
 /* ---------- lists ---------- */
 /* a row: a year or number, the item, and at its end a tag */
-.lrow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:28px;padding:30px 0;border-bottom:1px solid var(--color-line);align-items:start}
+.lrow{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:28px;padding:22px 0;align-items:start}
+.lrow:first-child{padding-top:0}
+.lrow:last-child{padding-bottom:0}
 .lrow .yr{font-family:var(--font-display);font-weight:500;font-size:1.5rem;letter-spacing:-.03em}
 .lrow .j{display:block;margin-bottom:6px;font-size:.82rem;font-weight:500;color:var(--color-forest)}
 .lrow :is(h3,h4){margin-bottom:8px;font-family:var(--font-display);font-weight:500;font-size:clamp(1.15rem,1.8vw,1.45rem);line-height:1.25;letter-spacing:-.02em;text-wrap:balance}
@@ -103,9 +109,10 @@
 }
 
 /* questions and long pieces that unfold: .open on the item */
-.acc{border-top:1px solid var(--color-line)}
-.acc-item{border-bottom:1px solid var(--color-line)}
-.acc-btn{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:16px;align-items:center;text-align:left;padding:28px 0}
+.acc{display:grid;gap:10px}
+.acc > .acc-item{border-radius:var(--radius-card);background:var(--color-paper);padding-inline:clamp(18px,2vw,28px)}
+.bg-paper .acc > .acc-item{background:#fff}
+.acc-btn{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) 40px;gap:16px;align-items:center;text-align:left;padding:22px 0}
 .acc-btn .an{font-size:.86rem;color:var(--color-muted);font-variant-numeric:tabular-nums}
 .acc-btn .at{font-family:var(--font-display);font-weight:500;font-size:clamp(1.3rem,2.3vw,1.9rem);letter-spacing:-.03em;line-height:1.15}
 .acc-btn .pm{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--color-line);transition:background .3s,border-color .3s}

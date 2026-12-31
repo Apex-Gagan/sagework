@@ -330,6 +330,24 @@ COLLECTIONS = [
         columns=('name', 'position', 'published'), order='position, id', search=('name', 'challenge', 'response'),
         intro='Hypothetical scenarios, always shown as “Illustrative applications”, never as case studies or results.',
     ),
+    # ---------- photo gallery ----------
+    Collection(
+        'projects', 'projects', 'Photo Gallery projects', 'project', 'Media',
+        fields=(
+            Field('name', 'Name', help='Each project has its own name.'),
+            Field('sector', 'Sector', 'choice', options=tuple((s, s) for s in ('Healthcare', 'Academic', 'Hospitality', 'Office'))),
+            Field('place', 'Place', required=False, help='Optional: the town, such as Bangalore.'),
+            Field('image', 'Finished photo', help='Its path in the Cloudflare bucket, such as gallery/2.jpeg. Upload it to the bucket first.'),
+            Field('image_alt', 'What the finished photo shows', help='In a few words, for people who cannot see it.'),
+            Field('before_image', 'Before photo', required=False, help='Optional: the same place earlier, such as gallery/1.jpeg. With one, the project becomes a before-and-after slider.'),
+            Field('before_alt', 'What the before photo shows', required=False, help='In a few words, for people who cannot see it.'),
+            Field('before_label', 'Name of the first side', help='Shown on the slider, such as Before or Design.', default='Before'),
+            Field('after_label', 'Name of the second side', help='Shown on the slider, such as After or Built.', default='After'),
+            POSITION, PUBLISHED,
+        ),
+        columns=('name', 'sector', 'before_image', 'position', 'published'), order='position, id', search=('name', 'place'),
+        intro='Client projects on the Photo Gallery page: the ones with a before photo as sliders at the top, the others as finished photos below.',
+    ),
     # ---------- DrGutsy, site ----------
     Collection(
         'gutsy-personalities', 'gutsy_personalities', 'DrGutsy personalities', 'personality', 'DrGutsy',

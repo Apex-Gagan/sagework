@@ -10,7 +10,7 @@ const DATE = new Intl.DateTimeFormat('en-GB', {
 /** Dated links in rows: articles, blog posts, news. */
 export function EntryList({ entries }: { entries: Entry[] }) {
   return (
-    <div className="border-t border-line">
+    <div>
       {entries.map(({ date, title, source, summary, url }) => (
         <article className="lrow" key={url}>
           <time className="yr" dateTime={date}>

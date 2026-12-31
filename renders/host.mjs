@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const out = path.join(dir, 'out');
+const THREE = path.join(dir, '..', 'frontend', 'node_modules', 'three');
 const CHROME = process.env.CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.wgsl': 'text/plain', '.png': 'image/png' };
 
@@ -37,8 +38,11 @@ export async function open(page, seconds = 60) {
       });
       return;
     }
-    const file = path.join(dir, decodeURIComponent(pathname));
-    if (!file.startsWith(dir + path.sep) || !fs.existsSync(file)) {
+    // the people's models are read with three.js, which the site already has
+    const three = pathname.startsWith('/three/');
+    const root = three ? THREE : dir;
+    const file = path.join(root, decodeURIComponent(three ? pathname.slice(6) : pathname));
+    if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) {
       response.statusCode = 404;
       response.end();
       return;
