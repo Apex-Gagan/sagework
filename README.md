@@ -120,6 +120,14 @@ within about a minute. Neon's own table editor (console.neon.tech, Tables) works
 - Files (white papers' Word documents, reel videos and covers) are uploaded to the Cloudflare bucket
   first; the CMS keeps their path.
 
+## Search engines
+
+- `/sitemap.xml` lists every finished page by itself (`backend/pages/site.py`). Submit it once in Google
+  Search Console, under Sitemaps. `/robots.txt` leads other search engines to it.
+- The Google tag (`GOOGLE_TAG` in `backend/pages/site.py`) is on every page of the live site, and left out
+  while `DEBUG=1`. What it measures is set up at tagmanager.google.com.
+- `/google1089a0487b30cdf0.html` proves to Search Console that the site is ours. Keep it.
+
 ## Security
 
 - Every address under `/api/` answers only a request with the header
